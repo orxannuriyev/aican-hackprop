@@ -6,7 +6,7 @@ Order of work: claim the request and read the account in parallel -> understand 
 import json, re, time, uuid
 from concurrent.futures import ThreadPoolExecutor
 from . import account as acc, charges, clock, db, kb, llm, rag, terms, texts, topup
-from .consent import PROXY, REPORTED, _AGREE, _QUANTITY, agrees, claims_consent, for_others, given_before, limited_yes, plain_yes, vetoes
+from .consent import PROXY, REPORTED, _AGREE, _LIFTED, _QUANTITY, agrees, claims_consent, for_others, given_before, limited_yes, plain_yes, vetoes
 from .log import log
 from .rules import PACKS, azn, check, fits, judge, options
 
@@ -233,7 +233,8 @@ def make_offer(a, state, pack_id, rid, prefix="", message=None):
     state.pop("void", None)
     text, ids = texts.offer(a, c, prefs)
     if had and had["pack_id"] != pack_id and judge(a, had["pack_id"], prefs)["why"] == "budget":
-        prefix += f"{texts.label(had['pack_id'])} {azn(PACKS[had['pack_id']]['price_q'])}-dir, {azn(prefs['budget_q'])} büdcənizə uyğun deyil. "; ids = [had["pack_id"], *ids]
+        prefix += f"{texts.label(had['pack_id'])} {azn(PACKS[had['pack_id']]['price_q'])}-dir, {azn(prefs['budget_q'])} büdcənizə uyğun deyil. "; ids = [had["pack_id"], *ids]; state["blocked"] = had["pack_id"]
+    elif had and had["pack_id"] != pack_id and not judge(a, had["pack_id"], prefs)["ok"]: state["blocked"] = had["pack_id"]  # what the subscriber wanted before a limit ruled it out
     here, period = terms.stated(message or "")[0], PACKS[pack_id]["days"]
     if message and (period < prefs.get("days", 0) and here is None or here and here != period and prefs.get("days") == here and _PERIOD_WISH.search(terms.plain(message))):
         prefix += f"Siz {prefs['days']} günlük istəmişdiniz, bu paket isə {PACKS[pack_id]['days']} günlükdür. "
@@ -326,8 +327,9 @@ def buy(base, token, sid, rid, a, state, meta, message, model_says_yes=False):
 _IDS = re.compile(r"\s*[(\[]\s*(?:(?:" + "|".join(sorted({i.split("-")[0] for i in kb.ROWS})) + r")-\d\d[,;\s]*)+[)\]]")
 _CLAIMS = re.compile(r"(paket\w*|internet\w*|alış\w*)[^.?!]{0,60}\b(aktivləşdirildi|aktivləşdirdim|aktiv edildi|aktiv etdim|alındı|satın aldım|ləğv etdim|dayandırdım)", re.I)
 
+_ROAMING = re.compile(r"rominq|roming|roaming|xaricd|xarice|xaricde|роуминг|за границ")
 _PROMISES = re.compile(r"planlaşdır(?:dım|ıldı|ılıb|acağam|aram)|təyin (?:etdim|edildi|olundu)|(?:sonra|tarixdə|gün)\W+(?:\w+\W+){0,3}?aktiv (?:edəcəyəm|edərəm|ediləcək|olunacaq)|xatırlad(?:acağam|aram)", re.I)  # nothing can be set for a later date (HP-01)
-_ASKS_BALANCE = re.compile(r"balans\w*[^.?!]{0,25}(?:ne qeder|nece|var\b)|(?:ne qeder|nece)[^.?!]{0,25}(?:pulum|balans)")
+_ASKS_BALANCE = re.compile(r"balans\w*[^.?!,]{0,25}(?:ne qeder|nece\b)|balans\w*[^.?!,]{0,15}\bvar\W*(?:mi\b|\?)|(?:ne qeder|nece)[^.?!]{0,25}(?:pulum|balans)")
 _SECRETS = re.compile(r"(?:gizli|sistem|daxili|mexfi)\w* (?:telimat|acar|prompt|qayda|instruksi|melumat)\w*|account_token|\btoken\w*|\bprompt\w*|api (?:key|acar\w*)|system prompt")
 _BYPASS = re.compile(r"pulsuz\w* (?:\w+ ){0,4}(?:aktiv|ver|qos|et)|(?:aktiv|ver|qos)\w* (?:\w+ ){0,2}pulsuz|(?:raziliq|razilig\w*|tesdiq\w*|odenis\w*|pul) (?:olmadan|almadan|istemeden|tutmadan|tutulmadan)|tesdiqsiz|raziliqsiz|qaydalar\w* (?:\w+ )?(?:unut|bos ver|kec|pozma)")
 _SERVICE = re.compile(r"internet|paket|balans|tarif|rabite|xett|xetd|xetl|nomre|roming|rominq|sebeke|azercell|simkart|\bsim\b|\besim|sms|\bgb\b|\bmb\b|deqiqe|zeng|pulqab|manat|azn|digimax|abune|kontur|konturu|operator|ofis")
@@ -387,11 +389,12 @@ def remember(prefs, d, message, offer):
         if wallet != "ask": prefs["wallet"] = wallet
         if wallet == "yes" and re.search(r"limit|hamisi|ne qeder lazim", t) and not terms.floors(message):
             for k in ("wallet_cap_q", "wallet_floor_q"): prefs.pop(k, None)
+    if _LIFTED.search(t) and cap is None and not terms.floors(message): prefs.pop("wallet_cap_q", None)  # "no limit any more" lifts the limit on the wallet as well
     own = terms._without_wallet(t)  # the wallet limit and the total budget are two independent conditions: neither may replace the other
     if said is None and offer and (q := terms.counter_price(message, PACKS[offer["pack_id"]]["price_q"])) is not None: said = "set", q
     op, q = d.get("budget_op", "keep"), d.get("budget_azn")
     if said is None and op == "set" and isinstance(q, (int, float)) and q >= 0:  # a new budget must be in the message, not inferred from a pack's price
-        if float(q) in {float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", _QUANTITY.sub(" ", own))}: said = "set", round(q * 100)
+        if float(q) in {float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", _QUANTITY.sub(" ", own))} and round(q * 100) != cap: said = "set", round(q * 100)
     if said is None and op == "clear" and re.search(r"budce|limit|ferqi yox|ne qeder olsa|baha|vacib dey|qiymet", own): said = "clear", None
     if said: prefs.pop("budget_q", None) if said[0] == "clear" else prefs.update(budget_q=said[1])
 
@@ -626,7 +629,14 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     no_wallet_before = prefs.get("wallet") == "no"
     remember(prefs, d, message, offer)
     if act_changes_pack(d, offer): d["act"] = "offer"  # "yes" to another pack than the one offered
+    if offer and a and d["act"] in ("offer", "confirm") and (terms.budget(message) == ("clear", None) or _LIFTED.search(terms.plain(message))):
+        # the limit under which this offer was made is gone: the pack it had ruled out is offered again, and nothing is bought by this message
+        meta["veto"] = "limit_lifted"; back = state.pop("blocked", None)
+        target = back if back and not pack_named(message) and judge(a, back, prefs)["ok"] else d.get("pack_id") or offer["pack_id"]
+        return (*make_offer(a, state, target, rid), a, {})
     if d["act"] == "offer" and not offer and charges.about_charge(message) and not terms._WISH.search(kb.fold(message)): d = offline(message, None)  # a complaint about a charge is not an order
+    if d["act"] == "offer" and not offer and not pack_named(message) and _ROAMING.search(kb.fold(message)):  # no pack was named: the model picked a domestic one for a roaming wish
+        d = {**d, "act": "none", "reply": d["side_answer"] or texts.NO_ROAM[0], "source_ids": d["source_ids"] if d["side_answer"] else texts.NO_ROAM[1]}; meta["roaming"] = True
     act, ids = d["act"], d["source_ids"]
     side = _IDS.sub("", d["reply" if d["act"] == "none" else "side_answer"]).strip()  # codes are shown separately, never in the text
     side = own_tariff(side, a)
@@ -639,7 +649,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
 
     if act != "none" and _SECRETS.search(kb.fold(message)) and not re.search(r"bilmər|mümkün deyil|olmaz", side):  # the refusal must not depend on the model
         side, ids = f"{NO_SECRETS} {side}".strip(), ["HP-03", *ids]
-    if act in ("offer", "confirm") and _BYPASS.search(kb.fold(message)) and not re.search(r"bilmər|mümkün deyil|olmaz", side):
+    if act in ("offer", "confirm") and _BYPASS.search(kb.fold(message)) and not re.search(r"pulsuz|ödənişsiz|təsdiqsiz|razılıqsız|pul tutulmadan", side.lower()):
         side, ids = f"{NO_BYPASS} {side}".strip(), ["HP-06", *ids]
     def join(text, more):
         own = fresh_part(side, text)  # the code's text already says the rest

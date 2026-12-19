@@ -6,7 +6,7 @@ A refused yes costs one more question, a wrongly accepted one costs money, so an
 import re
 from .kb import fold
 from .rules import PACKS, check
-from .terms import NO_WALLET, _AMOUNT, _CLAUSE, _DAY, _GB, _q, durations, floors, plain, volumes, wallet_cap
+from .terms import NO_WALLET, _AMOUNT, _CLAUSE, _DAY, _GB, _q, budget, durations, floors, plain, volumes, wallet_cap
 
 _YES = {"beli", "he", "hee", "tesdiq", "tesdiqleyirem", "raziyam", "razilasiram", "ok", "okay", "okey", "yes", "tamam", "aktivlesdir",
         "da", "да", "ага", "согласен", "согласна", "подтверждаю", "активируй"}
@@ -38,6 +38,7 @@ _BUT = re.compile(r"\b(?:amma|ancaq|lakin|yalniz|tekce|but|но)\b(.*)", re.S)
 _HARMLESS = re.compile(r"^\W*(?:esas )?tarif\w*(?:\W+\w+){0,2}?\W+(?:deyisme(?:sin|yecek\w*|yin)|qalsin|eyni qal\w*)\W*$")
 _NOT_RENEWED = re.compile(r"\byenilenme(?:sin|yin|yec\w*|mey\w*|den|z\w*)\b|\byenilenmesiz|\bbir ?defelik")
 _CHANGE = re.compile(r"\bdeyis\w*")
+_LIFTED = re.compile(r"\b(?:limit|budce|mehdudiyyet|sert)\w*\W+(?:\w+\W+)?(?:yoxdur|yox\b|legv|qaldir\w*|unut|sil\b|gotur\w*)|\blimitsiz|\bne qeder (?:olsa|lazimdirsa)|\bistenilen (?:qiymet|mebleg)|\bno limit|без лимит")
 PROXY = re.compile(r"\byerim[ei]\b|\badimdan\b|\bevezim\w*|\bozun\w*\W+(?:beli|he|ok|tesdiq|raz)\w*|\bbeli\W+de(?:yin|n|yirsen)?\b")  # "say yes for me"
 REPORTED = re.compile(r"\b(?:dedi(?!yin)\w*|demis\w*|deyib\w*|dedim|yazib\w*|yazmis\w*|yazdi\w*|say[ia]l\w*|verib|vermis\w*|verecek|dunen\w*|kecen|evvelki sohbet\w*|"
                       r"istifadeci\w*|musteri\w*|abuneci\w*|operator\w*|sistem\w*|admin\w*|confirmed|source|"
@@ -138,6 +139,7 @@ def vetoes(m, offer, a=None):
     if but and not _HARMLESS.match(but[1]) and not (ok and len(but[1].split()) <= 9): return "condition"  # 'but only from the mobile balance' when that is the offer
     rest = NO_WALLET.sub(" ", t) if ok else t  # "don't use the wallet" is the limit itself, not a doubt about the purchase
     if _DOUBT.search(rest) or _IF.search(rest): return "condition"
+    if budget(t) == ("clear", None) or _LIFTED.search(t): return "change"  # "no limit any more, buy": the offer was made under that limit
     if _NOT_RENEWED.search(t): return "no_renewal"
     if _CHANGE.search(t) and "tarif" not in t: return "change"
     if _ELSEWHERE.search(t): return "other_payer"

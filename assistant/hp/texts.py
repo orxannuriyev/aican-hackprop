@@ -69,6 +69,7 @@ NO_SCHEDULE = "Gələcək tarixə aktivləşdirmə planlaşdırmaq mümkün deyi
 def no_schedule(packs):
     """Nothing can be set for a later date (HP-01): what the subscriber can do on that day instead."""
     return NO_SCHEDULE + "".join(f"{PACKS[i]['gb']} GB paketi ({PACKS[i]['days']} gün, {azn(PACKS[i]['price_q'])}) istədiyiniz gün mənə “{PACKS[i]['gb']} GB al” yazmaqla və ya {DIAL[i]} yığmaqla ala bilərsiniz. " for i in dict.fromkeys(packs)), ["HP-01", *dict.fromkeys(packs)]
+NO_ROAM = ("Rominq üçün ayrıca paket barədə məlumat bilik bazasında yoxdur, ölkələr üzrə qiymətlər də verilməyib. Dəqiq məlumat üçün onlayn dəstəkdə “Operator” yazın.", ["ROAM-06", "SUP-01"])
 ASK_NOW = "İndi aktiv etmək istəsəniz, “bəli” yazın: əvvəlcə təklifi göstərəcəyəm."
 
 def next_pack(i): return f" Siyahınızda {PACKS[i]['gb']} GB paket qalıb: istəsəniz, “{PACKS[i]['gb']} GB al” yazın, ayrıca təklif hazırlayım."
