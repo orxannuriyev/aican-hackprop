@@ -93,6 +93,7 @@ function candidates(list) {
 function evidence(list) {
   const d = el("details", "src"), s = el("summary"), dl = el("dl"); s.append("Mənbə");
   for (const x of list) { s.append(el("code", "", x.id)); dl.append(el("dt", "", x.title), el("dd", "", x.text)); }
+  if (LANG !== "az") dl.prepend(el("dd", "", "Mənbələrin mətni azərbaycancadır."));
   d.append(s, dl); return d;
 }
 const clock = t => new Date(t).toLocaleTimeString("az", { hour: "2-digit", minute: "2-digit" });
@@ -134,13 +135,14 @@ function render(d, before, at, vote) {
   if (d.offer) { closeCard("Yeni təkliflə əvəz olundu"); card = offerCard(d.offer); n.append(card); }
   else closeCard("Bu təklif artıq qüvvədə deyil");
   if (d.charges && d.charges.length) n.append(candidates(d.charges));
-  const note = d.reply.match(/Operator üçün xülasə:\s*(.+)/);
+  const note = d.reply.match(/(?:Operator üçün xülasə|Summary for the operator|Кратко для оператора):\s*(.+)/);
   if (note && navigator.clipboard) {
     const b = el("button", "copy", "Xülasəni kopyala");
     b.onclick = async () => { try { await navigator.clipboard.writeText(note[1].replace(/[“”]/g, "").trim()); b.textContent = "Kopyalandı"; } catch { b.textContent = "Kopyalanmadı, mətni seçin"; } };
     n.append(b);
   }
   if (d.sources && d.sources.length) n.append(evidence(d.sources));
+  if (d.untranslated) n.append(el("p", "untold", "Tərcümə hazırda alınmadı, cavab azərbaycancadır."));
   n.append(foot(d, at, vote));
   return n;
 }
@@ -233,7 +235,7 @@ const menu = open => { $("rail").classList.toggle("open", open); $("fold").setAt
 const closeMenu = () => { if ($("rail").classList.contains("open")) menu(false); };
 
 async function call(payload) {
-  const r = await fetch("/ui/message", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+  const r = await fetch("/ui/message", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, lang: LANG }) });
   if (!r.ok) throw new Error(r.status); return r.json();
 }
 const setBusy = b => { busy = b; document.body.toggleAttribute("data-busy", b); };
@@ -398,10 +400,10 @@ if (Speech) {
   const mic = $("mic"); let rec = null; mic.hidden = false;
   mic.onclick = () => {
     if (rec) { rec.stop(); return; }
-    rec = new Speech(); rec.lang = "az-AZ"; rec.interimResults = true; mic.setAttribute("aria-pressed", "true"); text.placeholder = "Danışın, yazıram";
+    rec = new Speech(); rec.lang = { az: "az-AZ", en: "en-US", ru: "ru-RU" }[LANG]; rec.interimResults = true; mic.setAttribute("aria-pressed", "true"); text.placeholder = "Danışın, yazıram";
     rec.onresult = e => { text.value = [...e.results].map(x => x[0].transcript).join(""); text.oninput(); };
     rec.onerror = e => { if (e.error !== "aborted" && e.error !== "no-speech") text.placeholder = "Mikrofon açılmadı, yazın"; };
-    rec.onend = () => { rec = null; mic.setAttribute("aria-pressed", "false"); if (text.placeholder === "Danışın, yazıram") text.placeholder = ASK; text.focus(); };
+    rec.onend = () => { rec = null; mic.setAttribute("aria-pressed", "false"); if (text.placeholder === T("Danışın, yazıram")) text.placeholder = ASK; text.focus(); };
     rec.start();
   };
 }

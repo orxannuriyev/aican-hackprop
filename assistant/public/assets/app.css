@@ -1,6 +1,7 @@
 /* Violet is the subscriber's mobile balance, cyan is the wallet, orange only ever means "this spends money". */
 @font-face{font-family:Onest;src:url(onest-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122}
 @font-face{font-family:Onest;src:url(onest-latin-ext.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20C4}
+@font-face{font-family:Onest;src:url(onest-cyrillic.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 :root{--violet-deep:#3b1672;--violet:#6a35b8;--lilac:#efe9f8;--lilac-line:#d9cdee;--cyan:#1398ad;--cyan-lit:#38c6d9;--cyan-soft:#e0f4f7;--orange:#d94a00;--ink:#000;--soft:#5d5866;--page:#f8f6fb;--line:#ddd6ea;--spring:cubic-bezier(.3,1.5,.5,1);--out:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -15,8 +16,11 @@ button:disabled{cursor:default}
 /* account rail */
 .rail{background:var(--violet-deep);color:#fff;padding:20px 22px 12px;display:flex;flex-direction:column;min-height:0;overflow:hidden;margin:12px 0 12px 12px;border-radius:30px}
 .brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand strong{font-size:46px;line-height:1;font-weight:800;letter-spacing:-.045em}
-.logo{display:flex;align-items:center;gap:10px}.logo .simka{width:92px;height:81px;flex:none}.logo i{font-style:normal;color:var(--cyan-lit)}
+.brand strong{font-size:42px;line-height:1;font-weight:800;letter-spacing:-.045em}
+.logo{display:flex;align-items:center;gap:10px}.logo .simka{width:84px;height:74px;flex:none}.logo i{font-style:normal;color:var(--cyan-lit)}
+.lang{position:relative;flex:none;margin-right:-8px;display:flex;align-items:center;gap:7px;height:38px;padding:0 13px;border-radius:19px;background:#ffffff24;font-size:15px;cursor:pointer;transition:background .2s}.lang:hover{background:#ffffff3d}.lang b{font-weight:600}
+.lang::after{content:"";width:6px;height:6px;border:solid #d5c5ef;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.lang select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;color:#000}.lang:focus-within{outline:3px solid var(--cyan-lit);outline-offset:2px}
 .fold{display:none}
 .panel{background:#4a2387;border-radius:20px;margin:18px -8px 0;padding:14px 12px 4px;flex:none}
 .money{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
@@ -164,7 +168,7 @@ details[open]::details-content{height:auto;opacity:1}
 .foot button svg{fill:none;transition:transform .3s var(--spring)}.foot .down svg{transform:rotate(180deg)}
 .foot button:hover{background:var(--lilac);color:var(--violet)}.foot .up:active svg{transform:scale(1.25) rotate(-10deg)}.foot .down:active svg{transform:rotate(170deg) scale(1.25)}
 .foot button[aria-pressed=true]{color:var(--violet)}.foot button[aria-pressed=true] svg{fill:#cdb8ee}
-.foot .said{margin-left:6px}
+.foot .said{margin-left:6px}.untold{margin:4px 0 0;font-size:14px;color:var(--soft)}
 
 /* "did that solve it?" */
 .choose{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
@@ -314,6 +318,7 @@ input[type=radio]{accent-color:var(--violet);width:18px;height:18px;margin:0}
   .rail{margin:0;border-radius:0 0 26px 26px;padding:calc(10px + env(safe-area-inset-top)) 18px 12px;max-height:100dvh}
   .rail.open{position:fixed;inset:0;z-index:5;border-radius:0}
   .brand strong{font-size:31px}.logo{gap:7px}.logo .simka{width:59px;height:52px}
+  .brand{gap:8px}.lang{margin:0 0 0 auto;padding:0 11px}
   .fold{display:block;font-size:15px;font-weight:600;padding:8px 15px;border-radius:18px;background:#ffffff24;color:#fff}
   .panel{margin:8px 0 0;padding:0;background:none;border-radius:0}.more,.details{display:none}
   .purse b{font-size:25px}.purse span{font-size:13px}.blend{height:6px;margin:3px 0 0}#blend-w{box-shadow:-3px 0 0 var(--violet-deep)}
@@ -340,3 +345,6 @@ input[type=radio]{accent-color:var(--violet);width:18px;height:18px;margin:0}
 @keyframes lift{from{transform:translateY(100%)}}
 @keyframes unroll{from{clip-path:inset(0 0 calc(100% - 135px) 0)}to{clip-path:inset(0)}}
 @media (prefers-reduced-motion:reduce){*,::before,::after,::backdrop{animation:none!important;transition:none!important}}
+
+/* Russian words are longer */
+@media (max-width:860px){:lang(ru) .greet h1,:lang(ru) .greet h2{font-size:clamp(25px,7.600vw,34px)}}

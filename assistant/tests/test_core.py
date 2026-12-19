@@ -104,4 +104,20 @@ class Feedback(unittest.TestCase):
         for d in (None, [], {}, {**self.ok, "value": "yes"}, {**self.ok, "kind": ["rating"]}, {**self.ok, "session_id": ""}, {**self.ok, "request_id": "r" * 201}, {**self.ok, "value": ["up"]}): self.assertIsNone(clean(d))
         self.assertEqual(clean({**self.ok, "value": "up"})[5:], (None, None)); self.assertIsNone(clean({**self.ok, "reason": "<b>"})[5])
 
+class Translation(unittest.TestCase):
+    src = "3 GB paket 9,00 AZN-dir. Dayandırmaq üçün *100*00# yığın və ya 2525-ə “AY-” göndərin."
+    def test_figures_codes_and_quoted_words_must_survive(self):
+        from hp.translate import faithful
+        ok = "The 3 GB package costs 9.00 AZN. To stop it dial *100*00# or send “AY-” to 2525."
+        self.assertTrue(faithful(self.src, ok))
+        for a, b in (("9.00", "8.00"), ("*100*00#", "*100*3#"), ("“AY-”", "“MONTH-”"), ("2525", "a number"), ("3 GB", "3 GB (30 days)")): self.assertFalse(faithful(self.src, ok.replace(a, b)), a)
+        self.assertFalse(faithful(self.src, ""))
+    def test_page_falls_back_to_the_original(self):
+        from unittest.mock import patch
+        from hp import translate
+        out = {"reply": self.src, "source_ids": ["NET-01"]}
+        self.assertIs(translate.view(out, "az"), out); self.assertIs(translate.view(out, "xx"), out); self.assertIs(translate.view(out, ["en"]), out)
+        with patch.object(translate, "text", return_value=None): r = translate.view(out, "ru")
+        self.assertEqual(r["reply"], self.src); self.assertTrue(r["untranslated"])
+
 if __name__ == "__main__": unittest.main()

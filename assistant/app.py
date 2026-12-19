@@ -5,7 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from hp import account as acc, db, engine, feedback, kb, llm, rag
+from hp import account as acc, db, engine, feedback, kb, llm, rag, translate
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 PUBLIC = Path(__file__).resolve().parent / "public"
@@ -50,7 +50,7 @@ def ui_turn(d):
 async def ui_message(request: Request):
     d = await body(request)
     if not d or not isinstance(d.get("message"), str) or not d["message"].strip() or not isinstance(d.get("session_id") or "", str): return UTF8(UNREADABLE)
-    return UTF8(await run_in_threadpool(ui_turn, d))
+    return UTF8(await run_in_threadpool(lambda: translate.view(ui_turn(d), d.get("lang"))))
 
 @app.get("/ui/account/{fixture}")
 async def ui_account(fixture: str):

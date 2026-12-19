@@ -19,6 +19,8 @@ AICan Azərbaycan dilində sualı cavablandırır, uyğun internet paketini tək
 | Bilik bazası, hibrid axtarış, indeks | `hp/kb.py`, `hp/rag.py`, `hp/index.py`, `db/kb_index.sql`, `kb/` |
 | Yükləmə cədvəli, xidmət haqları | `hp/topup.py`, `hp/charges.py` |
 | Hesab xidməti (giriş kodunu görən yeganə modul) | `hp/account.py` |
+| Səhifə dilləri (AZ, EN, RU) | `public/assets/i18n.js`, `hp/translate.py` |
+| Rəy və "həll olundumu?" | `hp/feedback.py` |
 | Baza | `hp/db.py`, `db/schema.sql`, `db/ops.sql` |
 
 ## Məlumatın seçilməsi: hibrid RAG
@@ -73,6 +75,14 @@ Hər `session_id` üçün son mesajlar, seçimlər (büdcə, pulqabı) və gözl
 
 Abunəçi naməlum çıxılmanın məbləğini yazır. AICan bazadakı eyni qiymətli xidmətləri, tərəfdaşı və hər birini dayandırmaq üçün SMS və ya kodu göstərir. Hesabda tutulma tarixçəsi olmadığı üçün konkret xidməti təsdiqləmir, ehtimal kimi göstərir.
 
+## Çat səhifəsi
+
+- **Müraciət**: ad istəyə bağlıdır, yalnız brauzerin həmin sessiyasında qalır, serverə getmir.
+- **Sürətli əməliyyatlar**: hər düymə adi mesaj göndərir, yəni alış yenə təklif və razılıqdan keçir.
+- **Rəy** (`POST /feedback`): 👍/👎, səbəb və istəyə bağlı şərh (255 simvol). Bazada söhbətin özü əvəzinə gizli açarla hesablanmış nişanı saxlanılır, şərhdəki uzun nömrələr və e-poçt örtülür, giriş kodu yazılmır. Yazı alınmasa, söhbətə təsir etmir.
+- **"Sualınıza cavab verə bildimmi?"**: 75 saniyə fəaliyyət olmayanda, mövzu üzrə bir dəfə. Təklif təsdiq gözləyərkən və ya istifadəçi yazarkən çıxmır.
+- **Dil**: AZ, EN, RU. Köməkçi həmişə Azərbaycan dilində qərar verir, hazır cavab sonra səhifə üçün tərcümə olunur. Kod tərcümədə rəqəmlərin, kodların və dırnaqdakı SMS mətnlərinin dəyişmədiyini yoxlayır, dəyişibsə orijinalı göstərir. `/chat` tərcümədən keçmir.
+
 ## Yoxlama nəticələri (19.12.2026, açıq ünvan)
 
 | Yoxlama | Nəticə |
@@ -97,7 +107,7 @@ Ssenariləri özümüz yazmışıq və təlimatı onların üzərində düzəltm
 
 ## Məhdudiyyətlər
 
-- Cavab dili Azərbaycan dilidir; rus və ingilis dilində sual başa düşülür.
+- `/chat` Azərbaycan dilində cavab verir; rus və ingilis dilində sual başa düşülür. Səhifədə tərcümə cavaba təxminən 1 saniyə əlavə edir, mənbə mətnləri Azərbaycan dilində qalır.
 - Üç paketdən başqası burada alınmır, yalnız qoşulma kodu verilir.
 - Hər iki model eyni vaxtda işləməsə, sərbəst sualların çoxuna tam cavab verilmir.
 - Tutulma tarixçəsi, rominq ölkə qiymətləri və 20–24,99 AZN yükləmə müddəti mənbədə yoxdur, bunu açıq deyirik.
