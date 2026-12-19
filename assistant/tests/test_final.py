@@ -163,7 +163,8 @@ class LiftedLimit(unittest.TestCase):
         w = World("wallet", decision("offer", "NET-02")); w.say("6 GB paket al")
         w.model = decision("offer", "NET-01", budget_op="set", budget_azn=10); d = w.say("pulqabından olar, amma 10 manatdan çox götürmə"); return w, d
     def test_the_wallet_limit_is_not_a_budget(self):
-        w, d = self.talk(); self.assertEqual((w.state["prefs"].get("wallet_cap_q"), w.state["prefs"].get("budget_q")), (1000, None)); self.assertEqual(picked(d), "NET-01")
+        w, d = self.talk(); self.assertEqual((w.state["prefs"].get("wallet_cap_q"), w.state["prefs"].get("budget_q")), (1000, None)); self.assertIsNone(d["offer"])
+        for part in ("ən çoxu 10,00 AZN icazə vermisiniz", "3 GB, 28 gün, 9,00 AZN"): self.assertIn(part, d["reply"])
     def test_lifting_the_limit_buys_nothing_and_offers_the_first_wish_again(self):
         for model in (decision("confirm", "NET-01"), decision("offer", "NET-01"), decision("confirm")):
             w, _ = self.talk(); w.model = model; d = w.say("yaxşı, limit yoxdur, al")
@@ -173,8 +174,9 @@ cases(LiftedLimit, "is_not_a_yes", ["yaxşı, limit yoxdur, al", "Bəli, büdcə
 
 class PublicCases(unittest.TestCase):
     def test_p06_a_yes_after_the_refused_wallet_does_not_revive_the_offer(self):
-        w = offered("split"); w.say("Pulqabımdan istifadə etmə."); d = w.say("Bəli.")
-        self.assertEqual((w.bought, w.a["mobile_q"], w.a["wallet_q"]), (0, 600, 500)); self.assertIn("Əvvəlki təklif qüvvədən düşüb", d["reply"]); self.assertEqual(picked(d), "NET-09")
+        for model in (decision("offer", "NET-01", wallet="no"), decision("confirm", "NET-01"), decision("decline")):  # whatever the model makes of the middle message
+            w = World("split", model); w.say("28 günlük 3 GB əlavə internet al."); t = w.say("Pulqabımdan istifadə etmə.")["reply"]; d = w.say("Bəli.")
+            self.assertIn("3,00 AZN çatmır", t); self.assertEqual((w.bought, w.posts, w.a["mobile_q"], w.a["wallet_q"]), (0, [], 600, 500)); self.assertIn("qüvvədən düşüb", d["reply"]); self.assertNotEqual(picked(d), "NET-01")
     def test_p01_the_tariff_is_named_with_its_price_and_period(self):
         w = World("standard", decision(reply="9 AZN.")); w.say("Tarifimi dəyişmədən 28 günə ən azı 3 GB internet istəyirəm. Ən ucuzu hansıdır?"); self.assertIn("8,00 AZN for 14 days [DM-03]", w.seen[-1][1])
 

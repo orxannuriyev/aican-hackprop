@@ -96,6 +96,11 @@ def limited_yes(m):
     t = plain(m)
     return "?" not in m and bool(_LEADS.match(t)) and _limit(t)
 
+def limit_only(m):
+    """A short message that only puts a limit on the money ('Pulqabımdan istifadə etmə.'): the offer is calculated again by the rules."""
+    t = plain(m)
+    return "?" not in m and len(t.split()) <= 9 and _limit(t)
+
 def _wrong_amount(t, offer, a, limits_kept=False):
     """A number that is not in this offer, or is there but for something else: '6 manat olsa' when 6 is only the mobile share, '6 gün' when it is money.
     Volume, period, price and the two shares are compared each with its own kind."""

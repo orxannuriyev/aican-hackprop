@@ -6,7 +6,7 @@ Order of work: claim the request and read the account in parallel -> understand 
 import json, re, time, uuid
 from concurrent.futures import ThreadPoolExecutor
 from . import account as acc, charges, clock, db, kb, llm, rag, terms, texts, topup
-from .consent import PROXY, REPORTED, _AGREE, _LIFTED, _QUANTITY, agrees, claims_consent, for_others, given_before, limited_yes, plain_yes, vetoes
+from .consent import PROXY, REPORTED, _AGREE, _LIFTED, _QUANTITY, agrees, claims_consent, for_others, given_before, limit_only, limited_yes, plain_yes, vetoes
 from .log import log
 from .rules import PACKS, azn, check, fits, judge, options
 
@@ -575,12 +575,12 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
         meta["provider"] = "rule"
         text, ids, a, r = buy(base, token, sid, rid, a, state, meta, message)
         return text, ids, a, {"receipt": r}
-    if a and offer and limited_yes(message) and not state.get("no_memory"):  # "yes, but only from the mobile balance": the rules decide whether that is this very offer
+    if a and offer and (limited_yes(message) or limit_only(message)) and not state.get("no_memory") and pack_named(message) in (None, offer["pack_id"]):  # "yes, but only from the mobile balance": the rules decide whether that is this very offer
         prefs = state.setdefault("prefs", {}); remember(prefs, {}, message, offer)
         if not stands(a, offer, prefs):  # the limit changes the offer: the old one is over, nothing is paid
             meta["provider"], meta["veto"] = "rule", "limit"
             return (*make_offer(a, state, offer["pack_id"], rid, message=message), a, {})
-        if agrees(message, offer, a, True):
+        if limited_yes(message) and agrees(message, offer, a, True):
             meta["provider"] = "rule"
             text, ids, a, r = buy(base, token, sid, rid, a, state, meta, message, True)
             return text, ids, a, {"receipt": r}
@@ -630,10 +630,10 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     no_wallet_before = prefs.get("wallet") == "no"
     remember(prefs, d, message, offer)
     if act_changes_pack(d, offer): d["act"] = "offer"  # "yes" to another pack than the one offered
-    if offer and a and d["act"] in ("offer", "confirm") and (terms.budget(message) == ("clear", None) or _LIFTED.search(terms.plain(message))):
-        # the limit under which this offer was made is gone: the pack it had ruled out is offered again, and nothing is bought by this message
-        meta["veto"] = "limit_lifted"; back = state.pop("blocked", None)
-        target = back if back and not pack_named(message) and judge(a, back, prefs)["ok"] else d.get("pack_id") or offer["pack_id"]
+    if a and d["act"] in ("offer", "confirm") and (offer or void and void.get("pack_id") in PACKS) and (terms.budget(message) == ("clear", None) or _LIFTED.search(terms.plain(message))):
+        # the limit is gone: the pack it had ruled out is offered again, and nothing is bought by this message even if an offer made under the limit is open
+        meta["veto"] = "limit_lifted"; back = state.pop("blocked", None) or (void or {}).get("pack_id")
+        target = back if back in PACKS and not pack_named(message) and judge(a, back, prefs)["ok"] else d.get("pack_id") or (offer or void)["pack_id"]
         return (*make_offer(a, state, target, rid), a, {})
     if d["act"] == "offer" and not offer and charges.about_charge(message) and not terms._WISH.search(kb.fold(message)): d = offline(message, None)  # a complaint about a charge is not an order
     if d["act"] == "offer" and not offer and not pack_named(message) and _ROAMING.search(kb.fold(message)):  # no pack was named: the model picked a domestic one for a roaming wish
