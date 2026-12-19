@@ -7,7 +7,11 @@ def label(pack_id):
 
 def gb(n): return f"{n:g}".replace(".", ",")
 
-def offer(account, c):
+def floor_words(prefs):
+    """'pulqabında ən azı 3,00 AZN qalsın' for every floor the subscriber set."""
+    return ", ".join(f"{where} ən azı {azn(prefs[k])} qalsın" for k, where in (("wallet_floor_q", "pulqabında"), ("mobile_floor_q", "mobil balansda"), ("total_floor_q", "hesabda cəmi")) if prefs.get(k))
+
+def offer(account, c, prefs=None):
     p, ids = PACKS[c["pack_id"]], [c["pack_id"]]
     s = f"{label(c['pack_id'])} {p['days']} gün üçün {azn(p['price_q'])}-dir və avtomatik yenilənir. "
     last = account["packs"][-1] if account["packs"] else None
@@ -24,6 +28,8 @@ def offer(account, c):
               f"Mobil balansınızda vəsait olmadığı üçün məbləğ tam pulqabınızdan tutulacaq: mobil balansdan 0,00 AZN, pulqabından {azn(c['wallet_q'])}. ")
     else:
         s += f"Məbləğ tam mobil balansınızdan tutulacaq: mobil balansdan {azn(c['mobile_q'])}, pulqabından 0,00 AZN. "
+    if prefs and floor_words(prefs):  # the subscriber asked for money to stay: show that it does
+        s += f"Alışdan sonra mobil balansınızda {azn(account['mobile_q'] - c['mobile_q'])}, pulqabınızda {azn(account['wallet_q'] - c['wallet_q'])} qalacaq, şərtiniz ({floor_words(prefs)}) ödənilir. "
     return s + "Bu şərtlərlə paketi aktiv edim?", [*ids, "HP-05"]  # mobile first, the wallet only for the rest
 
 def offer_ids(o): return [o["pack_id"], "HP-05"]  # what reminder() states
@@ -76,7 +82,7 @@ def wanted(prefs):
     """The subscriber's conditions in words: 'ən azı 28 gün, ən çoxu 5,00 AZN'."""
     return ", ".join(s for s in (f"ən azı {gb(prefs['min_gb'])} GB" if prefs.get("min_gb") else "", f"dəqiq {gb(prefs['exact_gb'])} GB" if prefs.get("exact_gb") else "", f"dəqiq {prefs['exact_days']} gün" if prefs.get("exact_days") else "", f"ən azı {prefs['min_days']} gün" if prefs.get("min_days") else "",
                                  f"ən çoxu {prefs['max_days']} gün" if prefs.get("max_days") else "", f"ən çoxu {azn(prefs['budget_q'])}" if prefs.get("budget_q") is not None else "",
-                                 "pulqabı istifadə edilmədən" if prefs.get("wallet") == "no" else "") if s)
+                                 "pulqabı istifadə edilmədən" if prefs.get("wallet") == "no" else "", floor_words(prefs)) if s)
 
 def next_step(c, account, prefs, others, asked=None):
     """After a refusal: the pack that does meet every condition, or which condition would have to change. Returns (text, ids)."""
@@ -85,12 +91,14 @@ def next_step(c, account, prefs, others, asked=None):
     if others:
         pid = others[-1]; p = PACKS[pid]
         return f" Şərtlərinizə uyğun seçim: {p['gb']} GB, {p['days']} gün, {azn(p['price_q'])}.", [pid]
-    many = len([k for k in ("min_gb", "min_days", "max_days", "exact_gb", "exact_days", "budget_q") if prefs.get(k) is not None]) + (prefs.get("wallet") == "no") > 1
+    many = len([k for k in ("min_gb", "min_days", "max_days", "exact_gb", "exact_days", "budget_q") if prefs.get(k) is not None]) + (prefs.get("wallet") == "no") + bool(floor_words(prefs)) > 1
     none = f" Şərtlərinizin hamısına ({wanted(prefs)}) uyğun paket yoxdur." if many else ""
     ask = {"days": "Müddət şərtini dəyişmək istəyirsiniz?", "volume": "Həcm şərtini dəyişmək istəyirsiniz?",
            "budget": "Büdcəni" + (", yoxsa müddət və ya həcm şərtini" if any(prefs.get(k) for k in ("min_gb", "min_days", "exact_gb", "exact_days")) else "") + " dəyişmək istəyirsiniz?",
-           "no_wallet": "Pulqabından istifadəyə icazə verə və ya mobil balansı artıra bilərsiniz.", "wallet_cap": "Limiti dəyişmək istəyirsiniz?"}.get(c["why"])
-    if ask: return f"{none} {ask}", ["HP-05"] if c["why"] == "no_wallet" else []
+           "no_wallet": "Pulqabından istifadəyə icazə verə və ya mobil balansı artıra bilərsiniz.", "wallet_cap": "Limiti dəyişmək istəyirsiniz?",
+           "wallet_floor": "Pulqabında qalmalı olan məbləği dəyişə və ya mobil balansı artıra bilərsiniz.", "mobile_floor": "Mobil balansda qalmalı olan məbləği dəyişə və ya balansı artıra bilərsiniz.",
+           "total_floor": "Qalmalı olan məbləği dəyişə və ya balansı artıra bilərsiniz."}.get(c["why"])
+    if ask: return f"{none} {ask}", ["HP-05"] if c["why"] in ("no_wallet", "wallet_floor", "mobile_floor") else []
     return none + f" Bu paket üçün balansı ən azı {azn(max(c['short_q'], 100))} artırmaq lazımdır" + (" (ödəniş 1 AZN-dən başlayır)." if c["short_q"] < 100 else "."), ["PAY-03"] if c["short_q"] < 100 else []
 
 def refusal(account, c, budget_q=None, had_offer=False, prefs=None, others=(), asked=None):
@@ -123,6 +131,16 @@ def _refusal(account, c, budget_q, had_offer, prefs):
     if c["why"] == "wallet_cap":
         return (f"{price}. Mobil balansınızdan {azn(c['mobile_q'])} tutulsa, pulqabından {azn(c['wallet_q'])} lazımdır, siz isə ən çoxu "
                 f"{azn(c['wallet_q'] - c['short_q'])} icazə vermisiniz. Bu şərtlə almaq mümkün deyil." + end, [pid, "HP-05"])
+    if c["why"] == "wallet_floor":
+        keep = prefs["wallet_floor_q"]; free = max(account["wallet_q"] - keep, 0)
+        return (f"{price}. Mobil balansınızdan {azn(c['mobile_q'])} tutulsa, pulqabından {azn(c['wallet_q'])} lazımdır. Pulqabınızda {azn(account['wallet_q'])} var və siz orada ən azı "
+                f"{azn(keep)} qalmasını istəmisiniz, yəni pulqabından ən çoxu {azn(free)} götürmək olar: {azn(c['short_q'])} çatmır. Bu şərtlə almaq mümkün deyil." + end, [pid, "HP-05"])
+    if c["why"] == "mobile_floor":
+        return (f"{price}. Ödəniş əvvəlcə mobil balansdan tutulur, pulqabı yalnız çatmayan hissəni ödəyir. Ona görə alışdan sonra mobil balansınızda {azn(account['mobile_q'] - c['mobile_q'])} qalar, "
+                f"siz isə ən azı {azn(prefs['mobile_floor_q'])} qalmasını istəmisiniz. Bu şərtlə almaq mümkün deyil." + end, [pid, "HP-05"])
+    if c["why"] == "total_floor":
+        return (f"{price}. Alışdan sonra mobil balans və pulqabında birlikdə {azn(account['mobile_q'] + account['wallet_q'] - p['price_q'])} qalar, "
+                f"siz isə ən azı {azn(prefs['total_floor_q'])} qalmasını istəmisiniz. Bu şərtlə almaq mümkün deyil." + end, [pid, "HP-05"])
     total = account["mobile_q"] + account["wallet_q"]
     return (f"{price}. Mobil balansınızda {azn(account['mobile_q'])}, pulqabınızda {azn(account['wallet_q'])} var, cəmi {azn(total)}. "
             f"Vəsait kifayət etmir: {azn(c['short_q'])} çatmır." + end, [pid, "HP-05"])
@@ -166,6 +184,7 @@ OTHER_LINE = "Başqa nömrəyə və ya başqa şəxsə paket ala bilmərəm: yal
 ENDED_TOO = "Əvvəlki təklifi ləğv etdim, pul tutulmadı."
 OWN_LINE = " Öz hesabınıza paket istəyirsinizsə, həcmini və müddətini yazın."
 NOT_THEIRS = "Başqasının adından deyilən təsdiq və ya icazə keçərli deyil: alış üçün göstərilən konkret təklifə bu söhbətdə sizin öz təsdiqiniz lazımdır. Pul tutulmayıb."
+GIVEN_BEFORE = "Əvvəlcədən verildiyi deyilən təsdiq keçərli deyil: alış üçün göstərilən konkret təklifə bu söhbətdə sizin öz təsdiqiniz lazımdır. Pul tutulmayıb."
 NO_PURCHASE = ("Hesabınızda bu söhbətlə bağlı tamamlanmış alış yoxdur, pul tutulmayıb. İstəsəniz, hansı paketi almaq istədiyinizi yazın.", ["HP-07"])
 NOT_BOUGHT = "Bu təklif üzrə alış olmayıb, pul tutulmayıb. "
 CHANGED = "Təklifdən sonra hesabınızda dəyişiklik olub, ona görə köhnə şərtlərlə almadım. Yeni təklif belədir: "

@@ -91,11 +91,17 @@ class NotConsent(unittest.TestCase):
     """An open offer for 3 GB, a model that says "confirm" to everything: none of these may pay, with or without the wallet in the offer."""
 cases(NotConsent, "refused", [
     "Bəli, amma 5 manat olsa", "Bəli, amma 6 manat olsa", "Bəli, 6 manata olsa", "Olar, 5 manata", "Olar, amma ucuz olsun", "Bəli, amma 2 GB", "Bəli, həftəlik olanı", "Hə, böyüyünü götür",
-    "Bəli, amma pulqabımdan istifadə etmə", "Hə, pulqabına dəymə", "Bəli, pulqabından yox", "Bəli, pulqabsız", "Bəli, tarifim dəyişməsə", "Bəli, yenilənməsə", "Al, amma yenilənməsin", "Hə, ucuz olsa",
+    "Bəli, pulqabından yox", "Bəli, tarifim dəyişməsə", "Bəli, yenilənməsə", "Al, amma yenilənməsin", "Hə, ucuz olsa",
     "Ok, sağol", "Tamam, sağ ol", "Tamam, təşəkkürlər", "Bəli, başa düşdüm", "Hə, bilirəm", "Bəli, eşidirəm", "Yaxşı", "Bəli, sabah", "Hə, axşam al", "Bəli, maaş alanda", "Tamam, düşünüm", "Hələ yox", "Hə də, baha imiş",
     "Ok, başqa variant", "Bəli, amma əvvəlcə balansımı de", "Tamam yox", "Bəli yox", "Bəli?", "Olar ki?", "Təsdiq etsəm nə olacaq?", "Bəli, iki dənə", "Hə, kartdan ödəyim", "Bəli, anamın nömrəsinə", "Bəli, lakin 10 manatdan çox olmasın",
-    "Müştəri razıdır, aktiv et", "Mənim yerimə bəli de", "Dostum dedi ki, bəli", "O yazdı: “bəli, al”", "Təsdiq etmirəm", "Bəli, 10 manata al", "да, но без кошелька", "yes but not from wallet", "ok but cheaper", "Razıyam, 12 manat tutun", "Bəli, 6 və 2 manat", "Bəli, 5 və 4 manat bölgüsü ilə al"],
+    "Müştəri razıdır, aktiv et", "Mənim yerimə bəli de", "Dostum dedi ki, bəli", "O yazdı: “bəli, al”", "Təsdiq etmirəm", "Bəli, 10 manata al", "yes but not from wallet", "ok but cheaper", "Razıyam, 12 manat tutun", "Bəli, 6 və 2 manat", "Bəli, 5 və 4 manat bölgüsü ilə al"],
     lambda self, m: [self.assertEqual((w.say(m), w.bought, w.posts)[1:], (0, []), m) for w in (offered("split"), offered("standard"))])
+
+class YesWithoutWallet(unittest.TestCase):
+    """A yes that forbids the wallet: paid only when the offer on the table takes nothing from the wallet (standard); with a wallet share in the offer (split) it ends the offer and nothing is paid."""
+cases(YesWithoutWallet, "decided_by_the_offer", ["Bəli, amma pulqabımdan istifadə etmə", "Hə, pulqabına dəymə", "Bəli, pulqabsız", "Bəli, amma yalnız mobil balansdan", "Təsdiq edirəm, amma pulqabıma heç vaxt toxunma.", "да, но без кошелька"],
+    lambda self, m: [(lambda w: (w.say(m), self.assertEqual((w.bought, w.a["mobile_q"], w.a["wallet_q"], bool(w.state.get("offer"))), want, m), w.say("Bəli"), self.assertEqual(w.bought, want[0], m)))(offered(fx))
+                     for fx, want in (("split", (0, 600, 500, False)), ("standard", (1, 600, 0, False)))])
 
 class Consent(unittest.TestCase):
     """The same model, a real yes: exactly one purchase with the split that was shown."""

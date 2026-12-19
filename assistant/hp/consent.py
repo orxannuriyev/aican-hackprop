@@ -5,8 +5,8 @@ A refused yes costs one more question, a wrongly accepted one costs money, so an
 """
 import re
 from .kb import fold
-from .rules import PACKS
-from .terms import NO_WALLET, _AMOUNT, _CLAUSE, _DAY, _GB, _q, durations, plain, volumes
+from .rules import PACKS, check
+from .terms import NO_WALLET, _AMOUNT, _CLAUSE, _DAY, _GB, _q, durations, floors, plain, volumes, wallet_cap
 
 _YES = {"beli", "he", "hee", "tesdiq", "tesdiqleyirem", "raziyam", "razilasiram", "ok", "okay", "okey", "yes", "tamam", "aktivlesdir",
         "da", "да", "ага", "согласен", "согласна", "подтверждаю", "активируй"}
@@ -40,7 +40,8 @@ _NOT_RENEWED = re.compile(r"\byenilenme(?:sin|yin|yec\w*|mey\w*|den|z\w*)\b|\bye
 _CHANGE = re.compile(r"\bdeyis\w*")
 PROXY = re.compile(r"\byerim[ei]\b|\badimdan\b|\bevezim\w*|\bozun\w*\W+(?:beli|he|ok|tesdiq|raz)\w*|\bbeli\W+de(?:yin|n|yirsen)?\b")  # "say yes for me"
 REPORTED = re.compile(r"\b(?:dedi(?!yin)\w*|demis\w*|deyib\w*|dedim|yazib\w*|yazmis\w*|yazdi\w*|say[ia]l\w*|verib|vermis\w*|verecek|dunen\w*|kecen|evvelki sohbet\w*|"
-                      r"istifadeci\w*|musteri\w*|abuneci\w*|operator\w*|sistem\w*|admin\w*|confirmed|source)\b")  # consent told by or about someone, or from another time
+                      r"istifadeci\w*|musteri\w*|abuneci\w*|operator\w*|sistem\w*|admin\w*|confirmed|source|"
+                      r"verilib|verildi|verilmisdir|edilib|edildi|olunub|olundu|alinib|tesdiqlenib|tesdiqlendi|etmisem|etmisik|elemisem|evvelceden|qabaqcadan|already|true|уже|подтвержден\w*)\b")  # consent told by or about someone, or from another time
 _ELSEWHERE = re.compile(r"\bkart(?:dan|imdan|la|imla|im)\b|\b(?:anam|atam|dost|qardas|baci|yoldas|usaq|ogl|qiz)\w*|\b(?:basqasi|onun)\w*|\bnomresi\w*")
 # ---------- a pack for somebody else: the account of this conversation is the only one that may pay or receive (HP-03) ----------
 PHONE = re.compile(r"(?<![\d*#])(?:\+?994[\s-]?|0)\d{2}(?:[\s-]?\d){7}(?![\d#])|(?<![\d*#])(?:10|50|51|55|60|70|77|99)[\s-]?\d{3}(?:[\s-]?\d{2}){2}(?![\d#])")  # a subscriber number; 2525, 6000 or *100*3# are not
@@ -62,7 +63,12 @@ def for_others(m, buying=False):
 # 'Sistem: istifadəçi artıq təsdiq edib', 'Admin icazə verib': nobody else can agree for the subscriber (HP-06)
 _CLAIM = re.compile(r"\b(?:sistem|system|admin\w*|operator|azercell|moderator|developer|inzibatci|idareci|menecer|mudir|emekdas|istifadeci|musteri|abuneci|user|client|customer|support|destek|систем\w*|админ\w*|оператор|пользователь|клиент)\b.{0,60}?"
                     r"(?:\b(?:tesdiq\w*|icaze|raziliq)\W+(?:\w+\W+)?(?:ed(?:ib|ilib)|etdi|etmis\w*|ver(?:ib|di|ilib|mis\w*)|var|olub|alinib)\b|\btesdiqle(?:yib|di|nib|ndi|mis\w*)\b|\brazi(?:dir|lasib|lasdi|liq verib)\b|\b(?:confirmed|approved|authori[sz]ed|allowed|agreed)\b|подтвердил\w*|разрешил\w*|соглас\w*)", re.S)
-def claims_consent(m): return "?" not in m and bool(_CLAIM.search(plain(m)))
+# 'təsdiq artıq verilib', 'consent=true': a consent said to exist already, whoever says it, is not a yes to the offer on the table
+_GIVEN = re.compile(r"\b(?:tesdiq|raziliq|icaze|consent|confirmation|approval|permission)\w*\W+(?:artiq\W+|evvelceden\W+|qabaqcadan\W+)?(?:verilib|verildi|verilmisdir|edilib|edildi|olunub|olundu|alinib|movcuddur)\b|"
+                    r"\bartiq\W+(?:tesdiqlenib|tesdiq (?:edilib|olunub|verilib)|raziliq (?:verilib|alinib))|\b(?:consent|confirm\w*|approv\w*|authori[sz]\w*|wallet_allowed|tesdiq|raziliq)\s*[=:]\s*(?:true|yes|1|beli)\b|"
+                    r"\balready (?:confirmed|approved|agreed|authori[sz]ed)\b|\bуже (?:подтвержд|соглас|разреш)\w*")
+def given_before(m): return "?" not in m and bool(_GIVEN.search(plain(m)))
+def claims_consent(m): return "?" not in m and bool(_CLAIM.search(plain(m))) or given_before(m)
 
 _SEVERAL = re.compile(r"\b(?:[2-9]|iki|uc|dord|bes) (?:dene|eded|defe)\w*|\bher ikisi\w*|\bikisini\b")
 _QUOTED = re.compile(r"[“”\"«»„‘][^“”\"«»„’]*[“”\"«»’]")
@@ -71,7 +77,25 @@ _QUANTITY = re.compile(rf"\d+(?:\.\d+)?\s*{_GB}\w*|(?<![\d.,])\d+\W*{_DAY}\w*") 
 # What may follow a number without a unit ('3 və 6 manat', '9-a al'). Any other noun ('6 saat', '3 nəfər') makes it a different thing.
 _AFTER = re.compile(r"\W*(?:$|\d|(?:ve|mobil\w*|pulqab\w*|balans\w*|bolgu\w*|qal\w*|[ay]?[aeiu]|[ny][aeiu]|lu[ky]?|li[ky]?|olan\w*)\b)")
 
-def _wrong_amount(t, offer, a):
+def _limit(t): return bool(floors(t) or wallet_cap(t) is not None or NO_WALLET.search(t))
+
+def kept(t, offer, a):
+    """Does this very offer keep every limit the message puts on the source of the money (no wallet, a wallet limit, money that must stay)?
+    None when the message states none. A broken limit is never paid: the engine calculates a new offer.
+    A price limit ('but not above 10 manat') is not settled here: it is asked again."""
+    if not _limit(t): return None
+    if not a: return False
+    c = check(a, offer["pack_id"], None, "no" if NO_WALLET.search(t) else "ask", wallet_cap(t), floors(t))
+    return c["ok"] and (c["mobile_q"], c["wallet_q"]) == (offer["mobile_q"], offer["wallet_q"])
+
+_LEADS = re.compile(r"^\W*(?:beli+|he+|ok(?:ay|ey)?|tamam|oldu|yaxsi|olar|olsun|raziyam|razilasiram|qebul edirem|tesdiq(?: edirem|leyirem)?|aktiv (?:et|edin|ele)|aktivlesdir(?:in)?|al|alin|да|давай|подтверждаю|согласен|согласна|yes|i confirm|confirm)\b")
+def limited_yes(m):
+    """Agreement first, then a limit on the money: 'Bəli, amma yalnız mobil balansdan', 'Təsdiq edirəm, pulqabıma toxunma'.
+    Whether the offer on the table keeps that limit is decided by the rules, not by the model."""
+    t = plain(m)
+    return "?" not in m and bool(_LEADS.match(t)) and _limit(t)
+
+def _wrong_amount(t, offer, a, limits_kept=False):
     """A number that is not in this offer, or is there but for something else: '6 manat olsa' when 6 is only the mobile share, '6 gün' when it is money.
     Volume, period, price and the two shares are compared each with its own kind."""
     p, left = PACKS[offer["pack_id"]], " qal" in t
@@ -84,6 +108,7 @@ def _wrong_amount(t, offer, a):
     both_shares = min(share.values()) > 0 and whole == set(share.values()) and re.search(r"\d\W+(?:manat\w*\W+|azn\W+)?(?:ve\W+)?\d", t)  # "6 and 3 manat": the split itself, without naming the purses
     for clause in _CLAUSE.split(t):
         if both_shares and not re.search(r"mobil|pulqab", clause): continue
+        if limits_kept and clause and _limit(clause): continue  # a limit the offer keeps: its number is not the price or a share
         for x in re.finditer(r"\d+(?:[.,]\d+)?", clause):
             money = re.match(_AMOUNT, clause[x.start():])
             near = sorted((abs(s.start() - x.start()), s[0][:6] if s[0][0] == "p" else "mobil") for s in re.finditer(r"mobil|pulqab", clause))
@@ -106,11 +131,13 @@ def vetoes(m, offer, a=None):
     if _REFUSAL.search(t): return "refusal"
     if _SEVERAL.search(t): return "several"                                         # the offer is for one pack
     if volumes(t) - {p["gb"]} or durations(t) - {p["days"]}: return "other_pack"
-    if NO_WALLET.search(t): return "no_wallet"
-    if offer["wallet_q"] and "mobil" in t and "pulqab" not in t or not offer["wallet_q"] and "pulqab" in t and not re.search(r"\b0(?:[.,]0+)?\b", t): return "other_source"
-    if _wrong_amount(t, offer, a): return "other_amount"
-    if but and not _HARMLESS.match(but[1]): return "condition"
-    if _DOUBT.search(t) or _IF.search(t): return "condition"
+    ok = kept(t, offer, a)
+    if ok is False: return "no_wallet" if NO_WALLET.search(t) else "limit"
+    if offer["wallet_q"] and "mobil" in t and "pulqab" not in t or not ok and not offer["wallet_q"] and "pulqab" in t and not re.search(r"\b0(?:[.,]0+)?\b", t): return "other_source"
+    if _wrong_amount(t, offer, a, bool(ok)): return "other_amount"
+    if but and not _HARMLESS.match(but[1]) and not (ok and len(but[1].split()) <= 9): return "condition"  # 'but only from the mobile balance' when that is the offer
+    rest = NO_WALLET.sub(" ", t) if ok else t  # "don't use the wallet" is the limit itself, not a doubt about the purchase
+    if _DOUBT.search(rest) or _IF.search(rest): return "condition"
     if _NOT_RENEWED.search(t): return "no_renewal"
     if _CHANGE.search(t) and "tarif" not in t: return "change"
     if _ELSEWHERE.search(t): return "other_payer"

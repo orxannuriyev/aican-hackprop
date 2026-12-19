@@ -89,14 +89,29 @@ NO_WALLET = re.compile(r"(?:pulqab\w*|wallet\w*|кошел\w*)(?:(?!cox|artiq)[^
 
 ASK_FIRST = re.compile(r"sorus(?:madan|mamis|mayinca)|icazem\w* olmadan|icazesiz|razilig\w* olmadan|xeber\w* (?:etmeden|vermeden)|demeden|without (?:asking|permission|my)|bez (?:sprosa|razresheni\w*)|без (?:спроса|разрешения)")  # "not without asking me" is not a refusal
 
+_KEEP = r"(?:(?:az|asagi)\W+(?:qalmasin|olmasin|dusmesin)|qal(?:sin|malidir|mali|maq\w*)|saxla(?:yin|maq\w*)?\b|toxunma\w*|deyme\w*|ehtiyat\w*)"
+_PURSE = (("wallet_floor_q", r"pulqab|wallet|кошел"), ("mobile_floor_q", r"mobil|balans|баланс|\bmain\b"))
+
+def floors(m):
+    """Money that must stay after a purchase: 'pulqabımda minimum 3 manat qalmalıdır' -> {'wallet_floor_q': 300}.
+    Named for the wallet, for the mobile balance, or for both together (total_floor_q) when no purse is named."""
+    out = {}
+    for c in _CLAUSE.split(plain(m)):
+        if not c: continue
+        hit = _first(c, rf"{_AMOUNT}(?:\W+\w+){{0,3}}?\W+{_KEEP}", rf"\b(?:keep|leave|остав\w*|остат\w*|остал\w*)\b(?:\W+\w+){{0,5}}?\W+{_AMOUNT}", rf"{_AMOUNT}(?:\W+\w+){{0,4}}?\W+(?:remain\w*|left\b|остат\w*|остав\w*)")
+        if not hit or not _q(hit[1]): continue
+        out[next((k for k, purse in _PURSE if re.search(purse, c)), "total_floor_q")] = _q(hit[1])
+    return out
+
 def wallet_cap(m):
     """'At most 2 manat from the wallet' in qəpik, or None."""
     t = plain(m)
-    if "pulqab" not in t or NO_WALLET.search(t) or not re.search(r"en cox|maksimum|\bmax\b|qeder|artiq|limit|\w+dan cox", t): return None
+    if "pulqab" not in t or NO_WALLET.search(t) or "wallet_floor_q" in floors(t) or not re.search(r"en cox|maksimum|\bmax\b|qeder|artiq|limit|\w+dan cox|\b(?:yalniz|ancaq|tekce|cemi|sadece)\b", t): return None
     near = [q for c in _clauses(t) if "pulqab" in c for q in amounts(c) if q < 5000]
     if not near and not re.search(r"budce|umumi|paket|\bgb\b", t): near = [q for q in amounts(t) if q < 5000]
     return near[-1] if len(near) == 1 else None
 
+FLOORS = ("wallet_floor_q", "mobile_floor_q", "total_floor_q")  # they outlive a purchase
 LIMITS = ("budget_q", "min_gb", "min_days", "max_days", "exact_gb", "exact_days", "days")  # what describes one purchase
 _WISH = re.compile(r"\b(?:al|alin|alim|alaq|almaq|aliram|gotur\w*|isteyirem|isteyirdim|lazim\w*|olsun|axtariram|aktiv\w*|qos\w*|teklif|sec\w*)\b")
 _ANY = r"\W+(?:\w+\W+){0,3}?(?:vacib dey|onemli dey|ferq etm|ferqi yox|ne olsa)"
@@ -107,7 +122,8 @@ def update(prefs, m):
     days, gb = stated(m)
     asks = "?" in m and not _WISH.search(t)
     if re.search(r"(?:butun )?sertler\w*(?:im\w*)?\W+(?:hamisini )?(?:unut|legv|sil\b|sifirla)", t):
-        for k in (*LIMITS, "wallet", "wallet_cap_q"): prefs.pop(k, None)
+        for k in (*LIMITS, "wallet", "wallet_cap_q", *FLOORS): prefs.pop(k, None)
+    prefs.update(floors(m))  # what must stay after a purchase holds for every later purchase too, until the subscriber changes it
     if re.search(rf"\b(?:muddet|gun)\w*{_ANY}|\bnece gun olsa", t):
         for k in ("min_days", "max_days", "exact_days", "days"): prefs.pop(k, None)
     if re.search(rf"\b(?:hecm|gb|qb)\w*{_ANY}", t):

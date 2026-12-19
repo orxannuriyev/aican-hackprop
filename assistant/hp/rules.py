@@ -9,7 +9,9 @@ def check(account, pack_id, budget_q=None, wallet="ask", cap_q=None, need=None):
 
     wallet: 'ask' (undecided), 'yes' or 'no' (the subscriber forbade using HackProp Wallet).
     cap_q: the most the subscriber allows to be taken from the wallet.
-    need: hard limits on the pack itself: min_gb, min_days, max_days, exact_gb, exact_days.
+    need: hard limits on the pack itself: min_gb, min_days, max_days, exact_gb, exact_days; and on what must stay
+    after the purchase: wallet_floor_q, mobile_floor_q, total_floor_q. The split is fixed by the service (mobile balance first),
+    so a floor can only allow or forbid the purchase, never move money between the two.
     """
     p, price = PACKS[pack_id], PACKS[pack_id]["price_q"]
     mobile = min(account["mobile_q"], price)
@@ -23,7 +25,10 @@ def check(account, pack_id, budget_q=None, wallet="ask", cap_q=None, need=None):
     elif budget_q is not None and price > budget_q: out.update(why="budget", short_q=price - budget_q)
     elif out["wallet_q"] and wallet == "no": out.update(why="no_wallet", short_q=out["wallet_q"])
     elif cap_q is not None and out["wallet_q"] > cap_q: out.update(why="wallet_cap", short_q=out["wallet_q"] - cap_q)
+    elif need.get("wallet_floor_q") and out["wallet_q"] > max(account["wallet_q"] - need["wallet_floor_q"], 0): out.update(why="wallet_floor", short_q=out["wallet_q"] - max(account["wallet_q"] - need["wallet_floor_q"], 0))
     elif out["wallet_q"] > account["wallet_q"]: out.update(why="funds", short_q=out["wallet_q"] - account["wallet_q"])
+    elif account["mobile_q"] - mobile < need.get("mobile_floor_q", 0): out.update(why="mobile_floor", short_q=need["mobile_floor_q"] - (account["mobile_q"] - mobile))
+    elif account["mobile_q"] + account["wallet_q"] - price < need.get("total_floor_q", 0): out.update(why="total_floor", short_q=need["total_floor_q"] - (account["mobile_q"] + account["wallet_q"] - price))
     else: out["ok"] = True
     return out
 

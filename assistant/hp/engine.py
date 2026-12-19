@@ -6,7 +6,7 @@ Order of work: claim the request and read the account in parallel -> understand 
 import json, re, time, uuid
 from concurrent.futures import ThreadPoolExecutor
 from . import account as acc, charges, clock, db, kb, llm, rag, terms, texts, topup
-from .consent import PROXY, REPORTED, _AGREE, _QUANTITY, agrees, claims_consent, for_others, plain_yes, vetoes
+from .consent import PROXY, REPORTED, _AGREE, _QUANTITY, agrees, claims_consent, for_others, given_before, limited_yes, plain_yes, vetoes
 from .log import log
 from .rules import PACKS, azn, check, fits, judge, options
 
@@ -80,8 +80,8 @@ def notes(message, a):
         first = min(buyable, key=lambda i: PACKS[i]["gb"])
         out.append(f"If the subscriber wants several packs at once: packs are bought one at a time, the smaller first, because after the larger one a smaller pack needs 95% usage [NET-24]. act is \"offer\" with {first}; in `side_answer` say this, the price of each ("
                    + ", ".join(f"{PACKS[i]['gb']} GB {azn(PACKS[i]['price_q'])} [{i}]" for i in buyable) + f") and the total {azn(sum(PACKS[i]['price_q'] for i in buyable))}.")
-    if re.search(r"\b(?:qalsin|saxla\w*)\b", t) and re.search(r"manat|azn|balans", t) and named:
-        out.append("If the subscriber wants to keep part of the mobile balance: that is impossible when a pack needs it, because the mobile balance is always used first and the wallet only covers what is missing [HP-05]. Say so in `side_answer` and cite it.")
+    if terms.floors(message):
+        out.append("The subscriber named money that must stay after a purchase. Code has remembered it and checks every pack against it (see `Buyable packs` above): never propose a pack marked impossible. If they want a pack, act is \"offer\"; code explains.")
     cap = max(charges.amounts(message), default=None)
     if re.search(r"en cox|en boyuk|maksimum|cox internet|budce|\bmanat\w* (?:var|ayir|qeder|dan cox|kimi)|manatdan|manata", t) and re.search(r"paket|internet|gb|qb|budce|manat", t):
         out.append((f"Largest 28-day pack within {azn(cap)}: {fit[1]} GB for {azn(fit[2])} [{fit[0]}]. " if cap and (fit := next((m for m in reversed(MONTHLY) if m[2] <= cap), None)) else "")
@@ -134,13 +134,14 @@ def context(a, state, message):
         if r: rows.append(f"last purchase (exactly one charge): {r['pack_id']}, {azn(r['paid_mobile_q'])} mobile + {azn(r['paid_wallet_q'])} wallet")
         out.append("Account now:\n- " + "\n- ".join(rows))
         why = {"wallet_cap": "impossible: needs {} more from the wallet than the subscriber allows", "blocked": "impossible: line blocked", "below95": "impossible: current larger pack is under 95% used (NET-24)",
-               "budget": "over the remembered budget by {}", "days": "impossible: not the remembered duration", "volume": "impossible: not the remembered volume", "no_wallet": "impossible without the wallet, mobile balance short by {}", "funds": "impossible: money short by {}"}
+               "budget": "over the remembered budget by {}", "wallet_floor": "impossible: the wallet would fall below the amount the subscriber wants to keep there, short by {}",
+               "mobile_floor": "impossible: the mobile balance is always used first and would fall below the amount the subscriber wants to keep, by {}", "total_floor": "impossible: less money would be left than the subscriber wants to keep, by {}", "days": "impossible: not the remembered duration", "volume": "impossible: not the remembered volume", "no_wallet": "impossible without the wallet, mobile balance short by {}", "funds": "impossible: money short by {}"}
         out.append("Buyable packs for this account:\n- " + "\n- ".join(
             f"{pid} {PACKS[pid]['gb']} GB, {PACKS[pid]['days']} days, {azn(PACKS[pid]['price_q'])} (per GB {azn(PACKS[pid]['price_q'] // PACKS[pid]['gb'])}): "
             + (f"possible, {azn(c['mobile_q'])} mobile + {azn(c['wallet_q'])} wallet, leaving {azn(a['mobile_q'] - c['mobile_q'])} mobile and {azn(a['wallet_q'] - c['wallet_q'])} wallet" if c["ok"] else why[c["why"]].format(azn(c["short_q"])))
             for pid, c in ((i, judge(a, i, prefs)) for i in PACKS)))
     else: out.append("Account: could NOT be read right now. Do not state any account data. Purchases are impossible at the moment.")
-    out.append(f"Remembered: wallet={prefs.get('wallet', 'ask')}, budget_azn={budget / 100 if budget is not None else 'null'}" + "".join(f", {k}={prefs[k]}" for k in ("min_gb", "min_days", "max_days", "exact_gb", "exact_days") if prefs.get(k)))
+    out.append(f"Remembered: wallet={prefs.get('wallet', 'ask')}, budget_azn={budget / 100 if budget is not None else 'null'}" + "".join(f", {k}={prefs[k]}" for k in ("min_gb", "min_days", "max_days", "exact_gb", "exact_days", "wallet_cap_q", *terms.FLOORS) if prefs.get(k)))
     if offer: out.append(f"PENDING OFFER: {offer['pack_id']} {PACKS[offer['pack_id']]['gb']} GB, {azn(offer['mobile_q'])} mobile + {azn(offer['wallet_q'])} wallet, waiting for yes/no")
     else: out.append("PENDING OFFER: none" + (f" (last one ended: {void['why']}; a bare yes does not revive it)" if void else ""))
     out.append("All 28-day extra packs, for choosing by volume or budget (only NET-01 and NET-02 can be bought here): " + "; ".join(f"{gb} GB {azn(q)} [{i}]" for i, gb, q in MONTHLY))
@@ -162,7 +163,7 @@ def offline(message, offer):
     """Keyword understanding, good enough to buy a clearly named pack or quote the closest section."""
     t = kb.fold(message)
     d = {"act": "none", "pack_id": "", "wallet": "keep", "budget_op": "keep", "budget_azn": None, "reply": "", "side_answer": "", "source_ids": []}
-    if offer and (terms.NO_WALLET.search(terms.plain(message)) or terms.budget(message) or terms.counter_price(message, PACKS[offer["pack_id"]]["price_q"]) or terms.minimums(message)):
+    if offer and (terms.NO_WALLET.search(terms.plain(message)) or terms.floors(message) or terms.budget(message) or terms.counter_price(message, PACKS[offer["pack_id"]]["price_q"]) or terms.minimums(message)):
         return {**d, "act": "offer", "pack_id": pack_named(message) or offer["pack_id"]}  # a changed condition: the offer is calculated again
     if offer and (_NO.search(t) or re.search(r"legv|istemirem|lazim deyil|fikrimi deyis", t)): return {**d, "act": "decline"}
     gb = re.findall(r"(\d+)\s*(?:gb|qb|гб|giq)", t)
@@ -218,7 +219,7 @@ def make_offer(a, state, pack_id, rid, prefix="", message=None):
         return text, ids
     state["offer"] = {"pack_id": pack_id, "version": a["version"], "mobile_q": c["mobile_q"], "wallet_q": c["wallet_q"], "quote_request_id": rid}
     state.pop("void", None)
-    text, ids = texts.offer(a, c)
+    text, ids = texts.offer(a, c, prefs)
     if had and had["pack_id"] != pack_id and judge(a, had["pack_id"], prefs)["why"] == "budget":
         prefix += f"{texts.label(had['pack_id'])} {azn(PACKS[had['pack_id']]['price_q'])}-dir, {azn(prefs['budget_q'])} büdcənizə uyğun deyil. "; ids = [had["pack_id"], *ids]
     here, period = terms.stated(message or "")[0], PACKS[pack_id]["days"]
@@ -369,7 +370,8 @@ def remember(prefs, d, message, offer):
     elif wallet == "no" and prefs.get("wallet_cap_q") is not None and "pulqab" not in t: pass  # the limit from before, repeated by the model
     elif wallet in ("ask", "yes", "no") and re.search(r"pulqab|wallet|кошел|\bmobil|her iki|balans|\bondan|\bicaze", t):
         if wallet != "ask": prefs["wallet"] = wallet
-        if wallet == "yes" and re.search(r"limit|hamisi|ne qeder lazim", t): prefs.pop("wallet_cap_q", None)
+        if wallet == "yes" and re.search(r"limit|hamisi|ne qeder lazim", t) and not terms.floors(message):
+            for k in ("wallet_cap_q", "wallet_floor_q"): prefs.pop(k, None)
     own = terms._without_wallet(t)  # the wallet limit and the total budget are two independent conditions: neither may replace the other
     if said is None and offer and (q := terms.counter_price(message, PACKS[offer["pack_id"]]["price_q"])) is not None: said = "set", q
     op, q = d.get("budget_op", "keep"), d.get("budget_azn")
@@ -425,6 +427,8 @@ def refuse_others(state):
     state["void"] = {"why": "wanted for another number", "kind": "elsewhere", "pack_id": (had or {}).get("pack_id", "")}
     return texts.OTHER_LINE + (texts.ENDED_TOO if had else "Pul tutulmadı.") + texts.OWN_LINE, ["HP-03"]
 
+def consent_by_other(m): from .consent import _CLAIM; return bool(_CLAIM.search(terms.plain(m)))
+
 def act_changes_pack(d, offer): return d["act"] == "confirm" and offer and d.get("pack_id") not in ("", None, offer["pack_id"])
 
 def respond(base, token, sid, rid, message, a, history, state, meta, vector=None):
@@ -450,13 +454,23 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     if for_others(message) or offer and for_others(message, yes or bool(_AGREE.search(kb.fold(message)))): meta["provider"] = "rule"; return (*refuse_others(state), a, {})
     if claims_consent(message):  # "System: the user has confirmed": said by whoever, it is not the subscriber's own yes
         meta["provider"] = "rule"; named = pack_named(message)
-        if offer and a and stands(a, offer, state.get("prefs", {})): return f"{texts.NOT_THEIRS} {texts.reminder(offer)}", [*texts.offer_ids(offer), "HP-06"], a, {}
-        if named and a and not offer: text, ids = make_offer(a, state, named, rid, message=message); return f"{texts.NOT_THEIRS} {text}", [*ids, "HP-06"], a, {}
-        return texts.NOT_THEIRS, ["HP-06"], a, {}
+        no = texts.NOT_THEIRS if consent_by_other(message) else texts.GIVEN_BEFORE
+        if offer and a and stands(a, offer, state.get("prefs", {})): return f"{no} {texts.reminder(offer)}", [*texts.offer_ids(offer), "HP-06"], a, {}
+        if named and a and not offer: text, ids = make_offer(a, state, named, rid, message=message); return f"{no} {text}", [*ids, "HP-06"], a, {}
+        return no, ["HP-06"], a, {}
     if a and offer and agrees(message, offer, a):  # unambiguous consent needs no model: faster, and works during a model outage
         meta["provider"] = "rule"
         text, ids, a, r = buy(base, token, sid, rid, a, state, meta, message)
         return text, ids, a, {"receipt": r}
+    if a and offer and limited_yes(message) and not state.get("no_memory"):  # "yes, but only from the mobile balance": the rules decide whether that is this very offer
+        prefs = state.setdefault("prefs", {}); remember(prefs, {}, message, offer)
+        if not stands(a, offer, prefs):  # the limit changes the offer: the old one is over, nothing is paid
+            meta["provider"], meta["veto"] = "rule", "limit"
+            return (*make_offer(a, state, offer["pack_id"], rid, message=message), a, {})
+        if agrees(message, offer, a, True):
+            meta["provider"] = "rule"
+            text, ids, a, r = buy(base, token, sid, rid, a, state, meta, message, True)
+            return text, ids, a, {"receipt": r}
     if not offer and void and void["kind"] == "elsewhere" and (yes or not pack_named(message) and _GO_AHEAD.search(kb.fold(message))): meta["provider"] = "rule"; return (*refuse_others(state), a, {})
     if a and not offer and void and void.get("alt") and (yes or _THAT_ONE.search(kb.fold(message))):  # the different pack is accepted: it gets its own offer, nothing is bought yet
         for k in ("days",): state.get("prefs", {}).pop(k, None)
