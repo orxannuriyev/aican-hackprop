@@ -13,11 +13,12 @@ RULES = (kb.ROOT / "prompts" / "system.md").read_text(encoding="utf-8")
 SYSTEM = RULES + kb.render()
 ACTS = ("offer", "confirm", "decline", "none")
 SCHEMA = {"type": "object", "additionalProperties": False,
-  "required": ["act", "pack_id", "wallet", "budget_azn", "reply", "side_answer", "source_ids"],
+  "required": ["act", "pack_id", "wallet", "budget_op", "budget_azn", "reply", "side_answer", "source_ids"],
   "properties": {
     "act": {"type": "string", "enum": list(ACTS)},
     "pack_id": {"type": "string", "enum": ["", *PACKS]},
-    "wallet": {"type": "string", "enum": ["ask", "yes", "no"]},
+    "wallet": {"type": "string", "enum": ["keep", "ask", "yes", "no"]},
+    "budget_op": {"type": "string", "enum": ["keep", "set", "clear"]},
     "budget_azn": {"anyOf": [{"type": "number"}, {"type": "null"}]},
     "reply": {"type": "string"},
     "side_answer": {"type": "string"},
@@ -97,15 +98,18 @@ def ask(provider, history, message, context, system=SYSTEM, model=None):
         or not all(isinstance(d.get(k), str) for k in ("reply", "side_answer")) or not isinstance(d.get("source_ids"), list)
         or (d["act"] == "none" and not d["reply"].strip()) or (d["act"] == "offer" and not d["pack_id"])):
         raise ProviderError("bad_output")
+    if d.get("budget_op") not in ("keep", "set", "clear"): d["budget_op"] = "keep"
+    if d.get("wallet") not in ("ask", "yes", "no"): d["wallet"] = "keep"
     d["source_ids"] = list(dict.fromkeys(i for i in d["source_ids"] if i in kb.ROWS))
     return d, {"provider": provider, "model": model or MODELS[provider], "llm_ms": round((time.monotonic() - t) * 1000), **usage}
 
-def decide(history, message, context, system=SYSTEM):
+def decide(history, message, context, system=SYSTEM, total=None):
     """First valid answer wins. The backup starts when the primary fails or is slow.
 
     Returns (decision or None, meta). None means no model answered in time.
     """
     start, pending, errors = time.monotonic(), {}, {}
+    total = min(total or TOTAL_S, TOTAL_S)
     hedge = HEDGE_S + (1.5 if hard(message) else 0)
     queue = [*ORDER, ORDER[0]]  # the last entry is one retry, used only if everything before it failed
     def launch():
@@ -114,16 +118,16 @@ def decide(history, message, context, system=SYSTEM):
     launch()
     while pending:
         spent = time.monotonic() - start
-        if spent >= TOTAL_S: break
+        if spent >= total: break
         may_hedge = len(queue) > 1
-        done, _ = wait(pending, timeout=max(hedge - spent, 0) if may_hedge else TOTAL_S - spent, return_when=FIRST_COMPLETED)
+        done, _ = wait(pending, timeout=min(max(hedge - spent, 0), total - spent) if may_hedge else total - spent, return_when=FIRST_COMPLETED)
         for f in done:
             p = pending.pop(f)
             try: d, meta = f.result()
             except ProviderError as e: errors[p] = str(e)
             except Exception as e: errors[p] = type(e).__name__
             else: return d, {**meta, "errors": errors, "hedged": len(queue) < len(ORDER)}
-        if (may_hedge and not done) or (queue and not pending and time.monotonic() - start < TOTAL_S - 2): launch()
+        if (may_hedge and not done) or (queue and not pending and time.monotonic() - start < total - 2): launch()
     for p in pending.values(): errors.setdefault(p, "slow")
     return None, {"provider": "none", "errors": errors}
 

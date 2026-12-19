@@ -39,15 +39,17 @@ SERVICES = [
  ("350 MB günlük internet", "Azercell", "gün", 99, "2525", "MINUS", "NET-12"),
  ("1,5 GB günlük internet", "Azercell", "gün", 199, "2525", "MINUS", "NET-13"),
  ("Həftəlik 2 GB internet", "Azercell", "həftə", 400, "2525", "2000-", "NET-09"),
+ ("3 GB internet paketi", "Azercell", "28 gün", 900, "2525", "AY-", "NET-01"),
+ ("6 GB internet paketi", "Azercell", "28 gün", 1200, "2525", "AY-", "NET-02"),
  ("DigiMax Günlük tarifi", "Azercell", "gün", 100, None, None, "DM-01"),
 ]
 # One free “STOP” ends every service of the provider.
 STOP_ALL = {"BG Mobile": ("4027", "VAS-02"), "Intellic": ("4011", "VAS-05"), "Beat Media": ("4026", "VAS-09"), "Lsim": ("4016", "VAS-14")}
 # Sections that state the stop command when the price section does not.
-STOP_SOURCE = {"KIN-01": "KIN-04", "YAN-02": "YAN-06", "NET-12": "NET-14", "NET-13": "NET-14", "NET-09": "NET-10", "DM-01": "GEN-02"}
+STOP_SOURCE = {"KIN-01": "KIN-04", "YAN-02": "YAN-06", "NET-12": "NET-14", "NET-13": "NET-14", "NET-09": "NET-10", "NET-01": "NET-07", "NET-02": "NET-07", "DM-01": "GEN-02"}
 
 _CHARGE = re.compile(r"tutul|tutur|tutub|cixil|cixir|cixib|cixar|yox olur|gedir|kesil|silin|azal|itir|odenis|abune|хара|спис|снима|uje|hara")
-_PERIOD = re.compile(r"her gun|hergun|gunluk|gunde|her ay|ayliq|ayda|her hefte|heftelik|каждый|davamli|daim|tekrar|yene")
+_PERIOD = re.compile(r"her gun|hergun|gunluk|gunde|her ay|ayliq|ayda|her hefte|heftelik|hefted|28 gun|каждый|davamli|daim|tekrar|yene")
 
 def amounts(text):
     """Money amounts in qəpik found in free text: '0,35 AZN', '35 qəpik', '1 manat 18 qəpik'."""
@@ -59,6 +61,15 @@ def amounts(text):
         for a in re.findall(r"(?<![\d.,])(\d{1,3})\s*(?:azn|manat|ман)", t): out.append(int(a) * 100)
     return list(dict.fromkeys(out))
 
+def period(text):
+    """How often the charge is taken, if the message says so. '28 gün' and 'ay' are different periods."""
+    t = fold(text)
+    if re.search(r"28 gun|iyirmi sekkiz gun", t): return "28 gün"
+    if re.search(r"her heft|heftelik|hefted[ae]|hefte\w* bir|кажд\w* недел|every week|weekly", t): return "həftə"
+    if re.search(r"her ay|ayliq|\bayda|ayd?an bir|кажд\w* месяц|every month|monthly", t): return "ay"
+    if re.search(r"her gun|hergun|gunluk|gunde|gunasiri|кажд\w* день|every day|daily", t): return "gün"
+    return None
+
 def about_charge(text):
     t = fold(text)
     return bool(_CHARGE.search(t) and (_PERIOD.search(t) or amounts(text)))
@@ -67,8 +78,8 @@ def find(text):
     """Candidates whose price equals an amount named in the message."""
     if not about_charge(text): return []
     want = set(amounts(text))
-    t = fold(text)
-    period = "gün" if re.search(r"her gun|hergun|gunluk|gunde", t) else "ay" if re.search(r"her ay|ayliq|ayda", t) else None
-    hits = [s for s in SERVICES if s[3] in want and (period is None or s[2] == period)]
+    every = period(text)
+    hits = [s for s in SERVICES if s[3] in want and (every is None or s[2] == every)]
+    if not hits and every == "ay": hits = [s for s in SERVICES if s[3] in want and s[2] == "28 gün"]  # "every month" is how people say 28 days; the period is shown as it is
     return [{"name": n, "provider": v, "period": per, "amount_q": q, "sms_to": to, "sms_text": txt,
              "source_ids": list(dict.fromkeys([src, STOP_SOURCE.get(src, src)]))} for n, v, per, q, to, txt, src in hits]

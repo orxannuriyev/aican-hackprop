@@ -270,6 +270,7 @@ details[open]::details-content{height:auto;opacity:1}
 .tower b{display:block;font-size:20px;letter-spacing:-.02em}.tower span{display:block;font-size:14px;color:var(--soft)}.tower .cost{font-weight:600;color:var(--ink);font-size:16px;margin-top:3px}
 .tower[aria-checked=true]{border-color:var(--violet)}.tower[aria-checked=true] i{background:var(--violet)}
 .tower.out i{background:var(--lilac-line);transform:scaleY(.82)}.tower.out{opacity:.6}
+#pick-raise{margin:-8px 0 18px}#pick-raise[hidden]{display:none}.maybe{margin:10px 0 0;font-size:14px;color:var(--soft)}
 #pick-note{margin:14px 0 18px;min-height:1.500em;color:var(--ink);font-weight:500}
 .solid:disabled{background:#cfc6dd}
 dialog[open]{animation:pop .3s var(--spring)}dialog[open]::backdrop{animation:fade .2s}

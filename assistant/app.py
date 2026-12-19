@@ -42,7 +42,7 @@ def ui_turn(d):
     else: body["fixture"] = d["fixture"] if d.get("fixture") in FIXTURES else "split"
     status, turn = acc.practice(demo_base(), "/practice/turn", body)
     if status != 200: return {"reply": "Sınaq hesabına qoşula bilmədim. Səhifəni yeniləyib yenidən yoxlayın.", "source_ids": [], "failed": True}
-    out = engine.handle(demo_base(), *(turn[k] for k in FIELDS))
+    out = engine.handle(demo_base(), *(turn[k] for k in FIELDS), quote=d["quote"] if isinstance(d.get("quote"), str) else None)
     return {**out, "session_id": turn["session_id"], "request_id": turn["request_id"], "sources": [
         {"id": i, "title": kb.ROWS[i]["title"], "text": kb.ROWS[i]["text"], "page": kb.ROWS[i].get("page")} for i in out["source_ids"]]}
 

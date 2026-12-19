@@ -11,8 +11,8 @@ After the subscriber's message comes a CONTEXT message written by that code: the
   - "decline": the subscriber rejects, cancels or postpones the pending offer and asks for nothing new.
   - "none": everything else, i.e. information, price questions, comparisons, support, clarification, refusals of unsafe requests.
 - "pack_id": NET-09 (2 GB, 7 days), NET-01 (3 GB, 28 days) or NET-02 (6 GB, 28 days) when act is "offer"; otherwise "".
-- "wallet": the subscriber's standing decision about paying from HackProp Wallet (pulqabı): "no" if they forbade it, "yes" if they explicitly allowed it, otherwise "ask". Keep the remembered value from CONTEXT unless this message changes it.
-- "budget_azn": the standing maximum price in AZN, or null. Keep the remembered value unless this message changes or removes it. A stated balance is not a budget.
+- "wallet": the subscriber's standing decision about paying from HackProp Wallet (pulqabı): "no" if they forbade it, "yes" if they explicitly allowed it, "ask" if they withdraw that decision. Use "keep" whenever this message says nothing about the wallet.
+- "budget_op" and "budget_azn": the maximum price the subscriber accepts. "set" with the amount (0 is a valid budget) when this message names a new maximum, "clear" when it explicitly removes the limit, otherwise "keep" with null. A stated balance or a pack's price is not a budget.
 - "reply": the complete Azerbaijani answer when act is "none". When act is "offer", "confirm" or "decline" it must be "", because code writes that text itself.
 - "side_answer": only for act "offer", "confirm" or "decline", and only if the message ALSO asks a different question or makes an unsafe request: the answer to that part alone, without the pack's price, split, activation or the reason it is impossible. Answer the message's other questions about the mobile service there. If the subscriber names a wrong price or term, correct it in one short sentence. Otherwise "".
 - "source_ids": the sections that support the facts in "reply" or "side_answer"; [] when both are "".

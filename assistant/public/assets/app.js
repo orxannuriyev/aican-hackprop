@@ -63,7 +63,8 @@ function offerCard(o) {
     const d = el("div", c + (q ? "" : " zero")); d.append(el("b", "", azn(q) + " ₼"), name); legend.append(d);
   }
   const act = el("div", "act"), yes = el("button", "pay", `${azn(p.price)} ₼ ödə və aktiv et`), no = el("button", "quiet", "İmtina et");
-  yes.onclick = () => send("Bəli, bu şərtlərlə aktiv et."); no.onclick = () => send("Yox, istəmirəm.");
+  // the id ties the button to this very offer: the server ignores it once another offer has taken its place
+  yes.onclick = () => { if (card === n) send("Bəli, bu şərtlərlə aktiv et.", o.quote_request_id); }; no.onclick = () => { if (card === n) send("Yox, istəmirəm."); };
   act.append(yes, no);
   n.append(top, el("p", "meta", `${p.days} gün qüvvədədir, avtomatik yenilənir`), split, legend, act, el("p", "ended"));
   return n;
@@ -80,10 +81,10 @@ function receiptCard(r, before, after) {
   n.append(h, t); return n;
 }
 function candidates(list) {
-  const n = el("div", "found");
+  const n = el("div", "found"); n.append(el("p", "maybe", "Ehtimal olunan xidmətlər"));
   for (const c of list) {
     const row = el("div", "cand"), d = el("div");
-    d.append(el("b", "", c.name), el("span", "", `${c.provider}, ${c.period === "gün" ? "gündə" : c.period === "ay" ? "ayda" : "həftədə"} ${azn(c.amount_q)} ₼`)); row.append(d);
+    d.append(el("b", "", c.name), el("span", "", `${c.provider}, ${c.period === "gün" ? "gündə" : c.period === "ay" ? "ayda" : c.period === "28 gün" ? "28 gündən bir" : "həftədə"} ${azn(c.amount_q)} ₼`)); row.append(d);
     if (c.sms_to) { const a = el("a", "", `${c.sms_to}-ə “${c.sms_text}”`); a.href = `sms:${c.sms_to}?&body=${encodeURIComponent(c.sms_text)}`; a.title = "SMS-i hazırla"; row.append(a); }
     else if (c.sms_text) { const a = el("a", "", c.sms_text); a.href = "tel:" + c.sms_text.replace("#", "%23"); row.append(a); }
     n.append(row);
@@ -133,7 +134,7 @@ function render(d, before, at, vote) {
   n.append(prose(d.reply));
   if (d.receipt) { closeCard("Təsdiqləndi"); n.append(receiptCard(d.receipt, before, d.account)); }
   if (d.offer) { closeCard("Yeni təkliflə əvəz olundu"); card = offerCard(d.offer); n.append(card); }
-  else closeCard("Bu təklif artıq qüvvədə deyil");
+  else if ("offer" in d) closeCard("Bu təklif artıq qüvvədə deyil");  // no field: the message was not processed, so the offer still stands
   if (d.charges && d.charges.length) n.append(candidates(d.charges));
   const note = d.reply.match(/(?:Operator üçün xülasə|Summary for the operator|Кратко для оператора):\s*(.+)/);
   if (note && navigator.clipboard) {
@@ -148,10 +149,10 @@ function render(d, before, at, vote) {
 }
 function followUps(d) {                         // one tap for the questions people ask next
   const box = $("next"); box.replaceChildren();
-  const ids = (d.sources || []).map(x => x.id), pack = Object.keys(PACKS).filter(k => ids.includes(k));
+  const pack = d.suggest || [];  // checked by the server against the account and every condition
   const list = d.receipt ? ["Yenilənməni necə dayandırım?", "Nə qədər balansım qaldı?"]
     : d.offer ? ["Tarifim dəyişəcək?", ...(d.offer.wallet_q ? ["Pulqabımdan istifadə etmə"] : []), "Avtomatik yenilənir?"]
-    : pack.length === 1 && d.account && !d.account.packs.length && d.account.line_status === "active" ? [`${PACKS[pack[0]].days === 7 ? "Həftəlik" : "28 günlük"} ${PACKS[pack[0]].gb} GB al`] : [];
+    : pack.length ? [`${PACKS[pack[0]].days === 7 ? "Həftəlik" : "28 günlük"} ${PACKS[pack[0]].gb} GB al`] : [];
   for (const q of list) { const b = el("button", "", q); b.onclick = () => send(q); box.append(b); }
 }
 function burst(from) {                          // the two payment colours fly off the receipt once
@@ -173,8 +174,8 @@ const safe = m => m.replace(/\d(?:[ -]?\d){11,}/g, "••••");
 function remember(message, d) {
   if (!d.session_id) return;
   const list = chats(), old = list.find(c => c.id === d.session_id), c = old || { id: d.session_id, title: safe(message).slice(0, 80), fixture: $("fixture").value, turns: [] };
-  const { reply, sources, offer, receipt, account, charges, request_id } = d;
-  c.turns = [...c.turns, { m: safe(message), t: Date.now(), d: { reply, sources, offer, receipt, account, charges, request_id } }].slice(-40); c.at = Date.now();
+  const { reply, sources, offer, receipt, account, charges, suggest, request_id } = d;
+  c.turns = [...c.turns, { m: safe(message), t: Date.now(), d: { reply, sources, offer, receipt, account, charges, suggest, request_id } }].slice(-40); c.at = Date.now();
   keep([c, ...list.filter(x => x !== old)]); current(c.id); listChats();
 }
 const change = (id, f) => { const list = chats(), c = list.find(x => x.id === id); if (c) { f(c); keep(list); } };
@@ -239,7 +240,7 @@ async function call(payload) {
   if (!r.ok) throw new Error(r.status); return r.json();
 }
 const setBusy = b => { busy = b; document.body.toggleAttribute("data-busy", b); };
-async function send(message) {
+async function send(message, quote) {
   message = message.trim(); if (!message || busy) return;
   setBusy(true); rest(); $("send").disabled = true; const mine = run;
   const hello = log.querySelector(".hello"); if (hello) hello.remove();
@@ -248,14 +249,14 @@ async function send(message) {
   const wait = el("div", "bot walk"); wait.setAttribute("role", "status"); wait.setAttribute("aria-label", "Cavab hazırlanır"); wait.append(simka("walker"));
   log.append(me, wait); bottom();
   try {
-    const d = await call({ message, session_id: session, fixture: $("fixture").value });
+    const d = await call({ message, session_id: session, fixture: $("fixture").value, quote });
     if (mine !== run) return;
     if (d.session_id) session = d.session_id;
     lastRequest = d.request_id || null; $("replay").disabled = !lastRequest;
     const answer = render(d, account, Date.now()); answer.classList.add("new"); wait.replaceWith(answer); showAccount(d.account); remember(message, d); followUps(d); watch(d);
     mood(d.receipt ? "yes" : "idle"); if (d.receipt) setTimeout(() => { const pal = answer.querySelector(".pal"); if (pal) burst(pal); }, 350);
     if (d.total_ms != null) $("tech").textContent = `Cavab ${(d.total_ms / 1000).toFixed(2).replace(".", ",")} saniyəyə hazır oldu (${{ anthropic: "Claude", openai: "OpenAI", rule: "qayda, modelsiz", none: "ehtiyat rejimi" }[d.provider] || "yaddaş"}).`;
-  } catch { if (mine === run) { mood("idle"); wait.className = "bot"; wait.removeAttribute("aria-label"); wait.replaceChildren(prose("Bağlantı kəsildi, mesaj çatmadı. İnterneti yoxlayıb yenidən göndərin.")); text.value = message; } }
+  } catch { if (mine === run) { mood("idle"); wait.className = "bot"; wait.removeAttribute("aria-label"); wait.replaceChildren(prose("Bağlantı kəsildi, cavab gəlmədi. İnterneti yoxlayıb yenidən göndərin. Eyni alış iki dəfə ödənilmir.")); text.value = message; } }
   finally { if (mine === run) { setBusy(false); $("send").disabled = false; bottom(); if (matchMedia("(min-width:861px)").matches) text.focus(); } }
 }
 
@@ -301,30 +302,33 @@ function hello() {                              // the quick actions are laid ou
 }
 
 // ---------- pack picker: what the budget buys and how it would be paid ----------
-let pick = null;
+let pick = null, chosen = false;                 // chosen: the subscriber moved the budget, so it is a real limit
 function openPicker() {
   const total = account ? account.mobile_q + account.wallet_q : 900;
-  $("budget").value = Math.min(15, Math.max(3, Math.floor(total / 100))); pick = null; drawPicker(); $("picker").showModal();
+  $("budget").value = Math.min(15, Math.max(3, Math.floor(total / 100))); pick = null; chosen = false; drawPicker(); $("picker").showModal();
 }
 function drawPicker() {
   const b = Number($("budget").value) * 100, box = $("towers"); $("budget-out").textContent = azn(b) + " ₼";
   $("budget").style.setProperty("--at", (b / 100 - 3) / 12 * 100 + "%");
   const fits = Object.keys(PACKS).filter(k => PACKS[k].price <= b);
-  if (!pick || !fits.includes(pick)) pick = fits.at(-1) || null;
+  if (!pick) pick = fits.at(-1) || null;
   if (!box.children.length) for (const k of ["NET-09", "NET-01", "NET-02"]) {
     const p = PACKS[k], t = el("button", "tower"), col = el("span", "col"), bar = el("i"); t.type = "button"; t.dataset.id = k; t.setAttribute("role", "radio");
     bar.style.height = p.gb / 6 * 100 + "%"; col.append(bar); t.append(col, el("b", "", p.gb + " GB"), el("span", "", p.days + " gün"), el("span", "cost", azn(p.price) + " ₼"));
-    t.onclick = () => { if (PACKS[k].price > Number($("budget").value) * 100) $("budget").value = PACKS[k].price / 100; pick = k; drawPicker(); }; box.append(t);
+    t.onclick = () => { pick = k; drawPicker(); }; box.append(t);
   }
   for (const t of box.children) { t.classList.toggle("out", !fits.includes(t.dataset.id)); t.setAttribute("aria-checked", t.dataset.id === pick); }
-  $("pick-go").disabled = !pick;
+  const short = pick ? PACKS[pick].price - b : 0;       // the budget belongs to the subscriber: show what is missing, never raise it for them
+  $("pick-go").disabled = !pick || short > 0; $("pick-raise").hidden = !(short > 0);
+  if (short > 0) { $("pick-raise").textContent = `Büdcəni ${azn(PACKS[pick].price)} ₼ et`; $("pick-note").textContent = `${PACKS[pick].gb} GB paket ${azn(PACKS[pick].price)} ₼-dir, büdcənizdən ${azn(short)} ₼ çoxdur.`; return; }
   if (!pick) { $("pick-note").textContent = "Bu büdcəyə paket yoxdur. Ən ucuzu 4,00 ₼-dir."; return; }
   const p = PACKS[pick], m = account ? Math.min(account.mobile_q, p.price) : p.price, w = p.price - m;
   $("pick-note").textContent = !account ? "" : account.line_status !== "active" ? "Xətt bağlı olduğu üçün paket hazırda alına bilməz." : w > account.wallet_q ? `Vəsaitiniz ${azn(w - account.wallet_q)} ₼ çatmır.`
     : w ? `${azn(m)} ₼ mobil balansdan, ${azn(w)} ₼ pulqabından ödənə bilər.` : "Mobil balansınız tam çatır.";
 }
-$("budget").oninput = drawPicker;
-$("picker").onclose = () => { if ($("picker").returnValue === "go" && pick) send(`${PACKS[pick].days === 7 ? "Həftəlik" : "28 günlük"} ${PACKS[pick].gb} GB internet al`); $("picker").returnValue = ""; };
+$("budget").oninput = () => { chosen = true; const b = Number($("budget").value) * 100; if (pick && PACKS[pick].price > b) pick = null; drawPicker(); };
+$("pick-raise").onclick = () => { chosen = true; $("budget").value = PACKS[pick].price / 100; drawPicker(); };
+$("picker").onclose = () => { if ($("picker").returnValue === "go" && pick) send(`${chosen ? `Büdcəm ən çoxu ${$("budget").value} manatdır. ` : ""}${PACKS[pick].days === 7 ? "Həftəlik" : "28 günlük"} ${PACKS[pick].gb} GB internet al`); $("picker").returnValue = ""; };
 
 // ---------- quick actions: every one of them ends as an ordinary message, so the offer and consent rules stay the same ----------
 const V = "#6a35b8", C = "#1398ad", line = (d, c = V) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;

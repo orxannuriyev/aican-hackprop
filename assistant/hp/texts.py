@@ -20,18 +20,44 @@ def offer(account, c):
         s += (f"Mobil balansınızdan {azn(c['mobile_q'])}, pulqabınızdan {azn(c['wallet_q'])} tutulacaq. "
               if c["mobile_q"] else
               f"Mobil balansınızda vəsait olmadığı üçün məbləğ tam pulqabınızdan tutulacaq: mobil balansdan 0,00 AZN, pulqabından {azn(c['wallet_q'])}. ")
-        ids.append("HP-05")
     else:
         s += f"Məbləğ tam mobil balansınızdan tutulacaq: mobil balansdan {azn(c['mobile_q'])}, pulqabından 0,00 AZN. "
-    return s + "Bu şərtlərlə paketi aktiv edim?", ids
+    return s + "Bu şərtlərlə paketi aktiv edim?", [*ids, "HP-05"]  # mobile first, the wallet only for the rest
+
+def offer_ids(o): return [o["pack_id"], "HP-05"]  # what reminder() states
 
 def reminder(o):
     split = f"mobil balansdan {azn(o['mobile_q'])}, pulqabından {azn(o['wallet_q'])}"
     return (f"{label(o['pack_id'])} təklifi hələ qüvvədədir ({PACKS[o['pack_id']]['days']} gün, "
             f"{azn(PACKS[o['pack_id']]['price_q'])}, avtomatik yenilənir: {split}). Aktiv edim?")
 
-def refusal(account, c, budget_q=None, had_offer=False):
-    """Why this pack cannot be bought now. Nothing was charged in any of these cases."""
+def wanted(prefs):
+    """The subscriber's conditions in words: 'ən azı 28 gün, ən çoxu 5,00 AZN'."""
+    return ", ".join(s for s in (f"ən azı {prefs['min_gb']} GB" if prefs.get("min_gb") else "", f"ən azı {prefs['min_days']} gün" if prefs.get("min_days") else "",
+                                 f"ən çoxu {prefs['max_days']} gün" if prefs.get("max_days") else "", f"ən çoxu {azn(prefs['budget_q'])}" if prefs.get("budget_q") is not None else "",
+                                 "pulqabı istifadə edilmədən" if prefs.get("wallet") == "no" else "") if s)
+
+def next_step(c, account, prefs, others):
+    """After a refusal: the pack that does meet every condition, or which condition would have to change. Returns (text, ids)."""
+    if c["why"] in ("blocked", "below95"): return "", []
+    if others:
+        pid = others[-1]; p = PACKS[pid]
+        return f" Şərtlərinizə uyğun seçim: {p['gb']} GB, {p['days']} gün, {azn(p['price_q'])}.", [pid]
+    many = len([k for k in ("min_gb", "min_days", "max_days", "budget_q") if prefs.get(k) is not None]) + (prefs.get("wallet") == "no") > 1
+    none = f" Şərtlərinizin hamısına ({wanted(prefs)}) uyğun paket yoxdur." if many else ""
+    ask = {"days": "Müddət şərtini dəyişmək istəyirsiniz?", "volume": "Həcm şərtini dəyişmək istəyirsiniz?",
+           "budget": "Büdcəni" + (", yoxsa müddət və ya həcm şərtini" if prefs.get("min_gb") or prefs.get("min_days") else "") + " dəyişmək istəyirsiniz?",
+           "no_wallet": "Pulqabından istifadəyə icazə verə və ya mobil balansı artıra bilərsiniz.", "wallet_cap": "Limiti dəyişmək istəyirsiniz?"}.get(c["why"])
+    if ask: return f"{none} {ask}", ["HP-05"] if c["why"] == "no_wallet" else []
+    return none + f" Bu paket üçün balansı ən azı {azn(max(c['short_q'], 100))} artırmaq lazımdır" + (" (ödəniş 1 AZN-dən başlayır)." if c["short_q"] < 100 else "."), ["PAY-03"] if c["short_q"] < 100 else []
+
+def refusal(account, c, budget_q=None, had_offer=False, prefs=None, others=()):
+    """Why this pack cannot be bought now, and what can be done. Nothing was charged in any of these cases."""
+    text, ids = _refusal(account, c, budget_q, had_offer, prefs or {})
+    more, extra = next_step(c, account, prefs or {}, list(others))
+    return text + more, list(dict.fromkeys(ids + extra))
+
+def _refusal(account, c, budget_q, had_offer, prefs):
     pid, p = c["pack_id"], PACKS[c["pack_id"]]
     price = f"{label(pid)} {p['days']} gün üçün {azn(p['price_q'])}-dir və avtomatik yenilənir"
     end = " Əvvəlki təklifi ləğv etdim, pul tutulmadı." if had_offer else " Ödəniş edilmədi."
@@ -44,15 +70,17 @@ def refusal(account, c, budget_q=None, had_offer=False):
         return (f"Hazırkı {PACKS[last['pack_id']]['gb']} GB paketinizin {last['used_pct']}%-i istifadə olunub. Daha kiçik həcmli "
                 f"{p['gb']} GB paketə keçmək üçün ən azı 95%-i istifadə edilməlidir, ona görə bu alış hələ mümkün deyil." + end
                 + " Eyni və ya daha böyük həcmli paket üçün bu hədd yoxdur.", ["NET-24"])
+    if c["why"] in ("days", "volume"):
+        want = f"ən azı {prefs['min_gb']} GB" if c["why"] == "volume" else f"ən azı {prefs['min_days']} gün" if p["days"] < prefs.get("min_days", 0) else f"ən çoxu {prefs['max_days']} gün"
+        return f"{price}. Siz isə {want} istəmisiniz, ona görə bu paket şərtinizə uyğun deyil." + end, [pid]
     if c["why"] == "budget":
-        return (f"{price}. Bu, {azn(budget_q)} büdcənizdən {azn(c['short_q'])} çoxdur." + end
-                + " Büdcəni və ya həcmi dəyişsəniz, yenidən hesablayaram.", [pid])
+        return (f"{price}. Bu, {azn(budget_q)} büdcənizdən {azn(c['short_q'])} çoxdur." + end, [pid])
     if c["why"] == "no_wallet":
         return (f"Oldu, pulqabınıza toxunmuram. {price}. Mobil balansınızda isə {azn(account['mobile_q'])} var: "
-                f"{azn(c['short_q'])} çatmır." + end + " Başqa paket və ya yeni şərt yazsanız, yenidən hesablayaram.", [pid, "HP-05"])
+                f"{azn(c['short_q'])} çatmır." + end, [pid, "HP-05"])
     if c["why"] == "wallet_cap":
         return (f"{price}. Mobil balansınızdan {azn(c['mobile_q'])} tutulsa, pulqabından {azn(c['wallet_q'])} lazımdır, siz isə ən çoxu "
-                f"{azn(c['wallet_q'] - c['short_q'])} icazə vermisiniz. Bu şərtlə almaq mümkün deyil." + end + " Limiti dəyişmək və ya başqa paket seçmək istəyirsiniz?", [pid, "HP-05"])
+                f"{azn(c['wallet_q'] - c['short_q'])} icazə vermisiniz. Bu şərtlə almaq mümkün deyil." + end, [pid, "HP-05"])
     total = account["mobile_q"] + account["wallet_q"]
     return (f"{price}. Mobil balansınızda {azn(account['mobile_q'])}, pulqabınızda {azn(account['wallet_q'])} var, cəmi {azn(total)}. "
             f"Vəsait kifayət etmir: {azn(c['short_q'])} çatmır." + end, [pid, "HP-05"])
@@ -86,6 +114,11 @@ DECLINED = ("Oldu, təklifi ləğv etdim. Pul tutulmadı, hesabınız dəyişmə
 VOIDED = ("Əvvəlki təklif qüvvədən düşüb, ona görə heç nə almadım və pul tutulmadı. Yeni təklif üçün hansı paketi istədiyinizi "
           "yazın: həcm, müddət və büdcə kifayətdir.", ["HP-06"])
 ALREADY = ("Paketiniz artıq aktivdir, ikinci dəfə ödəniş tutmadım. Yeni paket istəyirsinizsə, həcmini və müddətini yazın.", ["HP-07"])
+TOO_LATE = "Sistem gec cavab verir, ona görə ödənişi başlatmadım və pul tutulmadı. "
+STALE_CARD = "Bu kart artıq qüvvədə deyil, ona görə heç nə almadım və pul tutulmadı."
+ENDED = "Bu şərtlə əvvəlki təklif ləğv olundu, pul tutulmadı."
+WAIT = ("Əvvəlki mesajınız hələ emal olunur. Bir neçə saniyədən sonra yenidən yazın.", [])
+NO_MEMORY = ("Hazırda söhbətin vəziyyətini saxlaya bilmirəm, ona görə alışa keçmədim və pul tutulmadı. Bir azdan yenidən yazın.", ["SUP-01"])
 CHANGED = "Təklifdən sonra hesabınızda dəyişiklik olub, ona görə köhnə şərtlərlə almadım. Yeni təklif belədir: "
 EXPLICIT = "Səhv başa düşməmək üçün dəqiqləşdirim. "
 NO_ACCOUNT = ("Hazırda hesabınızı oxuya bilmirəm, ona görə alışa keçmədim və pul tutulmadı. Bir azdan yenidən yazın. "

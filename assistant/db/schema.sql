@@ -48,10 +48,19 @@ alter table hp.requests enable row level security;
 alter table hp.activations enable row level security;
 
 -- Round trip 1: claim the request atomically and load the conversation.
+-- Messages of one conversation are answered one at a time: otherwise a "no" and a "yes" sent together would both start from
+-- the same state, and the later writer would erase the other's decision. While an earlier message is being answered the caller
+-- gets status 'busy' with same = false and asks again.
 create or replace function hp.begin_turn(p_sid text, p_rid text, p_owner text) returns jsonb
 language plpgsql as $$
 declare r hp.requests; s hp.sessions; recovered boolean := false;
 begin
+  perform pg_advisory_xact_lock(hashtextextended(p_sid, 0));
+  if exists (select 1 from hp.requests where session_id = p_sid and request_id <> p_rid
+               and status = 'processing' and claimed_at > now() - interval '20 seconds')  -- longer than any turn may take
+     and not exists (select 1 from hp.requests where session_id = p_sid and request_id = p_rid) then
+    return jsonb_build_object('status', 'busy', 'same', false);
+  end if;
   insert into hp.requests(session_id, request_id, owner) values (p_sid, p_rid, p_owner)
     on conflict do nothing;
   if not found then
@@ -64,7 +73,7 @@ begin
       update hp.requests set owner = p_owner, claimed_at = now()
         where session_id = p_sid and request_id = p_rid and status = 'processing'
           and claimed_at < now() - interval '30 seconds';
-      if not found then return jsonb_build_object('status', 'busy'); end if;
+      if not found then return jsonb_build_object('status', 'busy', 'same', true); end if;
       recovered := true;
     end if;
   end if;
@@ -91,11 +100,15 @@ begin
   return true;
 end $$;
 
--- Purchase only: true for the single caller allowed to send /activate for this offer.
+-- Purchase only: true for the single caller allowed to send /activate for this offer, and only while the stored
+-- conversation still holds exactly this offer (a refusal or a newer offer ends the old one).
 create or replace function hp.claim_activation(p_sid text, p_quote text, p_rid text,
   p_pack text, p_version int, p_mobile int, p_wallet int) returns boolean
 language plpgsql as $$
 begin
+  perform 1 from hp.sessions where session_id = p_sid and state->'offer'->>'quote_request_id' = p_quote
+    and state->'offer'->>'pack_id' = p_pack for update;
+  if not found then return false; end if;
   insert into hp.activations(session_id, quote_request_id, request_id, pack_id, version, mobile_q, wallet_q)
     values (p_sid, p_quote, p_rid, p_pack, p_version, p_mobile, p_wallet) on conflict do nothing;
   return found;
@@ -117,5 +130,6 @@ end $$;
 -- Pin the search path so these functions cannot be redirected to look-alike objects.
 do $$ declare f regprocedure; begin
   for f in select p.oid::regprocedure from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'hp'
+    and p.proname in ('begin_turn', 'finish_turn', 'claim_activation')  -- search_kb (kb_index.sql) needs the vector schema and sets its own path
   loop execute format('alter function %s set search_path = hp, pg_temp', f); end loop;
 end $$;

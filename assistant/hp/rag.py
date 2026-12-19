@@ -5,7 +5,7 @@ only while it is small; "auto" starts searching once the base is longer than KB_
 """
 import os, re
 import httpx
-from . import charges, db, kb, llm
+from . import charges, clock, db, kb, llm
 
 MODE, FULL_MAX = os.getenv("KB_MODE", "hybrid"), int(os.getenv("KB_FULL_MAX", "60000"))
 ON = MODE == "hybrid" or (MODE == "auto" and sum(len(r["text"]) for r in kb.ROWS.values()) > FULL_MAX)
@@ -62,7 +62,7 @@ def sections(message, history, vector, cited, also, meta):
     emb = None
     try: emb = vector.result(timeout=EMBED_S) if vector else None
     except Exception as e: meta["embed_error"] = type(e).__name__
-    try: found = db.search_kb(list(set(kb.tokens(message))), emb, K); meta["search"] = "hybrid" if emb else "words"
+    try: found = llm._pool.submit(db.search_kb, list(set(kb.tokens(message))), emb, K).result(timeout=clock.left(2)); meta["search"] = "hybrid" if emb else "words"
     except Exception as e: found, meta["search_error"], meta["search"] = [], type(e).__name__, "memory"
     if not found: found = [r["source_id"] for _, r in kb.search(message, K)]
     if history:  # "and for 28 days?", "how do I stop all of them?": the previous question and the neighbours of the sections just cited

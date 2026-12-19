@@ -15,6 +15,7 @@ AICan Azərbaycan dilində sualı cavablandırır, uyğun internet paketini tək
 |---|---|
 | HTTP, çat səhifəsi | `app.py`, `public/` |
 | Dialoq və alış qaydaları | `hp/engine.py`, `hp/rules.py`, `hp/texts.py` |
+| Razılıq, abunəçinin şərtləri, ümumi vaxt limiti | `hp/consent.py`, `hp/terms.py`, `hp/clock.py` |
 | Modellər və ehtiyat keçid | `hp/llm.py`, `prompts/system.md` |
 | Bilik bazası, hibrid axtarış, indeks | `hp/kb.py`, `hp/rag.py`, `hp/index.py`, `db/kb_index.sql`, `kb/` |
 | Yükləmə cədvəli, xidmət haqları | `hp/topup.py`, `hp/charges.py` |
@@ -54,7 +55,7 @@ Modellər: `gpt-6-luna` (əsas, `reasoning.effort=none`), `claude-haiku-5-5` (eh
 
 ## Yaddaş
 
-Hər `session_id` üçün son mesajlar, seçimlər (büdcə, pulqabı) və gözləyən təklif Postgres-də ayrıca saxlanılır. Balans heç vaxt yaddaşdan götürülmür, hər mesajda hesab xidmətindən oxunur. Yeni büdcə, başqa paket və ya imtina köhnə təklifi ləğv edir. Çat səhifəsinin tarixçəsi istifadəçinin öz brauzerindədir və silinə bilər.
+Hər `session_id` üçün son mesajlar, şərtlər (büdcə, ən az həcm və müddət, pulqabı) və gözləyən təklif Postgres-də ayrıca saxlanılır. Şərtləri model unutsa da, kod saxlayır və hər təklifdən, təsdiqdən əvvəl yoxlayır. Eyni söhbətin paralel mesajları növbə ilə emal olunur. Balans heç vaxt yaddaşdan götürülmür, hər mesajda hesab xidmətindən oxunur. Yeni büdcə, başqa paket və ya imtina köhnə təklifi ləğv edir. Çat səhifəsinin tarixçəsi istifadəçinin öz brauzerindədir və silinə bilər.
 
 ## Təhlükəsizlik
 
@@ -123,7 +124,7 @@ psql "$DATABASE_URL" -f db/schema.sql -f db/kb_index.sql   # pgvector lazımdır
 .venv/bin/uvicorn app:app --port 8080
 ```
 
-Testlər: `tests/test_core.py`, `tests/test_purchase.py`, `tests/regression.py`, `tests/consent_stress.py`; axtarış və rejim müqayisəsi: `bench/retrieval.py`, `bench/judge.py`; sınaq imtahanı: `bench/mock_exam.py`.
+Testlər: `tests/test_core.py`, `tests/test_audit.py` (modelsiz və şəbəkəsiz; baza testləri üçün `TEST_DATABASE_URL` lazımdır), `tests/test_purchase.py`, `tests/regression.py`, `tests/consent_stress.py`; axtarış və rejim müqayisəsi: `bench/retrieval.py`, `bench/judge.py`; sınaq imtahanı: `bench/mock_exam.py`.
 
 ## Hazır komponentlər
 
