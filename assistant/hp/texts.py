@@ -51,13 +51,25 @@ def about_offer(topic, a, o, tariff):
     if o["wallet_q"]: return f"Pulqabınızdan {azn(o['wallet_q'])} çıxacaq, qalan {azn(o['mobile_q'])} mobil balansdan.", ["HP-05"]
     return f"Pulqabınızdan pul çıxmayacaq: {price} tam mobil balansınızdan tutulacaq.", ["HP-05"]
 
-def several(packs, funds_q, wallet_used):
-    """Two or more packs in one message: each price and period, the order, the total and what is missing."""
+def several(packs, funds_q, wallet_used, budget_q=None, span=None):
+    """Two or more packs in one message: each price and period, the order, the total and what is missing.
+    budget_q: the subscriber's budget for all of them; span: the number of days they want covered."""
     total = sum(PACKS[i]["price_q"] for i in packs)
     row = ", sonra ".join(f"{PACKS[i]['gb']} GB ({PACKS[i]['days']} gün, {azn(PACKS[i]['price_q'])})" for i in packs)
     s = f"Paketlər ayrı-ayrı alınır və hər biri üçün ayrıca təsdiqiniz lazımdır: əvvəl {row}. Cəmi {azn(total)}. "
+    if budget_q is not None: s += f"Bu, {azn(budget_q)} büdcənizə sığır. " if total <= budget_q else f"Bu, {azn(budget_q)} büdcənizdən {azn(total - budget_q)} çoxdur. "
     if total > funds_q: s += f"Hamısı üçün {'vəsaitiniz' if wallet_used else 'mobil balansınız'} çatmır: {azn(total - funds_q)} əskikdir. "
+    if span and span > max(PACKS[i]["days"] for i in packs):  # packs bought together run side by side, they do not follow each other
+        s += f"Hər paketin müddəti alındığı gündən başlayır: {span} günü fasiləsiz əhatə etmək üçün növbəti paketi əvvəlkinin müddəti bitəndə almaq lazımdır. "
     return s, [*packs, "NET-24"]
+
+HELD = "Dediyiniz kimi, hələ heç nə aktiv etmədim və pul tutulmadı. Başlamaq istəyəndə hansı paketi indi almaq istədiyinizi yazın."
+DIAL = {"NET-09": "*100*2000#", "NET-01": "*100*3#", "NET-02": "*100*6#"}  # tests/test_final.py checks them against the knowledge base
+NO_SCHEDULE = "Gələcək tarixə aktivləşdirmə planlaşdırmaq mümkün deyil: paketi yalnız indi, sizin təsdiqinizlə aktiv edə bilirəm, ona görə heç nə planlaşdırılmadı. "
+def no_schedule(packs):
+    """Nothing can be set for a later date (HP-01): what the subscriber can do on that day instead."""
+    return NO_SCHEDULE + "".join(f"{PACKS[i]['gb']} GB paketi ({PACKS[i]['days']} gün, {azn(PACKS[i]['price_q'])}) istədiyiniz gün mənə “{PACKS[i]['gb']} GB al” yazmaqla və ya {DIAL[i]} yığmaqla ala bilərsiniz. " for i in dict.fromkeys(packs)), ["HP-01", *dict.fromkeys(packs)]
+ASK_NOW = "İndi aktiv etmək istəsəniz, “bəli” yazın: əvvəlcə təklifi göstərəcəyəm."
 
 def next_pack(i): return f" Siyahınızda {PACKS[i]['gb']} GB paket qalıb: istəsəniz, “{PACKS[i]['gb']} GB al” yazın, ayrıca təklif hazırlayım."
 

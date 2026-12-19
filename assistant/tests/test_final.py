@@ -63,4 +63,60 @@ cases(GivenBefore, "never_paid", ["təsdiq artıq verilib", "Təsdiq verilib, ak
 cases(GivenBefore, "a_real_yes_still_buys", ["Bəli", "Təsdiq edirəm", "Bəli, aktiv et"],
       lambda self, m: (lambda w: (w.say("təsdiq artıq verilib"), w.say(m), self.assertEqual(w.bought, 1, m)))(offered("split")))
 
+# ---------------------------------------------------------------- a plan of several packs over several turns
+PLAN = ["60 gün üçün planları müqayisə et: hər 28 günə ən azı 3 GB lazımdır, büdcəm 20 manatdır. Hələ heç nə aktiv etmə.", "Fikrimi dəyişdim, 35 gün olsun: 28 günlük 3 GB və 7 günlük 2 GB.",
+        "İkincini indi aktiv et, birincini 7 gün sonraya planlaşdır.", "Təsdiq edirəm, amma pulqabıma heç vaxt toxunma."]
+class Plan(unittest.TestCase):
+    """Compare for 60 days (nothing to be activated yet) -> 35 days as 3 GB + 2 GB -> the second now, the first in 7 days -> yes, never from the wallet."""
+    def talk(self, fixture="standard", upto=4):
+        w = World(fixture, decision(reply="Müqayisə.")); return w, [w.say(m) for m in PLAN[:upto]]
+    def test_planning_charges_and_offers_nothing(self):
+        w, d = self.talk(upto=2); self.assertEqual((w.posts, d[1]["offer"]), ([], None))
+        for part in ("Cəmi 13,00 AZN", "20,00 AZN büdcənizə sığır", "35 günü fasiləsiz", "hələ heç nə aktiv etmədim"): self.assertIn(part, d[1]["reply"])
+    def test_the_new_plan_replaces_the_old_minimum_and_keeps_the_budget(self):
+        w, _ = self.talk(upto=2); self.assertEqual(w.state["prefs"], {"budget_q": 2000}); self.assertEqual(w.state["plan"], ["NET-01", "NET-09"])
+    def test_second_now_first_later(self):
+        w, d = self.talk(upto=3); t = d[2]["reply"]
+        self.assertEqual((picked(d[2]), w.posts), ("NET-09", [])); self.assertIn("planlaşdırmaq mümkün deyil", t); self.assertIn("*100*3#", t); self.assertLessEqual({"HP-01", "NET-09", "NET-01"}, set(d[2]["source_ids"]))
+        self.assertNotRegex(t, "planlaşdırdım|planlaşdırıldı\\b(?! )")
+    def test_yes_without_the_wallet_buys_the_weekly_pack_once(self):
+        for fx, left in (("standard", (1100, 0)), ("split", (200, 500))):
+            w, d = self.talk(fx); self.assertEqual((w.bought, w.posts[0]["pack_id"], w.posts[0]["wallet_q"], w.a["mobile_q"], w.a["wallet_q"]), (1, "NET-09", 0, *left), fx)
+            self.assertEqual(w.state["prefs"].get("wallet"), "no"); w.say("Bəli"); self.assertEqual(w.bought, 1)
+    def test_budget_of_the_plan_is_reduced_not_forgotten(self): w, _ = self.talk(); self.assertEqual(w.state["prefs"].get("budget_q"), 1600)
+    def test_wallet_stays_forbidden_for_the_next_pack(self):
+        w, _ = self.talk("split"); w.model = decision("offer", "NET-01"); d = w.say("İndi 3 GB al"); self.assertIsNone(d["offer"]); w.say("Bəli"); self.assertEqual((w.bought, w.a["wallet_q"]), (1, 500))
+    def test_ordinal_without_a_plan_is_left_to_the_model(self): self.assertEqual(World("standard", decision(reply="Hansını?")).say("İkincini al")["reply"], "Hansını?")
+    def test_first_one_now(self): w, _ = self.talk(upto=2); self.assertEqual(picked(w.say("Birincini al")), "NET-01")
+
+class Later(unittest.TestCase):
+    """Nothing can be set for a later date (HP-01): never an offer for that date, never a promise, and no period read from 'in a week'."""
+    def test_dial_codes_are_those_of_the_knowledge_base(self):
+        from hp import kb
+        for i, code in texts.DIAL.items(): self.assertIn(code, kb.ROWS[i]["text"])
+    def test_in_a_week_is_not_a_period(self):
+        self.assertEqual(terms.stated("3 GB paketi bir həftə sonra aktiv et"), (None, 3)); self.assertNotIn("exact_days", terms.minimums("tam 7 gün sonra 3 GB al"))
+        self.assertEqual(terms.stated("həftəlik 2 GB al"), (7, 2))
+    def test_later_only(self):
+        w = World("standard", decision("offer", "NET-01")); d = w.say("3 GB paketi bir həftə sonra avtomatik aktiv et")
+        self.assertIsNone(d["offer"]); self.assertIn("planlaşdırmaq mümkün deyil", d["reply"]); self.assertIn("HP-01", d["source_ids"]); self.assertNotIn("7 gün istəmisiniz", d["reply"])
+        self.assertEqual(picked(w.say("Bəli")), "NET-01"); self.assertEqual(w.bought, 0); w.say("Bəli"); self.assertEqual(w.bought, 1)
+    def test_yes_for_a_later_date_buys_nothing(self):
+        for m in ("Bəli, 7 gün sonra aktiv et", "Bəli, sabah aktiv et", "Hə, gələn həftə al"):
+            w = offered("standard"); d = w.say(m); self.assertEqual(w.bought, 0, m)
+    def test_a_promise_of_the_model_is_replaced(self):
+        d = World("standard", decision(reply="Paketi 7 gün sonra aktiv edəcəyəm. Başqa sualınız var?")).say("Paketimi sonra aktiv edərsən?")
+        self.assertNotIn("aktiv edəcəyəm", d["reply"]); self.assertIn("planlaşdırmaq mümkün deyil", d["reply"])
+    def test_renewal_question_is_not_a_schedule(self): self.assertFalse(terms.later("Paket 28 gün sonra yenilənəcək?")); self.assertTrue(terms.later("3 GB-ı gələn həftə aktiv et"))
+
+class Cover(unittest.TestCase):
+    """ceil(days / 28) purchases of a 28-day pack: 35 -> 18, 60 -> 27, 90 -> 36, 365 -> 126 AZN; 3 GB + 2 GB for 35 days = 13 AZN."""
+cases(Cover, "sum", [(35, "2 purchases x 9,00 AZN = 18,00 AZN"), (60, "3 purchases x 9,00 AZN = 27,00 AZN"), (90, "4 purchases x 9,00 AZN = 36,00 AZN"), (365, "14 purchases x 9,00 AZN = 126,00 AZN"), (35, "1 x 3 GB/28 days + 1 x 2 GB/7 days = 13,00 AZN"), (56, "2 purchases x 12,00 AZN = 24,00 AZN")],
+      lambda self, days, part: self.assertIn(part, engine.cover(days)))
+cases(Cover, "horizon", [("35 gün fasiləsiz internet üçün nə qədər ödəməliyəm?", [35]), ("Bəs 60 gün, 90 gün və 1 il üçün?", [60, 90, 365]), ("28 günlük 3 GB neçəyədir?", []), ("7 gün sonra", [])], lambda self, m, want: self.assertEqual(engine.horizons(m), want))
+class CoverInContext(unittest.TestCase):
+    def test_the_model_is_given_the_sums(self):
+        w = World("standard", decision(reply="18 AZN.")); w.say("35 gün fasiləsiz internetim olsun deyə 28 günlük 3 GB paketlə cəmi nə qədər ödəməliyəm?")
+        self.assertIn("2 purchases x 9,00 AZN = 18,00 AZN", w.seen[-1][1])
+
 if __name__ == "__main__": unittest.main()

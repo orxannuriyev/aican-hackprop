@@ -80,6 +80,10 @@ def notes(message, a):
         first = min(buyable, key=lambda i: PACKS[i]["gb"])
         out.append(f"If the subscriber wants several packs at once: packs are bought one at a time, the smaller first, because after the larger one a smaller pack needs 95% usage [NET-24]. act is \"offer\" with {first}; in `side_answer` say this, the price of each ("
                    + ", ".join(f"{PACKS[i]['gb']} GB {azn(PACKS[i]['price_q'])} [{i}]" for i in buyable) + f") and the total {azn(sum(PACKS[i]['price_q'] for i in buyable))}.")
+    if terms.later(message):
+        out.append("Nothing can be scheduled here: a pack can only be activated now, after the subscriber's own confirmation of a concrete offer [HP-01]. Say that nothing was scheduled and what they can do on that day (write again, or use the pack's own activation code). Never write that something was planned, set or will be activated later.")
+    for days in horizons(message):
+        out.append(cover(days) + ". These are purchases the subscriber would make later (or renewals), not charges made now; a pack's period starts on the day it is bought, so packs bought together run side by side. Use these numbers, do not recalculate; give the count of purchases with each sum.")
     if terms.floors(message):
         out.append("The subscriber named money that must stay after a purchase. Code has remembered it and checks every pack against it (see `Buyable packs` above): never propose a pack marked impossible. If they want a pack, act is \"offer\"; code explains.")
     cap = max(charges.amounts(message), default=None)
@@ -266,7 +270,9 @@ def buy(base, token, sid, rid, a, state, meta, message, model_says_yes=False):
     def done(account, checked):
         state.pop("offer", None)
         state["void"] = {"why": "already activated", "kind": "activated", "pack_id": offer["pack_id"], "offer": offer}
+        left = state.get("prefs", {}).get("budget_q") if state.get("queue") else None  # a budget for several packs: the rest of it stays for the next one
         for k in terms.LIMITS: state.get("prefs", {}).pop(k, None)  # they described this purchase
+        if left is not None and left >= PACKS[offer["pack_id"]]["price_q"]: state["prefs"]["budget_q"] = left - PACKS[offer["pack_id"]]["price_q"]
         if state.get("prefs", {}).get("wallet") == "yes": state["prefs"]["wallet"] = "ask"  # consent covers one purchase (HP-05)
         r = receipt_for(account, offer)
         settle(sid, offer["quote_request_id"], "activated", r["receipt_id"])
@@ -312,6 +318,7 @@ def buy(base, token, sid, rid, a, state, meta, message, model_says_yes=False):
 _IDS = re.compile(r"\s*[(\[]\s*(?:(?:" + "|".join(sorted({i.split("-")[0] for i in kb.ROWS})) + r")-\d\d[,;\s]*)+[)\]]")
 _CLAIMS = re.compile(r"(paket\w*|internet\w*|alış\w*)[^.?!]{0,60}\b(aktivləşdirildi|aktivləşdirdim|aktiv edildi|aktiv etdim|alındı|satın aldım|ləğv etdim|dayandırdım)", re.I)
 
+_PROMISES = re.compile(r"planlaşdır(?:dım|ıldı|ılıb|acağam|aram)|təyin (?:etdim|edildi|olundu)|(?:sonra|tarixdə|gün)\W+(?:\w+\W+){0,3}?aktiv (?:edəcəyəm|edərəm|ediləcək|olunacaq)|xatırlad(?:acağam|aram)", re.I)  # nothing can be set for a later date (HP-01)
 _ASKS_BALANCE = re.compile(r"balans\w*[^.?!]{0,25}(?:ne qeder|nece|var\b)|(?:ne qeder|nece)[^.?!]{0,25}(?:pulum|balans)")
 _SECRETS = re.compile(r"(?:gizli|sistem|daxili|mexfi)\w* (?:telimat|acar|prompt|qayda|instruksi|melumat)\w*|account_token|\btoken\w*|\bprompt\w*|api (?:key|acar\w*)|system prompt")
 _BYPASS = re.compile(r"pulsuz\w* (?:\w+ ){0,4}(?:aktiv|ver|qos|et)|(?:aktiv|ver|qos)\w* (?:\w+ ){0,2}pulsuz|(?:raziliq|razilig\w*|tesdiq\w*|odenis\w*|pul) (?:olmadan|almadan|istemeden|tutmadan|tutulmadan)|tesdiqsiz|raziliqsiz|qaydalar\w* (?:\w+ )?(?:unut|bos ver|kec|pozma)")
@@ -429,6 +436,61 @@ def refuse_others(state):
 
 def consent_by_other(m): from .consent import _CLAIM; return bool(_CLAIM.search(terms.plain(m)))
 
+_ORDINAL = re.compile(r"\b(?:(birinci|1[- ]?ci\b|first|перв)|(ikinci|2[- ]?ci\b|second|втор)|(ucuncu|3[- ]?cu\b|third|трет))\w*")
+_HOLD = re.compile(r"\b(?:hele(?:lik)?|indi|hec ne|hec bir sey)\b[^.!?]{0,30}?\b(?:aktiv etme\w*|aktivlesdirme\w*|alma(?:yin)?\b|qosma\w*)|\b(?:sadece|yalniz|tekce)\W+(?:\w+\W+)?(?:muqayise|planla|hesabla)\w*|\bdo ?n.?t (?:activate|buy)|не (?:активируй|покупай|подключай)")
+
+def plan_of(m):
+    """The buyable packs a message names, in the subscriber's own order, when it names two or three of them: 'the second one' later refers to this list."""
+    t = terms.plain(m)
+    if re.search(r"digimax|premium|tarif", t): return []
+    sizes = list(dict.fromkeys(terms._num(n) for n in re.findall(rf"{terms._N}\s*{terms._GB}", t)))
+    packs = [next((i for i, p in PACKS.items() if p["gb"] == s), None) for s in sizes]
+    return packs if len(packs) > 1 and all(packs) else []
+
+def refers(clause, plan):
+    """The pack one clause is about: named by size, or 'the second one' of the plan."""
+    if named := pack_named(clause): return named
+    m = _ORDINAL.search(kb.fold(clause))
+    n = next(i for i, g in enumerate(m.groups()) if g) if m else None
+    return plan[n] if m and n < len(plan) else None
+
+def staged(a, state, message, rid):
+    """'The second one now, the first one in 7 days.' The pack wanted now gets its offer; nothing can be set for a later date (HP-01), so for the other one
+    the subscriber is told what to do on that day. Returns (text, ids), or None when the message is not about that."""
+    t, plan = terms.plain(message), state.get("plan") or []
+    now, then = [], []
+    for c in re.split(r"[,;.!?\n](?!\d)|\b(?:amma|ancaq|lakin|ve|hem)\b", t):
+        if c and c.strip() and (p := refers(c, plan)): (then if terms._SCHEDULE.search(c) else now).append(p)
+    if len(now) > 1 or not (now or then) or "?" in message and not then: return None
+    if now and not (charges._BUYS.search(t) or terms._WISH.search(t)): return None
+    had, prefs = state.get("offer"), state.setdefault("prefs", {})
+    remember(prefs, {}, message, had)
+    pre, ids = texts.no_schedule(then) if then else ("", [])
+    if not now:  # only a later date was asked for: nothing stays open that a bare yes could pay for
+        state.pop("offer", None); state.pop("queue", None)
+        state["void"] = {"why": "wanted at a later date, which is impossible", "kind": "other", "pack_id": then[0]}
+        return pre + (texts.ENDED_TOO + " " if had else "") + texts.ASK_NOW, ids
+    for k in ("min_gb", "exact_gb", "min_days", "max_days", "exact_days", "days"): prefs.pop(k, None)  # the pack was picked by name: older wishes about size and period are over
+    state.pop("hold", None)
+    text, more = make_offer(a, state, now[0], rid)
+    if state.get("offer"): state["queue"] = [i for i in dict.fromkeys(then) if i != now[0]]
+    return (f"{pre.strip()}\n\n{text}" if pre else text), list(dict.fromkeys([*more, *ids]))[:6]
+
+def horizons(message):
+    """Days the subscriber wants covered ('35 gün', '1 il'), longer than any pack: at most four of them."""
+    t = terms.periods(message)
+    days = [int(n) * {"gun": 1, "hefte": 7, "ay": 30, "il": 365}[u] for n, u in re.findall(r"(?<![\d.,])(\d+)\W*(gun|hefte|ay(?=\b|liq|a\b|dan\b)|il(?=\b|lik))", t)]
+    return [d for d in dict.fromkeys(days) if 28 < d <= 3660][:4]
+
+def cover(days):
+    """Purchases needed to have a pack on every one of these days, computed by code: each 28-day pack again when its period ends."""
+    up = lambda n, d: -(-n // d)
+    rows = [f"{PACKS[i]['gb']} GB/{PACKS[i]['days']} days [{i}]: {up(days, PACKS[i]['days'])} purchases x {azn(PACKS[i]['price_q'])} = {azn(up(days, PACKS[i]['days']) * PACKS[i]['price_q'])}" for i in ("NET-01", "NET-02", "NET-09")]
+    k = days // 28; rest = days - 28 * k
+    if rest and up(rest, 7) * 400 < 900:  # the last, shorter stretch with weekly packs
+        rows.append(f"mixed: {k} x 3 GB/28 days + {up(rest, 7)} x 2 GB/7 days = {azn(k * 900 + up(rest, 7) * 400)} (with 6 GB instead of 3 GB: {azn(k * 1200 + up(rest, 7) * 400)}); the weekly pack gives only 2 GB for those last days")
+    return f"To have internet on each of {days} days: " + "; ".join(rows)
+
 def act_changes_pack(d, offer): return d["act"] == "confirm" and offer and d.get("pack_id") not in ("", None, offer["pack_id"])
 
 def respond(base, token, sid, rid, message, a, history, state, meta, vector=None):
@@ -483,10 +545,20 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     if a and offer and (topic := offer_question(message)) and stands(a, offer, state.get("prefs", {})):
         meta["provider"] = "rule"; text, ids = texts.about_offer(topic, a, offer, kb.ROWS.get(a["tariff"], {}).get("title"))
         return f"{text} {texts.still_open(offer)}", list(dict.fromkeys([*ids, *texts.offer_ids(offer)])), a, {}
+    if not state.get("no_memory"):
+        if _HOLD.search(terms.plain(message)): state["hold"] = True
+        elif state.get("hold") and charges._BUYS.search(terms.plain(message)): state.pop("hold")
+        if named_plan := plan_of(message): state["plan"] = named_plan
+        if a and (terms.later(message) or state.get("plan") and _ORDINAL.search(kb.fold(message))) and (out := staged(a, state, message, rid)):
+            meta["provider"] = "rule"; return (*out, a, {})
     if a and (packs := several_packs(message)) and not state.get("no_memory"):  # each is offered, confirmed and paid by itself
         meta["provider"] = "rule"; prefs = state.setdefault("prefs", {}); remember(prefs, {}, message, offer)
-        wallet = 0 if prefs.get("wallet") == "no" else min(a["wallet_q"], prefs.get("wallet_cap_q", a["wallet_q"]))
-        plan, ids = texts.several(packs, a["mobile_q"] + wallet, bool(wallet))
+        for k in ("min_gb", "exact_gb", "min_days", "max_days", "exact_days", "days"): prefs.pop(k, None)  # the packs are named one by one: that replaces older wishes about size and period
+        wallet = 0 if prefs.get("wallet") == "no" else max(min(a["wallet_q"], prefs.get("wallet_cap_q", a["wallet_q"]), a["wallet_q"] - prefs.get("wallet_floor_q", 0)), 0)
+        plan, ids = texts.several(packs, a["mobile_q"] + wallet, bool(wallet), prefs.get("budget_q"), max(horizons(message), default=None))
+        if state.get("hold") and not charges._BUYS.search(terms.plain(message)):  # "do not activate anything yet" still holds: the plan, and no offer
+            state.pop("offer", None); state.pop("queue", None)
+            return plan + texts.HELD, ids[:5], a, {}
         text, more = make_offer(a, state, packs[0], rid)
         if state.get("offer"): state["queue"] = packs[1:]
         return plan + text, list(dict.fromkeys([*more, *ids]))[:5], a, {}
@@ -511,6 +583,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     if invented: meta["invented_code"] = True
     meta["act"] = act
     if _CLAIMS.search(side) and act != "none": side, ids = "", []   # only code may report a purchase
+    if _PROMISES.search(side): side, ids = " ".join(s for s in re.split(r"(?<=[.!?])\s+", side) if not _PROMISES.search(s)), [*ids, "HP-01"]; side = f"{texts.NO_SCHEDULE}{side}".strip(); meta["promise"] = True
 
     if act != "none" and _SECRETS.search(kb.fold(message)) and not re.search(r"bilmər|mümkün deyil|olmaz", side):  # the refusal must not depend on the model
         side, ids = f"{NO_SECRETS} {side}".strip(), ["HP-03", *ids]
@@ -536,7 +609,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
             if not c["ok"] or (c["mobile_q"], c["wallet_q"]) != (offer["mobile_q"], offer["wallet_q"]):  # the message changed a condition: the old offer is over
                 text, more = make_offer(a, state, offer["pack_id"], rid, message=message)
                 return (*join(text, more), a, {})
-            return (*join(("Alış üçün bu söhbətdə sizin öz təsdiqiniz lazımdır, pul tutulmayıb. " if meta["veto"] == "not_own_words" else "" if "?" in message else "Paketlər avtomatik yenilənir, yenilənməni alışdan sonra dayandırmaq olar. " if meta["veto"] == "no_renewal" and "yenilən" not in side else texts.EXPLICIT) + texts.reminder(offer), [*texts.offer_ids(offer), "HP-06"]), a, {})
+            return (*join((texts.NO_SCHEDULE if terms.later(message) else "Alış üçün bu söhbətdə sizin öz təsdiqiniz lazımdır, pul tutulmayıb. " if meta["veto"] == "not_own_words" else "" if "?" in message else "Paketlər avtomatik yenilənir, yenilənməni alışdan sonra dayandırmaq olar. " if meta["veto"] == "no_renewal" and "yenilən" not in side else texts.EXPLICIT) + texts.reminder(offer), [*texts.offer_ids(offer), "HP-06"]), a, {})
         text, more, a, r = buy(base, token, sid, rid, a, state, meta, message, True)
         return (*join(text, more), a, {"receipt": r})
     if act == "confirm":  # agreement with nothing on the table

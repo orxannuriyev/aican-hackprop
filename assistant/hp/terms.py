@@ -34,9 +34,20 @@ def durations(t):
     return ({int(n) * _DAYS[u] for n, u in re.findall(rf"(?<![\d.,])(\d+)\W*{_DAY}", t)}
             | {_DAYS[u] for u in re.findall(r"(?<!\d )(?<!\d)(?<!\d-)\b(hefte|ay|il)(?:lik|liq)", t)} | ({1} if re.search(r"(?<!\d )(?<!\d)(?<!\d-)\bgunluk", t) else set()))
 
+# 'in 7 days', 'a week ago', 'tomorrow' name a moment, not the period of a pack
+_MOMENT = re.compile(rf"(?<![\d.,])\d+\W*{_DAY}\w*\W+(?:sonra\w*|evvel\w*|qabaq\w*)|\b(?:sabah|birisi gun)\w*|\bgelen (?:hefte|ay)\w*|через \d+ \w+")
+_SCHEDULE = re.compile(rf"(?<![\d.,])\d+\W*{_DAY}\w*\W+sonra\w*|\bsabah(?:a|dan)?\b|\bbirisi gun\w*|\bgelen (?:hefte|ay)\w*|\bplanlasdir\w*|\bplanla(?:yin)?\b|\bteyin et\w*|\btexire sal\w*|\bsonraya\b|"
+                       r"\bavtomatik (?:al|aktiv)\w*|\bschedul\w*|\blater\b|заплан\w*|через \d+|\bпозже\b")
+_DOES = re.compile(r"\b(?:al|alin|alim|alaq|alarsan|aktiv\w*|qos\w*|planla\w*|teyin|texire|yandir\w*|baslat\w*|schedul\w*|activate|buy|заплан\w*|подключи\w*|купи\w*|активир\w*)\b")
+def periods(m): return _MOMENT.sub(" ", plain(m))
+def later(m):
+    """Does the message ask for something to be activated at a later date? The service can only activate now (HP-01)."""
+    t = plain(m)
+    return bool(_SCHEDULE.search(t) and _DOES.search(t))
+
 def minimums(m):
     """Hard limits named in this message: min_gb, min_days, max_days, exact_gb, exact_days."""
-    t, out = plain(m), {}
+    t, out = periods(m), {}
     if g := _first(t, rf"\b{_MIN}\W+(?:[^\W\d]+\W+){{0,3}}?{_N}\s*{_GB}", rf"{_N}\s*{_GB}\W*\w*{_LESS}{_NOT}", rf"{_N}\s*{_GB}\W+ve (?:daha )?(?:cox|artiq|yuxari)"): out["min_gb"] = _num(g[1])
     if d := _first(t, rf"\b{_MIN}\W+(?:[^\W\d]+\W+){{0,3}}?(\d+)\W*{_DAY}", rf"(\d+)\W*{_DAY}\w*{_LESS}{_NOT}", rf"(\d+)\W*{_DAY}\w*\W+ve (?:daha )?(?:cox|artiq|uzun|yuxari)"): out["min_days"] = int(d[1]) * _DAYS[d[2]]
     elif d := re.search(rf"\b{_MIN}\W+(ay|hefte)(?:liq|lik)\b", t): out["min_days"] = _DAYS[d[1]]
@@ -50,7 +61,7 @@ def minimums(m):
 
 def stated(m):
     """The one period and the one volume this message names, as (days, gb). None when absent or ambiguous."""
-    t = plain(m)
+    t = periods(m)
     days, gb = durations(t), volumes(t)
     return days.pop() if len(days) == 1 else None, gb.pop() if len(gb) == 1 else None
 
