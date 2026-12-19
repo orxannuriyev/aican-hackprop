@@ -213,6 +213,14 @@ class CheaperAfterNo(unittest.TestCase):
         for m in ("Daha ucuz nə var?", "ucuzu yoxdur?", "есть дешевле?"): self.assertEqual(picked(self.ask("NET-01", m, "NET-01")), "NET-09", m)
         self.assertEqual(picked(self.ask("NET-02", "Daha ucuz nə var?", "NET-02")), "NET-01")
         self.assertEqual(picked(self.ask("NET-02", "Daha ucuz nə var?", "NET-09")), "NET-09")
+    def test_the_period_of_the_refused_order_does_not_bring_it_back(self):
+        for fx in ("split", "standard"):
+            for model in ("NET-01", "NET-09"):
+                w = World(fx, decision("offer", "NET-01")); w.say("3 GB 28 günlük al"); w.model = decision("decline"); w.say("Yox, istəmirəm")
+                w.model = decision("offer", model); d = w.say("Daha ucuz nə var?"); self.assertEqual(picked(d), "NET-09", (fx, model)); self.assertIn("28 günlük istəmişdiniz", d["reply"])
+    def test_a_hard_limit_still_holds(self):
+        w = World("standard", decision("offer", "NET-01")); w.say("Ən azı 28 günlük 3 GB al"); w.model = decision("decline"); w.say("Yox, istəmirəm")
+        w.model = decision("offer", "NET-09"); d = w.say("Daha ucuz nə var?"); self.assertIsNone(d["offer"]); self.assertIn("daha ucuz paket yoxdur", d["reply"])
     def test_nothing_is_cheaper(self):
         d = self.ask("NET-09", "Daha ucuz nə var?", "NET-01"); self.assertIsNone(d["offer"]); self.assertIn("ən ucuz", d["reply"])
     def test_a_named_pack_wins(self): self.assertEqual(picked(self.ask("NET-01", "Yox, ucuz olmasa da 3 GB al", "NET-01")), "NET-01")

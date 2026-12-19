@@ -723,7 +723,10 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
         # "anything cheaper?" after a refusal: never the refused pack or a dearer one, whatever the model picked
         less = [i for i, p in sorted(PACKS.items(), key=lambda x: -x[1]["price_q"]) if p["price_q"] < PACKS[void["pack_id"]]["price_q"]]
         if not less: return f"{texts.label(void['pack_id'])} burada ala biləcəyiniz ən ucuz paketdir: {azn(PACKS[void['pack_id']]['price_q'])}. Pul tutulmayıb.", [void["pack_id"]], a, {}
-        if d["pack_id"] not in less: d["pack_id"] = less[0]
+        fit = [i for i in less if judge(a, i, {k: v for k, v in prefs.items() if k != "days"})["why"] not in ("days", "volume")]
+        if not fit: return f"Şərtlərinizə uyğun daha ucuz paket yoxdur: {texts.label(less[0])} {azn(PACKS[less[0]]['price_q'])}-dir, amma {PACKS[less[0]]['days']} günlükdür. Pul tutulmayıb.", [less[0]], a, {}
+        pid, days = d["pack_id"] if d["pack_id"] in fit else fit[0], prefs.pop("days", None)  # the period was part of the order just refused; a hard limit on it still holds
+        return (*make_offer(a, state, pid, rid, f"Siz {days} günlük istəmişdiniz, bu paket isə {PACKS[pid]['days']} günlükdür. " if days and days != PACKS[pid]["days"] else ""), a, {})
     if act == "offer":
         text, more = make_offer(a, state, d["pack_id"], rid, message=message)
         if no_wallet_before and prefs.get("wallet") == "no" and not state.get("offer") and void and void["pack_id"] == d["pack_id"]:
