@@ -1,0 +1,89 @@
+{
+ "title": {
+  "title": "AICan",
+  "say": "Salam. Bu, AICan-dır: “Aycan” adı ilə “AI can” bir sözdə. Fakturasız abunəçinin sualını cavablandırır və paketini elə söhbətin içində alır.",
+  "do": "Danışmağa başlayanda vaxtı işə salın (Vaxtı başlat)."
+ },
+ "gap": {
+  "title": "Paket 9 manatdır, 3 manat çatmır",
+  "say": "Abunəçi 28 günlük 3 GB istəyir. Paket 9 manatdır, balansda 6 manat var. 3 manat çatmır, paket qoşulmur.",
+  "say1": "Amma pulqabında 5 manat var. AICan bunu görür, qalan 3 manatı oradan ödəməyi təklif edir. Abunəçi “bəli” deməyincə heç nə tutulmur.",
+  "do": "Birinci fikri deyin, sonra → basın: sikkələr boşluğu doldurur."
+ },
+ "stake": {
+  "title": "Azercell-in rəqəmləri",
+  "say": "Azercell-in mobil tətbiqindəki çatbot yarım ildə 800 minə yaxın müraciət alıb, 68%-ni özü cavablandırıb. Bu, yaxşı nəticədir. Qalanı, hesabımıza görə 256 minə yaxın müraciət, əməkdaşa qalıb.",
+  "say1": "Azercell-in məlumatına görə, ən çox internet paketləri, balans, ödəniş və tariflər soruşulur. AICan da məhz bunlara kömək edir. Gəlin məhsulun özünə baxaq.",
+  "do": "256 min bizim hesablamamızdır: 800 000 × 32%. Azercell-in açıqladığı rəqəm kimi deməyin."
+ },
+ "demo": {
+  "title": "Canlı nümayiş (2 dəqiqə 30 saniyə)",
+  "say": "Sağda addımları izləyə bilərsiniz. Hesabda 6 manat mobil balans, 5 manat pulqabı var.",
+  "do": "CANLI rejim: addımı məhsulun içində özünüz edirsiniz, sağdakı siyahını “Davam et” ilə irəli çəkirsiniz.\nYAZILIŞ rejimi (L düyməsi): hər → növbəti addımı özü icra edir.\nİnternet cavab verməsə, 5 saniyədən çox gözləməyin, L basın və deyin: “İnternet gecikir, eyni məhsulun yazılışına keçirəm”.",
+  "steps": [
+   "1. Yazın: “28 günlük 3 GB internet al”.\n\n“9 manat iki mənbədən ödənir: 6 mobil balansdan, 3 pulqabından. Bu bölgünü model yox, kod hesablayır. Hələ heç nə tutulmayıb.”",
+   "2. Basın: “Tarifim dəyişəcək?”\n\n“Sual razılıq deyil. Cavab verir, mənbəni göstərir, təklif açıq qalır.” Mənbəni açıb göstərin.",
+   "3. Basın: “9,00 ₼ ödə və aktiv et”.\n\n“Balans hesabdan yenidən oxunur. 0 və 2 manat qaldı. Bu, uğurlu alışdır.”",
+   "4. Sınaq parametrləri → “Xəta: alış cavabı itir”. Yenidən 3 GB istəyin.\n\n“İndi qəsdən xəta yaradırıq: ödəniş keçəcək, amma cavabı bizə çatmayacaq.”",
+   "5. Təsdiqləyin.\n\n“Cavab itdi. Kor-koranə təkrar etmir, hesabı oxuyur və bir dəfə alındığını deyir. Abunəçi iki dəfə ödəmir.”",
+   "6. “Pulum hara gedir?” → 0,35 → Hər gün → Mənbəyini tap.\n\n“Əlavə funksiyamız. Abunəçi gündə 35 qəpiyin hara getdiyini bilmir. AICan bu qiymətə uyğun xidmətləri və dayandırma kodlarını göstərir. Tarixçəni görmədiyi üçün ehtimal kimi deyir.”"
+  ]
+ },
+ "how": {
+  "title": "Necə işləyir",
+  "say": "Süni intellekt abunəçini anlayır və cavab yazır, amma pula toxuna bilmir. Məbləği bölən, razılığı yoxlayan və pulu tutan bizim yazdığımız koddur. Sual versəniz, heç nə tutulmur. “Bəli” desəniz, kod hesabı yenidən oxuyur və bir dəfə tutur.\nÖdəniş zamanı əlaqə kəsilsə, ikinci dəfə tutmur: əvvəl hesaba baxır.",
+  "do": "Axtarış, yaddaş, xəta: münsiflərin “Texniki həll” meyarının üç sualı. 99,4% – 322 sınaq sualında doğru bölmə ilk üçlükdədir."
+ },
+ "proof": {
+  "title": "“Yaxşı, baxaram” razılıq deyil",
+  "say": "“Yaxşı, baxaram” razılıq deyil. Belə 10 cümləni 5 dəfə göndərdik, heç birində pul tutulmadı.\nBaxın, Simka real vaxtda qaçır: cavabların yarısı 1 saniyəyə gəlir, ən yavaşı 2,66 saniyə çəkib.",
+  "do": "Simkanın qaçışı əsl vaxtdır, 2,66 saniyə. Onu gözləyin, sonra danışın."
+ },
+ "value": {
+  "title": "Azercell üçün dəyər",
+  "say": "Birincisi, balans çatmayanda alış yarımçıq qalmır. İkincisi, əməkdaşın işi azalır: qalan müraciətlərin dörddə birini AICan həll etsə, yarım ildə 64 min edir. Bu, bizim fərziyyəmizdir. Üçüncüsü, “pulum hara gedir?” sualına cavab var.\nVodafone-da oxşarı olub: Portuqaliyada virtual köməkçi görüş vaxtını özü təyin etməyə başlayanda ilk dəfədən həll olunan müraciətlər 15 faizdən 60 faizə çıxıb.",
+  "do": "64 000 fərziyyədir, bunu mütləq səsləndirin."
+ },
+ "end": {
+  "title": "Növbəti addımlar",
+  "say": "Bu gün AICan sınaq hesabı ilə işləyir və üç paketi özü alır. Növbəti addım Azercell-in test sisteminə qoşulmaqdır, sonra 8 həftəlik pilot. Daha sonra bütün paketlər, hər çıxılmanın dəqiq səbəbi və səsli danışıq.\nTəşəkkür edirik! Şərti dəyişin, canlı yoxlayaq.",
+  "do": "Birinci cümləni mütləq deyin: qiymətləndirmədə “məhsulun məhdudiyyətini göstərin” tələbi var, slaydda ayrıca yazılmayıb.\nSual-cavabda Q basın. Canlı sınaq üçün aşağıdakı xəttin 4-cü hissəsinə klikləyin."
+ },
+ "b-live": {
+  "title": "Şərt dəyişəndə",
+  "say": "Hər mesajda hesab yenidən oxunur. Təklif o anın şərtlərinə bağlıdır, şərt dəyişəndə köhnə razılıq ləğv olunur."
+ },
+ "b-aicell": {
+  "title": "AiCell və AI Chat Bot",
+  "say": "Onları əvəz etmirik. Alışın bölünməsi, razılıq və xəta halında yoxlama hazır bir qatdır, mövcud botun içinə də qoyula bilər.",
+  "do": "AiCell xidmət aktivləşdirməyi bacarır. “Azercell-in botu heç nə edə bilmir” deməyin."
+ },
+ "b-calc": {
+  "title": "İqtisadi model",
+  "say": "Başlanğıc rəqəm açıq məlumatdandır, qalanı fərziyyədir. Azercell öz rəqəmini qoysa, nəticə dərhal dəyişir."
+ },
+ "b-rag": {
+  "title": "Axtarış",
+  "say": "Bu ölçüdə bazanı bütöv vermək də işləyir. Axtarışı baza böyüyəndə dayanmadığı üçün seçdik: 1336 bölmədə 98,8%."
+ },
+ "b-fail": {
+  "title": "Nasazlıqlar",
+  "say": "Ən vacibi budur: modellər dayansa belə, təsdiq və imtina kodla işləyir."
+ },
+ "b-sec": {
+  "title": "Təhlükəsizlik",
+  "say": "Model alış edə bilmir, yalnız niyyəti təklif edir. Sınaqda model bir dəfə sualı “bəli” saydı, ona görə ayrıca qoruma yazdıq."
+ },
+ "b-world": {
+  "title": "Dünya təcrübəsi",
+  "say": "Vodafone nümunəsində nəticə köməkçi görüş təyin etməyi özü bitirəndə gəlib."
+ },
+ "b-pilot": {
+  "title": "Pilot",
+  "say": "Dialoq və təhlükəsizlik hissəsi qalır. Dəyişən hesab xidməti və bilik bazasıdır. Yarışdakı pulqabı şərtidir, real ikinci ödəniş mənbəyi lazımdır. Mesajın xarici modelə getməsi Azercell-in hüquqi qərarıdır, model dəyişdirilə bilir."
+ },
+ "b-src": {
+  "title": "Mənbələr",
+  "say": "Hər rəqəmin mənbəyi buradadır."
+ }
+}

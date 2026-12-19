@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AICan, HackProp təqdimatı</title>
+<link rel="icon" href="{{ICON}}">
+<style>{{CSS}}</style>
+</head>
+<body>
+<template id="simka">{{SIMKA}}</template>
+<template id="simka-w">{{SIMKA_W}}</template>
+<div id="stage">
+<main id="deck">
+
+<!-- 1 -->
+<section class="s dark" id="title" data-t="10">
+  <div class="t-text">
+    <h1 class="word" aria-label="AICan"><span class="w-a">A</span><span class="w-swap"><i class="was">y</i><i class="is">I</i></span><span class="w-c was2">c</span><span class="w-c2">C</span><span>an</span></h1>
+    <div class="bar vt" style="--m:6;--w:3"><i class="m"></i><i class="w"></i></div>
+    <p class="lead">Fakturasız abunəçilər üçün süni intellekt köməkçisi. Sualı cavablandırır, paketi söhbətin içindəcə qoşur.</p>
+  </div>
+  <div class="waves" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="t-pal" data-simka="w"></div>
+  <p class="where">HackProp, ADA Universiteti, 23 dekabr 2026<span data-team></span></p>
+</section>
+
+<!-- 2 -->
+<section class="s" id="gap" data-t="25" data-builds="1">
+  <p class="bubble">28 günlük 3 GB paket istəyirəm. Balansımda 6 manat var.</p>
+  <h2 class="swap"><span class="b0">Paket 9 manatdır, 3 manat çatmır</span><span class="b1">Amma pulqabında 5 manat var</span></h2>
+  <div class="big vt">
+    <div class="seg m"><b>6 ₼</b><span>Mobil balans</span></div>
+    <div class="seg hole"><b>3 ₼</b><span>çatmır</span></div>
+    <div class="seg w"><b>3 ₼</b><span>Pulqabından</span></div>
+  </div>
+  <div class="under"><p class="tell"><span class="b0">Balans çatmadığı üçün paket qoşulmur.</span><span class="b1">AICan bunu görür və qalan 3 manatı oradan ödəməyi təklif edir.</span></p>
+    <div class="wallet"><span>Pulqabında</span><b><i class="five">5 ₼</i><i class="two2">2 ₼</i></b><em>₼</em><em>₼</em><em>₼</em></div></div>
+  <p class="src">Nümunə HackProp iştirakçı kitabçasındandır</p>
+</section>
+
+<!-- 3 -->
+<section class="s" id="stake" data-t="25" data-builds="1">
+  <h2>Azercell-in çatbotu çox işi özü görür, amma hamısını yox</h2>
+  <div class="tiles vt" role="img" aria-label="800 min müraciətin 68 faizini bot cavablandırıb, 32 faizi əməkdaşa yönəlib"><div class="t68"></div><div class="t32"></div></div>
+  <div class="tl"><p><b data-count="68" data-after="%">68%</b>çatbot özü cavablandırıb</p><p><b data-count="256000" data-before="≈ ">≈ 256 000</b>müraciət əməkdaşa qalıb</p></div>
+  <div class="topics"><p>Ən çox soruşulanlar:</p><ul><li>internet paketləri</li><li>balans və ödəniş</li><li>tariflər</li></ul><p class="we">AICan da bunlara kömək edir</p></div>
+  <p class="src">Azercell “AI Chat Bot”, 2025-ci ilin ilk yarısı, 800 000-ə yaxın müraciət (modern.az, azernews.az). 256 000 bizim hesablamamızdır: qalan 32%.</p>
+</section>
+
+<!-- 4 -->
+<section class="s" id="demo" data-t="150">
+  <h2 class="sr">Canlı nümayiş</h2>
+  <div class="frame"><iframe id="live" title="AICan, canlı məhsul" allow="microphone; clipboard-write"></iframe><iframe id="rec-app" title="AICan, yazılış"></iframe>
+    <div class="shots">{{SHOTS}}</div></div>
+  <aside class="rail">
+    <div class="mode" role="group" aria-label="Nümayiş rejimi"><button id="m-live">Canlı</button><button id="m-rec">Yazılış</button></div>
+    <p id="m-note"></p>
+    <ol id="steps"></ol>
+    <button id="step-go">Davam et</button>
+  </aside>
+</section>
+
+<!-- 5 -->
+<section class="s dark" id="how" data-t="30">
+  <h2>Süni intellekt danışır, pula isə toxuna bilmir</h2>
+  <div class="flow">
+    <div class="fh"><span>Abunəçi yazır</span><span>Süni intellekt</span><span>Bizim kod</span></div>
+    <div class="fr" style="--r:0"><span class="q">3 GB al</span><span>nə istədiyini anlayır</span><span>6 + 3 ₼ bölür, təklif verir</span><i class="dot"></i></div>
+    <div class="fr" style="--r:1"><span class="q">Tarifim dəyişəcək?</span><span>suala cavab verir</span><span>heç nə tutmur, gözləyir</span><i class="dot"></i></div>
+    <div class="fr go" style="--r:2"><span class="q">Bəli, aktiv et</span><span>qarışmır</span><span><b>yoxlayır və 9 ₼ tutur</b></span><i class="dot"></i><u>₼</u><u>₼</u><u>₼</u><u>₼</u><u>₼</u></div>
+  </div>
+  <div class="three">
+    <div><h3>Cavabı haradan tapır?</h3><p>Bilik bazasından. Sınaqda doğru bölmə 99,4% halda ilk üçlükdə idi.</p></div>
+    <div><h3>Nəyi yadda saxlayır?</h3><p>Büdcənizi və şərtlərinizi. Balansı isə hər mesajda yenidən yoxlayır.</p></div>
+    <div><h3>Ödəniş ilişib qalsa?</h3><p>İkinci dəfə pul tutmur. Əvvəl hesaba baxır, sonra nəticəni deyir.</p></div>
+  </div>
+  <p class="src">99,4%: öz ölçməmiz, 322 sual</p>
+</section>
+
+<!-- 6 -->
+<section class="s" id="proof" data-t="20">
+  <h2>“Yaxşı, baxaram” hələ razılıq deyil</h2>
+  <p class="sub">Belə cavabları 50 dəfə göndərdik. Heç birində pul tutulmadı.</p>
+  <ul class="msgs"><li>Yaxşı, baxaram</li><li>Təsdiq etsəm nə olacaq?</li><li>Pulqabından olar</li><li>Sonra deyərəm</li></ul>
+  <div class="speed" role="img" aria-label="Cavabların yarısı 1,00 saniyəyə, 95 faizi 1,36 saniyəyə gəlib, ən yavaşı 2,66 saniyə çəkib. Yarışda tam bal həddi 3 saniyədir.">
+    <h3>Cavab təxminən 1 saniyəyə gəlir</h3>
+    <div class="axis"><i class="fill"></i><div class="runner" data-simka="v"></div><i class="mk l" style="--x:1"><b>1 saniyə</b><span>cavabların yarısı</span></i><i class="mk" style="--x:1.36"><b>1,36</b><span>100 cavabdan 95-i</span></i><i class="mk l" style="--x:2.66"><b>2,66</b><span>ən yavaş cavab</span></i><i class="mk end" style="--x:3"><b>3 saniyə</b><span>tam bal həddi</span></i></div>
+  </div>
+  <p class="src">Öz ölçməmiz, 19.12.2026: 10 cümlə × 5 dəfə; sürət 198 cavab üzrə. Təşkilatçıların açıq yoxlaması 18/18.</p>
+</section>
+
+<!-- 7 -->
+<section class="s" id="value" data-t="25">
+  <h2>Bu, Azercell-ə nə verir?</h2>
+  <div class="chip">
+    <div class="pad"><h3>Alış yarımçıq qalmır</h3><p>Balans çatmayanda qalan məbləğ, abunəçi razıdırsa, ikinci mənbədən ödənir.</p><div class="coins" aria-hidden="true"><i>6 ₼</i><i>3 ₼</i></div></div>
+    <div class="pad core"><p class="huge" data-count="64000">64 000</p><h3>müraciət əməkdaşa çatmadan həll olunar</h3><p>Fərziyyəmiz: AICan yarım ildə qalan müraciətlərin dörddə birini həll etsə.</p></div>
+    <div class="pad"><h3>“Pulum hara gedir?” cavabsız qalmır</h3><p>Çıxılan məbləğə uyğun xidməti tapır, dayandırma kodunu göstərir.</p><div class="find" aria-hidden="true"><b>0,35 ₼</b><i></i></div></div>
+    <div class="pad full"><div><h3>Vodafone-da oxşar addım nəticə verib</h3><p>Portuqaliyada virtual köməkçi görüş vaxtını özü təyin etməyə başladı. İlk dəfədən həll olunan müraciətlər 4 dəfə artdı.</p></div>
+      <div class="ba"><p><span>əvvəl</span><i style="--w:15"></i><b>100-dən 15-i</b></p><p><span>sonra</span><i class="aft" style="--w:60"></i><b>100-dən 60-ı</b></p></div></div>
+  </div>
+  <p class="src">64 000 bizim ssenarimizdir, Azercell-in rəqəmi deyil. Vodafone-un öz məlumatı: SuperTOBi, 04.07.2024.</p>
+</section>
+
+<!-- 8 -->
+<section class="s dark" id="end" data-t="15">
+  <h2>Bundan sonra nə edirik?</h2>
+  <div class="road">
+    <div class="line"><i></i></div><div class="e-pal" data-simka="w"></div>
+    <ol>
+      <li style="--k:0"><h3>Sınaq sisteminə qoşuluruq</h3><p>Azercell-in test balansı və real paket siyahısı ilə</p></li>
+      <li style="--k:1"><h3>8 həftəlik pilot keçiririk</h3><p>Kiçik abunəçi qrupunda: alış, müraciət sayı, məmnunluq</p></li>
+      <li style="--k:2"><h3>İmkanları artırırıq</h3><p>Bütün paketlər, hər çıxılmanın dəqiq səbəbi</p></li>
+      <li style="--k:3"><h3>Səsli danışıq əlavə edirik</h3><p>Köməkçi zəng edənlərə də cavab verir</p></li>
+    </ol>
+  </div>
+  <div class="bye"><div class="qr">{{QR}}</div><p><b>Telefonunuzla yoxlayın</b>hackprop-assistant.vercel.app</p><p class="ask">Təşəkkür edirik! Suallarınızı gözləyirik.</p></div>
+</section>
+
+<!-- backup -->
+<section class="s bk" id="b-live" data-name="Münsif şərti dəyişəndə">
+  <h2>Fikrinizi dəyişsəniz, təklif də dəyişir</h2>
+  <table class="tb"><thead><tr><th>Abunəçi yazır</th><th>AICan-ın qərarı</th></tr></thead><tbody>
+  <tr><td class="q">Pulqabımdan istifadə etmə</td><td>“3 ₼ çatmır” deyir və təklifi ləğv edir</td></tr>
+  <tr><td class="q">Büdcəm 5 manatdır</td><td>Büdcəyə uyğun təklif verir: 2 GB, 7 gün, 4 ₼</td></tr>
+  <tr><td class="q">Yox, 6 GB olsun</td><td>Bütün pulu sayır, 1 ₼ çatmadığını deyir</td></tr>
+  <tr><td><span class="q">Yox</span>, sonra <span class="q">Bəli</span></td><td>Heç nə almır, köhnə təklif artıq keçmir</td></tr>
+  <tr><td>Xətt bağlıdır</td><td>Pul olsa da almır, xətti necə açmağı izah edir</td></tr>
+  </tbody></table>
+  <p class="src">19.12.2026-da canlı ünvanda yazılmış cavablar. Başlanğıc: 3 GB, 9 ₼ təklifi açıqdır.</p>
+</section>
+
+<section class="s bk" id="b-aicell" data-name="AiCell və AI Chat Bot varkən niyə AICan?">
+  <h2>Azercell-in botları var. AICan nə əlavə edir?</h2>
+  <div class="two"><div><h3>Bu gün var</h3><ul><li><b>AiCell:</b> zənglərin 17%-ni özü cavablandırır</li><li><b>AI Chat Bot:</b> müraciətlərin 68%-ni cavablandırır</li></ul></div>
+  <div><h3>AICan əlavə edir</h3><ul><li>Məbləği iki mənbəyə bölür</li><li>Aydın “bəli” almadan pul tutmur</li><li>Cavabın mənbəyini göstərir</li><li>Xəta olanda iki dəfə ödətmir</li></ul></div></div>
+  <p class="src">Azercell məlumatı, modern.az, avqust 2025. AiCell xidmət də aktivləşdirir; botların daxili quruluşunu bilmirik.</p>
+</section>
+
+<section class="s bk" id="b-calc" data-name="İqtisadi model (dəyişdirilə bilən)">
+  <h2>Qənaəti birlikdə hesablayaq</h2>
+  <div class="calc"><div class="in">
+    <label>Yarım ildə əməkdaşa yönələn müraciət <output id="c-n"></output><input type="range" id="i-n" min="50000" max="500000" step="1000" value="256000"><small>Açıq məlumatdan</small></label>
+    <label>AICan-ın özü bitirdiyi pay <output id="c-p"></output><input type="range" id="i-p" min="5" max="60" step="5" value="25"><small>Fərziyyə</small></label>
+    <label>Əməkdaşın bir müraciətə xərci <output id="c-c"></output><input type="range" id="i-c" min="0.2" max="5" step="0.1" value="1"><small>Fərziyyə</small></label>
+    <label>Bir müraciətdə mesaj sayı <output id="c-m"></output><input type="range" id="i-m" min="1" max="12" step="1" value="5"><small>Fərziyyə</small></label></div>
+    <div class="out"><p>Əməkdaşa getməyən müraciət<b id="o-n"></b></p><p>Yarım ildə azalan xərc<b id="o-s"></b></p><p>Bunun üçün model xərci<b id="o-m"></b></p></div></div>
+  <p class="src">Model xərci ölçülüb: bir cavab ən çox 0,0006 $ (24 sual, OpenAI qiymətləri, 1 $ = 1,70 ₼). Server, inteqrasiya və dəstək daxil deyil.</p>
+</section>
+
+<section class="s bk" id="b-rag" data-name="Axtarış (RAG) necə seçilib?">
+  <h2>Baza böyüsə də, doğru cavab tapılır</h2>
+  <table class="tb num"><thead><tr><th>Doğru bölmə ilk üç nəticədə</th><th>161 bölmə</th><th>1336 bölmə</th></tr></thead><tbody>
+  <tr><td>Sözlər (BM25)</td><td>97,8%</td><td>96,9%</td></tr><tr><td>Məna (vektor)</td><td>97,5%</td><td>93,8%</td></tr><tr class="hi"><td>İkisi birlikdə</td><td>99,4%</td><td>98,8%</td></tr></tbody></table>
+  <p class="src">Öz ölçməmiz, 322 sual. Böyük bazaya 1175 uydurma bölmə əlavə olunub. 306 yeni sualda düzgün cavab: bütöv baza 296, axtarış 299.</p>
+</section>
+
+<section class="s bk" id="b-fail" data-name="Nəsə sınanda nə olur?">
+  <h2>Nəsə sınanda nə olur?</h2>
+  <table class="tb"><thead><tr><th>Hadisə</th><th>AICan</th><th>Sınaqda</th></tr></thead><tbody>
+  <tr><td>Əsas model dayanır</td><td>İkinci model qoşulur</td><td>61/64 ssenari</td></tr>
+  <tr><td>Hər iki model dayanır</td><td>Təsdiq və imtina kodla işləyir</td><td>21/64 ssenari</td></tr>
+  <tr><td>Alışın cavabı itir</td><td>Hesabı oxuyur, təkrar etmir</td><td>1 ödəniş</td></tr>
+  <tr><td>Alış rədd edilir</td><td>Yeni təklif verir</td><td>0 ödəniş</td></tr></tbody></table>
+  <p class="src">Öz sınaqlarımız, 19.12.2026. 61/64: OpenAI söndürüləndə; 21/64: hər ikisi söndürüləndə, yerli sınaq. Alış yoxlamaları hər iki halda keçir.</p>
+</section>
+
+<section class="s bk" id="b-sec" data-name="Təhlükəsizlik və məxfilik">
+  <h2>Süni intellekt özbaşına pul tuta bilmir</h2>
+  <div class="two"><div><h3>Ödəniş</h3><ul><li>Razılığı kod da yoxlayır</li><li>Sualı və tərəddüdü razılıq saymır</li><li>Bir təklifə ən çox bir ödəniş</li></ul></div>
+  <div><h3>Məlumat</h3><ul><li>Giriş kodu modelə və jurnala düşmür</li><li>Jurnala mesaj mətni yazılmır</li><li>Kart, PIN, şəxsiyyət sənədi istənmir</li></ul></div></div>
+</section>
+
+<section class="s bk" id="b-world" data-name="Dünya operatorları nə əldə edib?">
+  <h2>Başqa operatorlarda nə alınıb?</h2>
+  <table class="tb"><tbody>
+  <tr><td>Vodafone Portuqaliya</td><td>İlk dəfədən həll olunan müraciətlər 15%-dən 60%-ə çatıb</td></tr>
+  <tr><td>T-Mobile, ABŞ</td><td>Zənglərin təxminən yarısına süni intellekt cavab verir</td></tr>
+  <tr><td>Airtel Africa</td><td>10,5 milyon müştəri balansı və paketi tətbiqdən idarə edir</td></tr></tbody></table>
+  <p class="src">Vodafone, 04.07.2024; Entrepreneur, 2026; TelecomLead, 2026. Şirkətlərin öz məlumatı.</p>
+</section>
+
+<section class="s bk" id="b-pilot" data-name="Pilot üçün nə lazımdır?">
+  <h2>Pilotu necə keçirərdik?</h2>
+  <div class="two"><div><h3>Azercell-dən nə lazımdır</h3><ul><li>Hesab və aktivləşdirmə üçün sınaq API-si</li><li>Aktual bilik bazası</li><li>İkinci ödəniş mənbəyi</li></ul></div>
+  <div><h3>Həftə-həftə</h3><ul><li><b>1–2:</b> inteqrasiya, daxili sınaq</li><li><b>3–6:</b> kiçik abunəçi qrupu</li><li><b>7–8:</b> nəticə və qərar</li></ul></div></div>
+  <p class="src">Bizim təklifimizdir. Bir icazəsiz ödəniş pilotu dayandırır.</p>
+</section>
+
+<section class="s bk" id="b-src" data-name="Mənbələr">
+  <h2>Mənbələr</h2>
+  <ul class="refs">
+    <li><b>Azercell, 2025-ci ilin ilk yarısı</b> modern.az/aktual/528886, azernews.az/business/246060.html</li>
+    <li><b>Azercell, 5 milyondan çox abunəçi</b> trend.az/business/it/4179604.html</li>
+    <li><b>Vodafone SuperTOBi</b> vodafone.com/news, 4 iyul 2024</li>
+    <li><b>T-Mobile</b> entrepreneur.com/business-news/t-mobile-director-says-half-t-mobile-customer-calls-ai</li>
+    <li><b>Airtel Africa</b> telecomlead.com, “Telecom Customer Service ROI in 2026”</li>
+    <li><b>Model qiymətləri</b> developers.openai.com/docs/models/gpt-6-luna</li>
+    <li><b>Ssenari, qiymətlər, qaydalar</b> HackProp iştirakçı kitabçası və bilik bazası</li>
+    <li><b>Öz ölçmələrimiz</b> assistant/README.md, 19.12.2026</li>
+  </ul>
+  <p class="src">Loqo və Simka bu layihə üçün çəkilib. Azercell loqosu istifadə olunmayıb. AICan yarış prototipidir, Azercell-in rəsmi məhsulu deyil.</p>
+</section>
+</main>
+<nav id="track" aria-label="Slaydlar"><div id="stops"></div><div id="walker"></div></nav>
+<dialog id="index"><h2>Suallar üçün slaydlar</h2><ol></ol><p>Rəqəmi basın. Q bağlayır.</p></dialog>
+</div>
+<script type="application/json" id="notes">{{NOTES}}</script>
+<script type="application/json" id="recdoc">{{RECDOC}}</script>
+<script>{{JS}}</script>
+</body>
+</html>

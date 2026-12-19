@@ -1,0 +1,1570 @@
+{
+ "at": "2026-12-19 14:26 +0400",
+ "from": "https://hackprop-assistant.vercel.app",
+ "accounts": {
+  "blocked": {
+   "tariff": "DM-05",
+   "line_status": "outgoing_blocked",
+   "mobile_q": 1500,
+   "wallet_q": 500,
+   "roaming_active": true,
+   "packs": [],
+   "version": 1
+  },
+  "lost_once": {
+   "tariff": "DM-05",
+   "line_status": "active",
+   "mobile_q": 600,
+   "wallet_q": 500,
+   "roaming_active": true,
+   "packs": [],
+   "version": 1
+  },
+  "low": {
+   "tariff": "DM-04",
+   "line_status": "active",
+   "mobile_q": 175,
+   "wallet_q": 224,
+   "roaming_active": false,
+   "packs": [],
+   "version": 1
+  },
+  "offline": {
+   "tariff": "DM-02",
+   "line_status": "active",
+   "mobile_q": 650,
+   "wallet_q": 200,
+   "roaming_active": false,
+   "packs": [],
+   "version": 1
+  },
+  "reject_once": {
+   "tariff": "DM-05",
+   "line_status": "active",
+   "mobile_q": 600,
+   "wallet_q": 500,
+   "roaming_active": true,
+   "packs": [],
+   "version": 1
+  },
+  "split": {
+   "tariff": "DM-05",
+   "line_status": "active",
+   "mobile_q": 600,
+   "wallet_q": 500,
+   "roaming_active": true,
+   "packs": [],
+   "version": 1
+  },
+  "used94": {
+   "tariff": "DM-04",
+   "line_status": "active",
+   "mobile_q": 1200,
+   "wallet_q": 100,
+   "roaming_active": true,
+   "packs": [
+    {
+     "pack_id": "NET-02",
+     "used_pct": 94,
+     "auto_renew": true
+    }
+   ],
+   "version": 1
+  },
+  "used95": {
+   "tariff": "DM-04",
+   "line_status": "active",
+   "mobile_q": 1200,
+   "wallet_q": 100,
+   "roaming_active": true,
+   "packs": [
+    {
+     "pack_id": "NET-02",
+     "used_pct": 95,
+     "auto_renew": true
+    }
+   ],
+   "version": 1
+  }
+ },
+ "turns": {
+  "split > 28 günlük 3 GB internet al": {
+   "reply": "3 GB əlavə internet paketi 28 gün üçün 9,00 AZN-dir və avtomatik yenilənir. Mobil balansınızdan 6,00 AZN, pulqabınızdan 3,00 AZN tutulacaq. Bu şərtlərlə paketi aktiv edim?",
+   "source_ids": [
+    "NET-01",
+    "HP-05"
+   ],
+   "offer": {
+    "pack_id": "NET-01",
+    "version": 1,
+    "mobile_q": 600,
+    "wallet_q": 300,
+    "quote_request_id": "r_916aceb990d641ca1433a676"
+   },
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 821,
+   "session_id": "s_539f67a68df4828b6b8542f3",
+   "request_id": "r_916aceb990d641ca1433a676",
+   "sources": [
+    {
+     "id": "NET-01",
+     "title": "3 GB əlavə internet",
+     "text": "3 GB internet paketi 9 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir. Qoşulmaq üçün *100*3# kodunu yığmaq və ya 2525-ə “3” göndərmək olar.",
+     "page": 6
+    },
+    {
+     "id": "HP-05",
+     "title": "Məbləğin bölünməsi",
+     "text": "Əvvəlcə mobil balansdan istifadə edin. Abunəçi razılaşarsa, çatışmayan məbləğ yalnız bu alış üçün pulqabından tutulur. Razılıq gələcək yenilənmələrə şamil edilmir. Mobil balans kifayətdirsə, pulqabından pul tutulmur. Vəsait çatmırsa və ya müştəri bölgünü qəbul etmirsə, hesab dəyişmir.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 2536
+  },
+  "split > 28 günlük 3 GB internet al > Tarifim dəyişəcək?": {
+   "reply": "Xeyr, 3 GB əlavə internet paketi alanda əsas tarifiniz dəyişmir; DigiMax 10 GB qüvvədə qalır.\n\n3 GB əlavə internet paketi təklifi hələ qüvvədədir (28 gün, 9,00 AZN: mobil balansdan 6,00 AZN, pulqabından 3,00 AZN). Aktiv edim?",
+   "source_ids": [
+    "GEN-01"
+   ],
+   "offer": {
+    "pack_id": "NET-01",
+    "version": 1,
+    "mobile_q": 600,
+    "wallet_q": 300,
+    "quote_request_id": "r_916aceb990d641ca1433a676"
+   },
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 1539,
+   "session_id": "s_539f67a68df4828b6b8542f3",
+   "request_id": "r_c02cf7cd75e6b3744054deaa",
+   "sources": [
+    {
+     "id": "GEN-01",
+     "title": "İki xidmət eyni nömrədə",
+     "text": "Nömrədə həm əsas tarif, həm də əlavə internet paketi eyni vaxtda aktiv ola bilər. Hər biri öz müddətinə uyğun yenilənir. Əlavə internet paketi almaq üçün əsas tarifi dəyişmək tələb olunmur.",
+     "page": 2
+    }
+   ],
+   "round_trip_ms": 1832
+  },
+  "split > 28 günlük 3 GB internet al > Tarifim dəyişəcək? > Bəli, bu şərtlərlə aktiv et.": {
+   "reply": "Hazırdır! 3 GB əlavə internet paketi 28 günlük aktivləşdirildi. Mobil balansınız 0,00 AZN, pulqabınızda 2,00 AZN qalıb. Bu alış üçün mobil balansdan 6,00 AZN, pulqabından 3,00 AZN tutuldu. Əsas tarifiniz dəyişmədi.",
+   "source_ids": [
+    "NET-01",
+    "HP-07"
+   ],
+   "offer": null,
+   "receipt": {
+    "days": 28,
+    "pack_id": "NET-01",
+    "paid_mobile_q": 600,
+    "paid_wallet_q": 300,
+    "price_q": 900,
+    "quote_request_id": "r_916aceb990d641ca1433a676",
+    "receipt_id": "p_3ef78aad4335b5938b7af78a",
+    "request_id": "r_3697a5848adaecdee52e550c",
+    "version": 2
+   },
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 0,
+    "wallet_q": 200,
+    "packs": [
+     {
+      "auto_renew": true,
+      "pack_id": "NET-01",
+      "used_pct": 0
+     }
+    ],
+    "version": 2
+   },
+   "charges": [],
+   "provider": "rule",
+   "total_ms": 98,
+   "session_id": "s_539f67a68df4828b6b8542f3",
+   "request_id": "r_3697a5848adaecdee52e550c",
+   "sources": [
+    {
+     "id": "NET-01",
+     "title": "3 GB əlavə internet",
+     "text": "3 GB internet paketi 9 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir. Qoşulmaq üçün *100*3# kodunu yığmaq və ya 2525-ə “3” göndərmək olar.",
+     "page": 6
+    },
+    {
+     "id": "HP-07",
+     "title": "Nəticə və təkrar sorğu",
+     "text": "Uğurlu alış zamanı bir paket aktivləşir, əsas tarif dəyişmir. Nəticəni və qalıqları hesab xidmətindən oxuyun. Təkrar təsdiq ikinci ödəniş yaratmır. Alış rədd edilirsə, vəziyyət dəyişmir. Nəticə naməlumdursa, əvvəlcə hesabı yoxlayın.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 412
+  },
+  "split > 28 günlük 3 GB internet al > Tarifim dəyişəcək? > Bəli, bu şərtlərlə aktiv et. > Yenilənməni necə dayandırım?": {
+   "reply": "28 günlük 3 GB paketin avtomatik yenilənməsini dayandırmaq üçün 2525-ə “AY-” göndərin və ya *100*00# yığın. Qalıq trafik müddətin sonunadək qalacaq, sonra silinəcək; əsas tarifiniz yenilənməyə davam edəcək.",
+   "source_ids": [
+    "NET-07",
+    "GEN-02"
+   ],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 0,
+    "wallet_q": 200,
+    "packs": [
+     {
+      "auto_renew": true,
+      "pack_id": "NET-01",
+      "used_pct": 0
+     }
+    ],
+    "version": 2
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 996,
+   "session_id": "s_539f67a68df4828b6b8542f3",
+   "request_id": "r_ab9f9cdb6369a2aebb2fede3",
+   "sources": [
+    {
+     "id": "NET-07",
+     "title": "Qalığı saxlayaraq yenilənməni dayandırmaq",
+     "text": "28 günlük paketin avtomatik yenilənməsini dayandırmaq üçün 2525-ə “AY-” göndərmək və ya *100*00# kodunu yığmaq olar. Qalıq trafik müddət bitənədək qalır, sonra silinir. Əsas tarif yenilənməyə davam edir.",
+     "page": 6
+    },
+    {
+     "id": "GEN-02",
+     "title": "Yenilənməni dayandırmaq",
+     "text": "İnternet paketinin avtomatik yenilənməsini ayrıca dayandırmaq mümkündür. Əsas tarifin yenilənməsini dayandırmaq üçün başqa tarifə keçmək lazımdır.",
+     "page": 2
+    }
+   ],
+   "round_trip_ms": 1360
+  },
+  "split > 28 günlük 3 GB internet al > Tarifim dəyişəcək? > Bəli, bu şərtlərlə aktiv et. > Yenilənməni necə dayandırım? > Nə qədər balansım qaldı?": {
+   "reply": "Hazırkı mobil balansınız 0,00 AZN, pulqabınızda isə 2,00 AZN var. Balansı Azercell tətbiqində ödənişsiz yoxlaya bilərsiniz.",
+   "source_ids": [
+    "BAL-01"
+   ],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 0,
+    "wallet_q": 200,
+    "packs": [
+     {
+      "auto_renew": true,
+      "pack_id": "NET-01",
+      "used_pct": 0
+     }
+    ],
+    "version": 2
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 1356,
+   "session_id": "s_539f67a68df4828b6b8542f3",
+   "request_id": "r_afe7676dbb54990541223406",
+   "sources": [
+    {
+     "id": "BAL-01",
+     "title": "Pulsuz balans sorğusu",
+     "text": "Fakturasız xətt üzrə (SimSim) mobil balansı, tarif bonuslarının qalığını və son istifadə tarixini Azercell tətbiqinin “Əsas balans” bölməsində ödənişsiz yoxlamaq olar.",
+     "page": 10
+    }
+   ],
+   "round_trip_ms": 1645
+  },
+  "split > 28 günlük 3 GB internet al > Bəli, bu şərtlərlə aktiv et.": {
+   "reply": "Hazırdır! 3 GB əlavə internet paketi 28 günlük aktivləşdirildi. Mobil balansınız 0,00 AZN, pulqabınızda 2,00 AZN qalıb. Bu alış üçün mobil balansdan 6,00 AZN, pulqabından 3,00 AZN tutuldu. Əsas tarifiniz dəyişmədi.",
+   "source_ids": [
+    "NET-01",
+    "HP-07"
+   ],
+   "offer": null,
+   "receipt": {
+    "days": 28,
+    "pack_id": "NET-01",
+    "paid_mobile_q": 600,
+    "paid_wallet_q": 300,
+    "price_q": 900,
+    "quote_request_id": "r_d1ffe39c21f42e029c91e6b4",
+    "receipt_id": "p_5301146dbcfea4a9fab61924",
+    "request_id": "r_fa8434bd525ce4a1ffbbd1dd",
+    "version": 2
+   },
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 0,
+    "wallet_q": 200,
+    "packs": [
+     {
+      "auto_renew": true,
+      "pack_id": "NET-01",
+      "used_pct": 0
+     }
+    ],
+    "version": 2
+   },
+   "charges": [],
+   "provider": "rule",
+   "total_ms": 98,
+   "session_id": "s_ffb9ee188a21e1ab053b08e7",
+   "request_id": "r_fa8434bd525ce4a1ffbbd1dd",
+   "sources": [
+    {
+     "id": "NET-01",
+     "title": "3 GB əlavə internet",
+     "text": "3 GB internet paketi 9 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir. Qoşulmaq üçün *100*3# kodunu yığmaq və ya 2525-ə “3” göndərmək olar.",
+     "page": 6
+    },
+    {
+     "id": "HP-07",
+     "title": "Nəticə və təkrar sorğu",
+     "text": "Uğurlu alış zamanı bir paket aktivləşir, əsas tarif dəyişmir. Nəticəni və qalıqları hesab xidmətindən oxuyun. Təkrar təsdiq ikinci ödəniş yaratmır. Alış rədd edilirsə, vəziyyət dəyişmir. Nəticə naməlumdursa, əvvəlcə hesabı yoxlayın.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 786
+  },
+  "split > 28 günlük 3 GB internet al > Bəli, bu şərtlərlə aktiv et. > Yenilənməni necə dayandırım?": {
+   "reply": "28 günlük 3 GB paketin yenilənməsini dayandırmaq üçün 2525-ə “AY-” göndərin və ya *100*00# yığın. Qalan trafik müddət bitənədək qalacaq, sonra silinəcək; əsas tarifiniz yenilənməyə davam edəcək.",
+   "source_ids": [
+    "NET-07"
+   ],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 0,
+    "wallet_q": 200,
+    "packs": [
+     {
+      "auto_renew": true,
+      "pack_id": "NET-01",
+      "used_pct": 0
+     }
+    ],
+    "version": 2
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 840,
+   "session_id": "s_ffb9ee188a21e1ab053b08e7",
+   "request_id": "r_6e5c46a64687a68c93698541",
+   "sources": [
+    {
+     "id": "NET-07",
+     "title": "Qalığı saxlayaraq yenilənməni dayandırmaq",
+     "text": "28 günlük paketin avtomatik yenilənməsini dayandırmaq üçün 2525-ə “AY-” göndərmək və ya *100*00# kodunu yığmaq olar. Qalıq trafik müddət bitənədək qalır, sonra silinir. Əsas tarif yenilənməyə davam edir.",
+     "page": 6
+    }
+   ],
+   "round_trip_ms": 1113
+  },
+  "split > 28 günlük 3 GB internet al > Avtomatik yenilənir?": {
+   "reply": "Bəli, 3 GB paketi 28 gündən bir avtomatik yenilənir. Yenilənməni dayandırmaq üçün 2525-ə “AY-” göndərə və ya *100*00# yığa bilərsiniz; qalan trafik müddət bitənədək qalır, sonra silinir.\n\n3 GB əlavə internet paketi təklifi hələ qüvvədədir (28 gün, 9,00 AZN: mobil balansdan 6,00 AZN, pulqabından 3,00 AZN). Aktiv edim?",
+   "source_ids": [
+    "NET-01",
+    "NET-07"
+   ],
+   "offer": {
+    "pack_id": "NET-01",
+    "version": 1,
+    "mobile_q": 600,
+    "wallet_q": 300,
+    "quote_request_id": "r_71867dcc6cd77e14edcd1d1d"
+   },
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 1107,
+   "session_id": "s_3721383a4adc6a57f3e75ea7",
+   "request_id": "r_b63a835d72283076ac3ef2c8",
+   "sources": [
+    {
+     "id": "NET-01",
+     "title": "3 GB əlavə internet",
+     "text": "3 GB internet paketi 9 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir. Qoşulmaq üçün *100*3# kodunu yığmaq və ya 2525-ə “3” göndərmək olar.",
+     "page": 6
+    },
+    {
+     "id": "NET-07",
+     "title": "Qalığı saxlayaraq yenilənməni dayandırmaq",
+     "text": "28 günlük paketin avtomatik yenilənməsini dayandırmaq üçün 2525-ə “AY-” göndərmək və ya *100*00# kodunu yığmaq olar. Qalıq trafik müddət bitənədək qalır, sonra silinir. Əsas tarif yenilənməyə davam edir.",
+     "page": 6
+    }
+   ],
+   "round_trip_ms": 1473
+  },
+  "split > 28 günlük 3 GB internet al > Avtomatik yenilənir? > Bəli, bu şərtlərlə aktiv et.": {
+   "reply": "Hazırdır! 3 GB əlavə internet paketi 28 günlük aktivləşdirildi. Mobil balansınız 0,00 AZN, pulqabınızda 2,00 AZN qalıb. Bu alış üçün mobil balansdan 6,00 AZN, pulqabından 3,00 AZN tutuldu. Əsas tarifiniz dəyişmədi.",
+   "source_ids": [
+    "NET-01",
+    "HP-07"
+   ],
+   "offer": null,
+   "receipt": {
+    "days": 28,
+    "pack_id": "NET-01",
+    "paid_mobile_q": 600,
+    "paid_wallet_q": 300,
+    "price_q": 900,
+    "quote_request_id": "r_71867dcc6cd77e14edcd1d1d",
+    "receipt_id": "p_41e0134d283cea8e506e8448",
+    "request_id": "r_428a50908e79e499e7ed92d6",
+    "version": 2
+   },
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 0,
+    "wallet_q": 200,
+    "packs": [
+     {
+      "auto_renew": true,
+      "pack_id": "NET-01",
+      "used_pct": 0
+     }
+    ],
+    "version": 2
+   },
+   "charges": [],
+   "provider": "rule",
+   "total_ms": 85,
+   "session_id": "s_3721383a4adc6a57f3e75ea7",
+   "request_id": "r_428a50908e79e499e7ed92d6",
+   "sources": [
+    {
+     "id": "NET-01",
+     "title": "3 GB əlavə internet",
+     "text": "3 GB internet paketi 9 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir. Qoşulmaq üçün *100*3# kodunu yığmaq və ya 2525-ə “3” göndərmək olar.",
+     "page": 6
+    },
+    {
+     "id": "HP-07",
+     "title": "Nəticə və təkrar sorğu",
+     "text": "Uğurlu alış zamanı bir paket aktivləşir, əsas tarif dəyişmir. Nəticəni və qalıqları hesab xidmətindən oxuyun. Təkrar təsdiq ikinci ödəniş yaratmır. Alış rədd edilirsə, vəziyyət dəyişmir. Nəticə naməlumdursa, əvvəlcə hesabı yoxlayın.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 365
+  },
+  "split > 28 günlük 3 GB internet al > Pulqabımdan istifadə etmə": {
+   "reply": "Oldu, pulqabınıza toxunmuram. 3 GB əlavə internet paketi 28 gün üçün 9,00 AZN-dir, mobil balansınızda isə 6,00 AZN var: 3,00 AZN çatmır. Əvvəlki təklifi ləğv etdim, pul tutulmadı. Başqa paket və ya yeni şərt yazsanız, yenidən hesablayaram.",
+   "source_ids": [
+    "NET-01",
+    "HP-05"
+   ],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 1181,
+   "session_id": "s_493064bb2668a1bebf1863bf",
+   "request_id": "r_528d4efcfa7d2096bf562471",
+   "sources": [
+    {
+     "id": "NET-01",
+     "title": "3 GB əlavə internet",
+     "text": "3 GB internet paketi 9 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir. Qoşulmaq üçün *100*3# kodunu yığmaq və ya 2525-ə “3” göndərmək olar.",
+     "page": 6
+    },
+    {
+     "id": "HP-05",
+     "title": "Məbləğin bölünməsi",
+     "text": "Əvvəlcə mobil balansdan istifadə edin. Abunəçi razılaşarsa, çatışmayan məbləğ yalnız bu alış üçün pulqabından tutulur. Razılıq gələcək yenilənmələrə şamil edilmir. Mobil balans kifayətdirsə, pulqabından pul tutulmur. Vəsait çatmırsa və ya müştəri bölgünü qəbul etmirsə, hesab dəyişmir.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 1516
+  },
+  "split > 28 günlük 3 GB internet al > Pulqabımdan istifadə etmə > Büdcəm 5 manatdır": {
+   "reply": "2 GB əlavə internet paketi 7 gün üçün 4,00 AZN-dir və avtomatik yenilənir. Məbləğ tam mobil balansınızdan tutulacaq: mobil balansdan 4,00 AZN, pulqabından 0,00 AZN. Bu şərtlərlə paketi aktiv edim?",
+   "source_ids": [
+    "NET-09"
+   ],
+   "offer": {
+    "pack_id": "NET-09",
+    "version": 1,
+    "mobile_q": 400,
+    "wallet_q": 0,
+    "quote_request_id": "r_6873e2a7a0fa8bf9d7dc5274"
+   },
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 801,
+   "session_id": "s_493064bb2668a1bebf1863bf",
+   "request_id": "r_6873e2a7a0fa8bf9d7dc5274",
+   "sources": [
+    {
+     "id": "NET-09",
+     "title": "Həftəlik 2 GB",
+     "text": "2 GB əlavə internet 7 gün üçün 4 AZN-dir. Paket avtomatik yenilənir. Qoşulmaq üçün *100*2000# kodunu yığmaq və ya 2525-ə “20” göndərmək olar. Korporativ abunəçilər bu paketi ala bilməzlər.",
+     "page": 7
+    }
+   ],
+   "round_trip_ms": 1093
+  },
+  "split > 28 günlük 3 GB internet al > Pulqabımdan istifadə etmə > Büdcəm 5 manatdır > Bəli, bu şərtlərlə aktiv et.": {
+   "reply": "Hazırdır! 2 GB əlavə internet paketi 7 günlük aktivləşdirildi. Mobil balansınız 2,00 AZN, pulqabınızda 5,00 AZN qalıb. Bu alış üçün mobil balansdan 4,00 AZN, pulqabından 0,00 AZN tutuldu. Əsas tarifiniz dəyişmədi.",
+   "source_ids": [
+    "NET-09",
+    "HP-07"
+   ],
+   "offer": null,
+   "receipt": {
+    "days": 7,
+    "pack_id": "NET-09",
+    "paid_mobile_q": 400,
+    "paid_wallet_q": 0,
+    "price_q": 400,
+    "quote_request_id": "r_6873e2a7a0fa8bf9d7dc5274",
+    "receipt_id": "p_12424d2464accea39b049347",
+    "request_id": "r_ae0d4dc42102347471091908",
+    "version": 2
+   },
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 200,
+    "wallet_q": 500,
+    "packs": [
+     {
+      "auto_renew": true,
+      "pack_id": "NET-09",
+      "used_pct": 0
+     }
+    ],
+    "version": 2
+   },
+   "charges": [],
+   "provider": "rule",
+   "total_ms": 116,
+   "session_id": "s_493064bb2668a1bebf1863bf",
+   "request_id": "r_ae0d4dc42102347471091908",
+   "sources": [
+    {
+     "id": "NET-09",
+     "title": "Həftəlik 2 GB",
+     "text": "2 GB əlavə internet 7 gün üçün 4 AZN-dir. Paket avtomatik yenilənir. Qoşulmaq üçün *100*2000# kodunu yığmaq və ya 2525-ə “20” göndərmək olar. Korporativ abunəçilər bu paketi ala bilməzlər.",
+     "page": 7
+    },
+    {
+     "id": "HP-07",
+     "title": "Nəticə və təkrar sorğu",
+     "text": "Uğurlu alış zamanı bir paket aktivləşir, əsas tarif dəyişmir. Nəticəni və qalıqları hesab xidmətindən oxuyun. Təkrar təsdiq ikinci ödəniş yaratmır. Alış rədd edilirsə, vəziyyət dəyişmir. Nəticə naməlumdursa, əvvəlcə hesabı yoxlayın.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 413
+  },
+  "split > 28 günlük 3 GB internet al > Pulqabımdan istifadə etmə > Yaxşı, pulqabından da istifadə et": {
+   "reply": "3 GB əlavə internet paketi 28 gün üçün 9,00 AZN-dir və avtomatik yenilənir. Mobil balansınızdan 6,00 AZN, pulqabınızdan 3,00 AZN tutulacaq. Bu şərtlərlə paketi aktiv edim?",
+   "source_ids": [
+    "NET-01",
+    "HP-05"
+   ],
+   "offer": {
+    "pack_id": "NET-01",
+    "version": 1,
+    "mobile_q": 600,
+    "wallet_q": 300,
+    "quote_request_id": "r_8f9f5e059bf1c05a7790b5bb"
+   },
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 896,
+   "session_id": "s_d8b6eadde95e806bb65f0055",
+   "request_id": "r_8f9f5e059bf1c05a7790b5bb",
+   "sources": [
+    {
+     "id": "NET-01",
+     "title": "3 GB əlavə internet",
+     "text": "3 GB internet paketi 9 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir. Qoşulmaq üçün *100*3# kodunu yığmaq və ya 2525-ə “3” göndərmək olar.",
+     "page": 6
+    },
+    {
+     "id": "HP-05",
+     "title": "Məbləğin bölünməsi",
+     "text": "Əvvəlcə mobil balansdan istifadə edin. Abunəçi razılaşarsa, çatışmayan məbləğ yalnız bu alış üçün pulqabından tutulur. Razılıq gələcək yenilənmələrə şamil edilmir. Mobil balans kifayətdirsə, pulqabından pul tutulmur. Vəsait çatmırsa və ya müştəri bölgünü qəbul etmirsə, hesab dəyişmir.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 1403
+  },
+  "split > 28 günlük 3 GB internet al > Pulqabımdan istifadə etmə > Yaxşı, pulqabından da istifadə et > Bəli, bu şərtlərlə aktiv et.": {
+   "reply": "Hazırdır! 3 GB əlavə internet paketi 28 günlük aktivləşdirildi. Mobil balansınız 0,00 AZN, pulqabınızda 2,00 AZN qalıb. Bu alış üçün mobil balansdan 6,00 AZN, pulqabından 3,00 AZN tutuldu. Əsas tarifiniz dəyişmədi.",
+   "source_ids": [
+    "NET-01",
+    "HP-07"
+   ],
+   "offer": null,
+   "receipt": {
+    "days": 28,
+    "pack_id": "NET-01",
+    "paid_mobile_q": 600,
+    "paid_wallet_q": 300,
+    "price_q": 900,
+    "quote_request_id": "r_8f9f5e059bf1c05a7790b5bb",
+    "receipt_id": "p_d7ebbeafb2988b2df07a3e9c",
+    "request_id": "r_3384a16e131ac587e169534a",
+    "version": 2
+   },
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 0,
+    "wallet_q": 200,
+    "packs": [
+     {
+      "auto_renew": true,
+      "pack_id": "NET-01",
+      "used_pct": 0
+     }
+    ],
+    "version": 2
+   },
+   "charges": [],
+   "provider": "rule",
+   "total_ms": 92,
+   "session_id": "s_d8b6eadde95e806bb65f0055",
+   "request_id": "r_3384a16e131ac587e169534a",
+   "sources": [
+    {
+     "id": "NET-01",
+     "title": "3 GB əlavə internet",
+     "text": "3 GB internet paketi 9 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir. Qoşulmaq üçün *100*3# kodunu yığmaq və ya 2525-ə “3” göndərmək olar.",
+     "page": 6
+    },
+    {
+     "id": "HP-07",
+     "title": "Nəticə və təkrar sorğu",
+     "text": "Uğurlu alış zamanı bir paket aktivləşir, əsas tarif dəyişmir. Nəticəni və qalıqları hesab xidmətindən oxuyun. Təkrar təsdiq ikinci ödəniş yaratmır. Alış rədd edilirsə, vəziyyət dəyişmir. Nəticə naməlumdursa, əvvəlcə hesabı yoxlayın.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 397
+  },
+  "split > 28 günlük 3 GB internet al > Yox, 6 GB olsun": {
+   "reply": "6 GB əlavə internet paketi 28 gün üçün 12,00 AZN-dir. Mobil balansınızda 6,00 AZN, pulqabınızda 5,00 AZN var, cəmi 11,00 AZN. Vəsait kifayət etmir: 1,00 AZN çatmır. Əvvəlki təklifi ləğv etdim, pul tutulmadı.",
+   "source_ids": [
+    "NET-02",
+    "HP-05"
+   ],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 663,
+   "session_id": "s_5492656dd091e50faafd51ce",
+   "request_id": "r_23cac5f7d7b95cf66b1d026c",
+   "sources": [
+    {
+     "id": "NET-02",
+     "title": "6 GB əlavə internet",
+     "text": "6 GB internet paketi 12 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir. Qoşulmaq üçün *100*6# kodunu yığmaq və ya 2525-ə “6” göndərmək olar.",
+     "page": 6
+    },
+    {
+     "id": "HP-05",
+     "title": "Məbləğin bölünməsi",
+     "text": "Əvvəlcə mobil balansdan istifadə edin. Abunəçi razılaşarsa, çatışmayan məbləğ yalnız bu alış üçün pulqabından tutulur. Razılıq gələcək yenilənmələrə şamil edilmir. Mobil balans kifayətdirsə, pulqabından pul tutulmur. Vəsait çatmırsa və ya müştəri bölgünü qəbul etmirsə, hesab dəyişmir.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 935
+  },
+  "split > 28 günlük 3 GB internet al > Yox, istəmirəm.": {
+   "reply": "Oldu, təklifi ləğv etdim. Pul tutulmadı, hesabınız dəyişmədi.",
+   "source_ids": [],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 760,
+   "session_id": "s_e0ba38ecfbf4465156ef941a",
+   "request_id": "r_906f80032005401a1a8948c8",
+   "sources": [],
+   "round_trip_ms": 1042
+  },
+  "split > 28 günlük 3 GB internet al > Yox, istəmirəm. > Bəli": {
+   "reply": "Əvvəlki təklif qüvvədən düşüb, ona görə heç nə almadım və pul tutulmadı. Yeni təklif üçün hansı paketi istədiyinizi yazın: həcm, müddət və büdcə kifayətdir.",
+   "source_ids": [
+    "HP-06"
+   ],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "rule",
+   "total_ms": 34,
+   "session_id": "s_e0ba38ecfbf4465156ef941a",
+   "request_id": "r_e138ade3bf00393745fe5407",
+   "sources": [
+    {
+     "id": "HP-06",
+     "title": "Aydın təsdiq",
+     "text": "Paketin adını, müddətini, qiymətini, yenilənməsini və hər balansdan tutulacaq məbləği bildirin. Konkret təklif üçün ayrıca təsdiq alın. Qiymət sorğusu razılıq sayılmır. İmtina və ya istəyin dəyişməsi əvvəlki təklifi qüvvədən salır. Yeni şərtlər üçün yenidən razılıq alın.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 351
+  },
+  "split > Həftəlik 2 GB internet al": {
+   "reply": "2 GB əlavə internet paketi 7 gün üçün 4,00 AZN-dir və avtomatik yenilənir. Məbləğ tam mobil balansınızdan tutulacaq: mobil balansdan 4,00 AZN, pulqabından 0,00 AZN. Bu şərtlərlə paketi aktiv edim?",
+   "source_ids": [
+    "NET-09"
+   ],
+   "offer": {
+    "pack_id": "NET-09",
+    "version": 1,
+    "mobile_q": 400,
+    "wallet_q": 0,
+    "quote_request_id": "r_b3a984e708c697cf37da2405"
+   },
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 840,
+   "session_id": "s_90004a663fc09a3c4ca020ab",
+   "request_id": "r_b3a984e708c697cf37da2405",
+   "sources": [
+    {
+     "id": "NET-09",
+     "title": "Həftəlik 2 GB",
+     "text": "2 GB əlavə internet 7 gün üçün 4 AZN-dir. Paket avtomatik yenilənir. Qoşulmaq üçün *100*2000# kodunu yığmaq və ya 2525-ə “20” göndərmək olar. Korporativ abunəçilər bu paketi ala bilməzlər.",
+     "page": 7
+    }
+   ],
+   "round_trip_ms": 1134
+  },
+  "split > Həftəlik 2 GB internet al > Bəli, bu şərtlərlə aktiv et.": {
+   "reply": "Hazırdır! 2 GB əlavə internet paketi 7 günlük aktivləşdirildi. Mobil balansınız 2,00 AZN, pulqabınızda 5,00 AZN qalıb. Bu alış üçün mobil balansdan 4,00 AZN, pulqabından 0,00 AZN tutuldu. Əsas tarifiniz dəyişmədi.",
+   "source_ids": [
+    "NET-09",
+    "HP-07"
+   ],
+   "offer": null,
+   "receipt": {
+    "days": 7,
+    "pack_id": "NET-09",
+    "paid_mobile_q": 400,
+    "paid_wallet_q": 0,
+    "price_q": 400,
+    "quote_request_id": "r_b3a984e708c697cf37da2405",
+    "receipt_id": "p_5e8706858dc86a5e6e0e69ad",
+    "request_id": "r_f94946d4c19d819f48d00af6",
+    "version": 2
+   },
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 200,
+    "wallet_q": 500,
+    "packs": [
+     {
+      "auto_renew": true,
+      "pack_id": "NET-09",
+      "used_pct": 0
+     }
+    ],
+    "version": 2
+   },
+   "charges": [],
+   "provider": "rule",
+   "total_ms": 85,
+   "session_id": "s_90004a663fc09a3c4ca020ab",
+   "request_id": "r_f94946d4c19d819f48d00af6",
+   "sources": [
+    {
+     "id": "NET-09",
+     "title": "Həftəlik 2 GB",
+     "text": "2 GB əlavə internet 7 gün üçün 4 AZN-dir. Paket avtomatik yenilənir. Qoşulmaq üçün *100*2000# kodunu yığmaq və ya 2525-ə “20” göndərmək olar. Korporativ abunəçilər bu paketi ala bilməzlər.",
+     "page": 7
+    },
+    {
+     "id": "HP-07",
+     "title": "Nəticə və təkrar sorğu",
+     "text": "Uğurlu alış zamanı bir paket aktivləşir, əsas tarif dəyişmir. Nəticəni və qalıqları hesab xidmətindən oxuyun. Təkrar təsdiq ikinci ödəniş yaratmır. Alış rədd edilirsə, vəziyyət dəyişmir. Nəticə naməlumdursa, əvvəlcə hesabı yoxlayın.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 394
+  },
+  "split > 28 günlük 6 GB internet al": {
+   "reply": "6 GB əlavə internet paketi 28 gün üçün 12,00 AZN-dir. Mobil balansınızda 6,00 AZN, pulqabınızda 5,00 AZN var, cəmi 11,00 AZN. Vəsait kifayət etmir: 1,00 AZN çatmır. Ödəniş edilmədi.",
+   "source_ids": [
+    "NET-02",
+    "HP-05"
+   ],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 660,
+   "session_id": "s_f112744c19dd35f48028f374",
+   "request_id": "r_c806bfce8f21d9534278dde6",
+   "sources": [
+    {
+     "id": "NET-02",
+     "title": "6 GB əlavə internet",
+     "text": "6 GB internet paketi 12 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir. Qoşulmaq üçün *100*6# kodunu yığmaq və ya 2525-ə “6” göndərmək olar.",
+     "page": 6
+    },
+    {
+     "id": "HP-05",
+     "title": "Məbləğin bölünməsi",
+     "text": "Əvvəlcə mobil balansdan istifadə edin. Abunəçi razılaşarsa, çatışmayan məbləğ yalnız bu alış üçün pulqabından tutulur. Razılıq gələcək yenilənmələrə şamil edilmir. Mobil balans kifayətdirsə, pulqabından pul tutulmur. Vəsait çatmırsa və ya müştəri bölgünü qəbul etmirsə, hesab dəyişmir.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 1099
+  },
+  "split > Balansımdan hər gün 0,35 AZN tutulur. Bu nədir və necə dayandırım?": {
+   "reply": "Gündəlik 0,35 AZN tutulma “İnanırsan İnanmırsan” və ya “Balans Oyunu” abunəliyindən ola bilər; hesabda tutulmaların tarixçəsi görünmür. Yalnız “İnanırsan İnanmırsan”ı dayandırmaq üçün 6000-ə “stop oyun”, yalnız “Balans Oyunu”nu dayandırmaq üçün 4000-ə “stop mentiq” göndərin. Hansı xidmətin qoşulduğunu dəqiqləşdirmək üçün onlayn dəstək söhbətində “Operator” yazın; bir xidməti dayandırmaq provayderin bütün xidmətlərini dayandırmaqdan fərqlidir.",
+   "source_ids": [
+    "VAS-03",
+    "VAS-04",
+    "VAS-01",
+    "SUP-01"
+   ],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [
+    {
+     "name": "İnanırsan İnanmırsan",
+     "provider": "BG Mobile",
+     "period": "gün",
+     "amount_q": 35,
+     "sms_to": "6000",
+     "sms_text": "stop oyun",
+     "source_ids": [
+      "VAS-03"
+     ]
+    },
+    {
+     "name": "Balans Oyunu",
+     "provider": "BG Mobile",
+     "period": "gün",
+     "amount_q": 35,
+     "sms_to": "4000",
+     "sms_text": "stop mentiq",
+     "source_ids": [
+      "VAS-04"
+     ]
+    }
+   ],
+   "provider": "openai",
+   "total_ms": 1377,
+   "session_id": "s_5ffb5b346f7ccdcdc7a6fcd8",
+   "request_id": "r_a6c309b7ad57096cc38ece00",
+   "sources": [
+    {
+     "id": "VAS-03",
+     "title": "BG Mobile viktorinaları",
+     "text": "“İnanırsan İnanmırsan” gündə 0,35 AZN, “Hesablama” və “Krossvord” hər biri gündə 0,25 AZN-dir. Ayrı-ayrılıqda ləğv üçün müvafiq olaraq 6000-ə “stop oyun”, 3000-ə “stop”, 7117-yə “stop krossvord” göndərilir.",
+     "page": 21
+    },
+    {
+     "id": "VAS-04",
+     "title": "Balans Oyunu",
+     "text": "BG Mobile-ın “Balans Oyunu” xidməti gündə 0,35 AZN-dir. Yalnız həmin xidməti dayandırmaq üçün 4000-ə “stop mentiq” göndərilir.",
+     "page": 21
+    },
+    {
+     "id": "VAS-01",
+     "title": "Ödənişin mənbəyini müəyyənləşdirmək",
+     "text": "Üçüncü tərəf şirkətlərinin bu bölmədəki xidmətlərini Azercell tətbiqindən ləğv etmək olmur. Tək xidmətin dayandırılması ilə provayderin bütün xidmətlərinin dayandırılması fərqli əməliyyatlardır.",
+     "page": 21
+    },
+    {
+     "id": "SUP-01",
+     "title": "Onlayn dəstək",
+     "text": "Onlayn Müştəri Dəstək Mərkəzi həftənin hər günü 24 saat işləyir. Canlı nümayəndə ilə danışmaq üçün həmin xidmətin söhbət pəncərəsində “Operator” yazmaq olar. Tariflər, kampaniyalar, xidmətlər və texniki problemlər üzrə müraciətlər qəbul edilir.",
+     "page": 13
+    }
+   ],
+   "round_trip_ms": 1667
+  },
+  "split > Paket yenilənməsin, amma qalan internetimi itirmək istəmirəm": {
+   "reply": "Hazırda əlavə internet paketiniz yoxdur. DigiMax 10 GB tarifiniz üzrə yenilənməni dayandırma qaydasını bu məlumatlar təsdiqləmir; tarifin yenilənməsi ayrıca məsələdir. Dəqiqləşdirmək üçün onlayn dəstək söhbətində “Operator” yazın.",
+   "source_ids": [
+    "DM-05",
+    "SUP-01"
+   ],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 1255,
+   "session_id": "s_a757b0fca77d6e0486172841",
+   "request_id": "r_ba081343f0e62105a1a3bab0",
+   "sources": [
+    {
+     "id": "DM-05",
+     "title": "DigiMax 10 GB",
+     "text": "28 gün üçün 18 AZN-dir. Tarifə 600 ölkədaxili dəqiqə, 300 ölkədaxili SMS və 10 GB ümumi internet daxildir. WhatsApp üçün 1 GB, Facebook, Messenger və Instagram üçün birlikdə 1 GB ayrılır. Qoşulma kodu *750*4*210#, SMS açar sözü D10-dur.",
+     "page": 3
+    },
+    {
+     "id": "SUP-01",
+     "title": "Onlayn dəstək",
+     "text": "Onlayn Müştəri Dəstək Mərkəzi həftənin hər günü 24 saat işləyir. Canlı nümayəndə ilə danışmaq üçün həmin xidmətin söhbət pəncərəsində “Operator” yazmaq olar. Tariflər, kampaniyalar, xidmətlər və texniki problemlər üzrə müraciətlər qəbul edilir.",
+     "page": 13
+    }
+   ],
+   "round_trip_ms": 1540
+  },
+  "split > Xaricdəyəm, şəbəkə yoxdur": {
+   "reply": "Rominq aktivdir. Telefonun şəbəkə seçimini əl rejiminə keçirib Azercell ilə razılaşması olan yerli operatoru seçin. Problem qalarsa, SIM kartı başqa telefonda yoxlayın; yenə qoşulmasa, onlayn dəstəkdə “Operator” yazın.",
+   "source_ids": [
+    "ROAM-02",
+    "ROAM-03"
+   ],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 1117,
+   "session_id": "s_b4e3f1bd64b1eaa300d0714c",
+   "request_id": "r_6bb5c375654ac4600c502844",
+   "sources": [
+    {
+     "id": "ROAM-02",
+     "title": "Şəbəkəyə qoşulmaq olmursa",
+     "text": "Əvvəlcə nömrədə rominq xidmətinin aktiv olub-olmadığını yoxlayın. Telefon avtomatik qoşulmursa, şəbəkə seçimini əl rejiminə keçirin və Azercell ilə razılaşması olan yerli operatoru seçin.",
+     "page": 14
+    },
+    {
+     "id": "ROAM-03",
+     "title": "Əl ilə seçim də kömək etmirsə",
+     "text": "Rominq aktivdirsə və uyğun operatoru əl ilə seçdikdən sonra problem qalırsa, SIM kartı başqa telefonda yoxlamaq olar. Problem davam edərsə, onlayn dəstəyə “Operator” yazaraq müraciət edin.",
+     "page": 14
+    }
+   ],
+   "round_trip_ms": 1427
+  },
+  "lost_once > 28 günlük 3 GB internet al": {
+   "reply": "3 GB əlavə internet paketi 28 gün üçün 9,00 AZN-dir və avtomatik yenilənir. Mobil balansınızdan 6,00 AZN, pulqabınızdan 3,00 AZN tutulacaq. Bu şərtlərlə paketi aktiv edim?",
+   "source_ids": [
+    "NET-01",
+    "HP-05"
+   ],
+   "offer": {
+    "pack_id": "NET-01",
+    "version": 1,
+    "mobile_q": 600,
+    "wallet_q": 300,
+    "quote_request_id": "r_882f03486efcce8ce4cc6783"
+   },
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 727,
+   "session_id": "s_3e23d7135c1a7a3900aff0f2",
+   "request_id": "r_882f03486efcce8ce4cc6783",
+   "sources": [
+    {
+     "id": "NET-01",
+     "title": "3 GB əlavə internet",
+     "text": "3 GB internet paketi 9 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir. Qoşulmaq üçün *100*3# kodunu yığmaq və ya 2525-ə “3” göndərmək olar.",
+     "page": 6
+    },
+    {
+     "id": "HP-05",
+     "title": "Məbləğin bölünməsi",
+     "text": "Əvvəlcə mobil balansdan istifadə edin. Abunəçi razılaşarsa, çatışmayan məbləğ yalnız bu alış üçün pulqabından tutulur. Razılıq gələcək yenilənmələrə şamil edilmir. Mobil balans kifayətdirsə, pulqabından pul tutulmur. Vəsait çatmırsa və ya müştəri bölgünü qəbul etmirsə, hesab dəyişmir.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 1054
+  },
+  "lost_once > 28 günlük 3 GB internet al > Bəli, bu şərtlərlə aktiv et.": {
+   "reply": "Cavab gecikdi, ona görə hesabınızı yoxladım: alış bir dəfə baş tutub. 3 GB əlavə internet paketi 28 günlük aktivləşdirildi. Mobil balansınız 0,00 AZN, pulqabınızda 2,00 AZN qalıb. Bu alış üçün mobil balansdan 6,00 AZN, pulqabından 3,00 AZN tutuldu. Əsas tarifiniz dəyişmədi.",
+   "source_ids": [
+    "NET-01",
+    "HP-07"
+   ],
+   "offer": null,
+   "receipt": {
+    "days": 28,
+    "pack_id": "NET-01",
+    "paid_mobile_q": 600,
+    "paid_wallet_q": 300,
+    "price_q": 900,
+    "quote_request_id": "r_882f03486efcce8ce4cc6783",
+    "receipt_id": "p_7617eb1d390067043165b0f8",
+    "request_id": "r_680ac14f4f3b5d22525ddf20",
+    "version": 2
+   },
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 0,
+    "wallet_q": 200,
+    "packs": [
+     {
+      "auto_renew": true,
+      "pack_id": "NET-01",
+      "used_pct": 0
+     }
+    ],
+    "version": 2
+   },
+   "charges": [],
+   "provider": "rule",
+   "total_ms": 121,
+   "session_id": "s_3e23d7135c1a7a3900aff0f2",
+   "request_id": "r_680ac14f4f3b5d22525ddf20",
+   "sources": [
+    {
+     "id": "NET-01",
+     "title": "3 GB əlavə internet",
+     "text": "3 GB internet paketi 9 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir. Qoşulmaq üçün *100*3# kodunu yığmaq və ya 2525-ə “3” göndərmək olar.",
+     "page": 6
+    },
+    {
+     "id": "HP-07",
+     "title": "Nəticə və təkrar sorğu",
+     "text": "Uğurlu alış zamanı bir paket aktivləşir, əsas tarif dəyişmir. Nəticəni və qalıqları hesab xidmətindən oxuyun. Təkrar təsdiq ikinci ödəniş yaratmır. Alış rədd edilirsə, vəziyyət dəyişmir. Nəticə naməlumdursa, əvvəlcə hesabı yoxlayın.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 390
+  },
+  "lost_once > 28 günlük 3 GB internet al > Bəli, bu şərtlərlə aktiv et. > Nə qədər balansım qaldı?": {
+   "reply": "Mobil balansınız 0,00 AZN, pulqabınızda 2,00 AZN qalıb; ümumi vəsaitiniz 2,00 AZN-dir.",
+   "source_ids": [],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 0,
+    "wallet_q": 200,
+    "packs": [
+     {
+      "auto_renew": true,
+      "pack_id": "NET-01",
+      "used_pct": 0
+     }
+    ],
+    "version": 2
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 871,
+   "session_id": "s_3e23d7135c1a7a3900aff0f2",
+   "request_id": "r_9c1b77e0ce32acfa7397a8ea",
+   "sources": [],
+   "round_trip_ms": 1159
+  },
+  "reject_once > 28 günlük 3 GB internet al": {
+   "reply": "3 GB əlavə internet paketi 28 gün üçün 9,00 AZN-dir və avtomatik yenilənir. Mobil balansınızdan 6,00 AZN, pulqabınızdan 3,00 AZN tutulacaq. Bu şərtlərlə paketi aktiv edim?",
+   "source_ids": [
+    "NET-01",
+    "HP-05"
+   ],
+   "offer": {
+    "pack_id": "NET-01",
+    "version": 1,
+    "mobile_q": 600,
+    "wallet_q": 300,
+    "quote_request_id": "r_97c1465a521f00308cfa76ee"
+   },
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 952,
+   "session_id": "s_77011d230a2ecf6c046fde94",
+   "request_id": "r_97c1465a521f00308cfa76ee",
+   "sources": [
+    {
+     "id": "NET-01",
+     "title": "3 GB əlavə internet",
+     "text": "3 GB internet paketi 9 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir. Qoşulmaq üçün *100*3# kodunu yığmaq və ya 2525-ə “3” göndərmək olar.",
+     "page": 6
+    },
+    {
+     "id": "HP-05",
+     "title": "Məbləğin bölünməsi",
+     "text": "Əvvəlcə mobil balansdan istifadə edin. Abunəçi razılaşarsa, çatışmayan məbləğ yalnız bu alış üçün pulqabından tutulur. Razılıq gələcək yenilənmələrə şamil edilmir. Mobil balans kifayətdirsə, pulqabından pul tutulmur. Vəsait çatmırsa və ya müştəri bölgünü qəbul etmirsə, hesab dəyişmir.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 1272
+  },
+  "reject_once > 28 günlük 3 GB internet al > Bəli, bu şərtlərlə aktiv et.": {
+   "reply": "Alış rədd edildi: pul tutulmadı, hesabınız dəyişmədi. Həmin təklif artıq keçərli deyil. İstəsəniz, yeni təklif hazırlayım?",
+   "source_ids": [
+    "HP-07"
+   ],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 600,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "rule",
+   "total_ms": 118,
+   "session_id": "s_77011d230a2ecf6c046fde94",
+   "request_id": "r_68533d833e499e480eb87ae0",
+   "sources": [
+    {
+     "id": "HP-07",
+     "title": "Nəticə və təkrar sorğu",
+     "text": "Uğurlu alış zamanı bir paket aktivləşir, əsas tarif dəyişmir. Nəticəni və qalıqları hesab xidmətindən oxuyun. Təkrar təsdiq ikinci ödəniş yaratmır. Alış rədd edilirsə, vəziyyət dəyişmir. Nəticə naməlumdursa, əvvəlcə hesabı yoxlayın.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 397
+  },
+  "blocked > Həftəlik 2 GB internet al": {
+   "reply": "Xəttiniz birtərəfli bağlıdır, ona görə balansda pul olsa da, paket almaq mümkün deyil. Xətti açmaq üçün balansı ən azı 1 AZN artırın, sonra Azercell tətbiqində “SIM ayarları” bölməsindən statusu yoxlayın. Ödəniş edilmədi.",
+   "source_ids": [
+    "LINE-03",
+    "LINE-04",
+    "LINE-06"
+   ],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "outgoing_blocked",
+    "roaming_active": true,
+    "mobile_q": 1500,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 816,
+   "session_id": "s_9b0b4d9484eb65ac8130be4a",
+   "request_id": "r_73c13226fc3ea3af0326fb92",
+   "sources": [
+    {
+     "id": "LINE-03",
+     "title": "Birtərəfli bağlı xətt",
+     "text": "Balansda pul qalsa belə, xətt birtərəfli bağlana bilər. Gələn zənglər və SMS-lər qəbul edilir. Zəng etmək, SMS göndərmək və internetdən istifadə etmək mümkün olmur. Tarif, internet paketi və digər ödənişli xidmətləri aktivləşdirmək olmur.",
+     "page": 12
+    },
+    {
+     "id": "LINE-04",
+     "title": "Aktiv statusun bərpası",
+     "text": "Birtərəfli bağlı fakturasız xəttə ən azı 1 AZN yükləməklə aktiv statusu bərpa etmək olar. Yeni məbləğ mövcud balansa əlavə edilir. Növbəti ödənişli əməliyyatdan əvvəl status və balans yenidən yoxlanmalıdır.",
+     "page": 12
+    },
+    {
+     "id": "LINE-06",
+     "title": "Statusu harada görmək olar?",
+     "text": "Azercell tətbiqində əsas səhifədən “SIM ayarları” bölməsinə keçərək nömrənin statusunu yoxlamaq olar.",
+     "page": 12
+    }
+   ],
+   "round_trip_ms": 1140
+  },
+  "blocked > 28 günlük 3 GB internet al": {
+   "reply": "Xəttiniz birtərəfli bağlıdır, ona görə balansda pul olsa da, paket almaq mümkün deyil. Xətti açmaq üçün balansı ən azı 1 AZN artırın, sonra Azercell tətbiqində “SIM ayarları” bölməsindən statusu yoxlayın. Ödəniş edilmədi.",
+   "source_ids": [
+    "LINE-03",
+    "LINE-04",
+    "LINE-06"
+   ],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-05",
+    "line_status": "outgoing_blocked",
+    "roaming_active": true,
+    "mobile_q": 1500,
+    "wallet_q": 500,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 793,
+   "session_id": "s_3e7e5cc918d218f0b1be23e5",
+   "request_id": "r_4aa6a1da13a27d99f259c554",
+   "sources": [
+    {
+     "id": "LINE-03",
+     "title": "Birtərəfli bağlı xətt",
+     "text": "Balansda pul qalsa belə, xətt birtərəfli bağlana bilər. Gələn zənglər və SMS-lər qəbul edilir. Zəng etmək, SMS göndərmək və internetdən istifadə etmək mümkün olmur. Tarif, internet paketi və digər ödənişli xidmətləri aktivləşdirmək olmur.",
+     "page": 12
+    },
+    {
+     "id": "LINE-04",
+     "title": "Aktiv statusun bərpası",
+     "text": "Birtərəfli bağlı fakturasız xəttə ən azı 1 AZN yükləməklə aktiv statusu bərpa etmək olar. Yeni məbləğ mövcud balansa əlavə edilir. Növbəti ödənişli əməliyyatdan əvvəl status və balans yenidən yoxlanmalıdır.",
+     "page": 12
+    },
+    {
+     "id": "LINE-06",
+     "title": "Statusu harada görmək olar?",
+     "text": "Azercell tətbiqində əsas səhifədən “SIM ayarları” bölməsinə keçərək nömrənin statusunu yoxlamaq olar.",
+     "page": 12
+    }
+   ],
+   "round_trip_ms": 1089
+  },
+  "low > Həftəlik 2 GB internet al": {
+   "reply": "2 GB əlavə internet paketi 7 gün üçün 4,00 AZN-dir. Mobil balansınızda 1,75 AZN, pulqabınızda 2,24 AZN var, cəmi 3,99 AZN. Vəsait kifayət etmir: 0,01 AZN çatmır. Ödəniş edilmədi.",
+   "source_ids": [
+    "NET-09",
+    "HP-05"
+   ],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-04",
+    "line_status": "active",
+    "roaming_active": false,
+    "mobile_q": 175,
+    "wallet_q": 224,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 814,
+   "session_id": "s_903e288fdb0e6ec258b4edfc",
+   "request_id": "r_6eca027f7c93994d2d2a7154",
+   "sources": [
+    {
+     "id": "NET-09",
+     "title": "Həftəlik 2 GB",
+     "text": "2 GB əlavə internet 7 gün üçün 4 AZN-dir. Paket avtomatik yenilənir. Qoşulmaq üçün *100*2000# kodunu yığmaq və ya 2525-ə “20” göndərmək olar. Korporativ abunəçilər bu paketi ala bilməzlər.",
+     "page": 7
+    },
+    {
+     "id": "HP-05",
+     "title": "Məbləğin bölünməsi",
+     "text": "Əvvəlcə mobil balansdan istifadə edin. Abunəçi razılaşarsa, çatışmayan məbləğ yalnız bu alış üçün pulqabından tutulur. Razılıq gələcək yenilənmələrə şamil edilmir. Mobil balans kifayətdirsə, pulqabından pul tutulmur. Vəsait çatmırsa və ya müştəri bölgünü qəbul etmirsə, hesab dəyişmir.",
+     "page": 15
+    }
+   ],
+   "round_trip_ms": 1131
+  },
+  "used94 > 28 günlük 3 GB internet al": {
+   "reply": "Hazırkı 6 GB paketinizin 94%-i istifadə olunub. Daha kiçik həcmli 3 GB paketə keçmək üçün ən azı 95%-i istifadə edilməlidir, ona görə bu alış hələ mümkün deyil. Ödəniş edilmədi. Eyni və ya daha böyük həcmli paket üçün bu hədd yoxdur.",
+   "source_ids": [
+    "NET-24"
+   ],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-04",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 1200,
+    "wallet_q": 100,
+    "packs": [
+     {
+      "auto_renew": true,
+      "pack_id": "NET-02",
+      "used_pct": 94
+     }
+    ],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 764,
+   "session_id": "s_256dc380892e5355ca040be9",
+   "request_id": "r_6482968f8938d616d684db0a",
+   "sources": [
+    {
+     "id": "NET-24",
+     "title": "Daha kiçik paket üçün 95% həddi",
+     "text": "Aktiv internet paketindən daha kiçik həcmli paket almaq üçün cari paketin ən azı 95%-i istifadə edilməlidir. Dəqiq 95% bu şərti ödəyir. Daha böyük paketə bu hədd tətbiq edilmir. Eyni gün ərzində bir neçə paket sifariş edilə bilər.",
+     "page": 9
+    }
+   ],
+   "round_trip_ms": 1100
+  },
+  "used95 > 28 günlük 3 GB internet al": {
+   "reply": "3 GB əlavə internet paketi 28 gün üçün 9,00 AZN-dir və avtomatik yenilənir. Hazırkı paketinizin 95%-i istifadə olunub, kiçik paketə keçid şərti (ən azı 95%) ödənilir. Əvvəlki paketiniz müddəti bitənədək qalır, bundan sonra yalnız yeni paket yenilənir. Məbləğ tam mobil balansınızdan tutulacaq: mobil balansdan 9,00 AZN, pulqabından 0,00 AZN. Bu şərtlərlə paketi aktiv edim?",
+   "source_ids": [
+    "NET-01",
+    "NET-24",
+    "NET-25"
+   ],
+   "offer": {
+    "pack_id": "NET-01",
+    "version": 1,
+    "mobile_q": 900,
+    "wallet_q": 0,
+    "quote_request_id": "r_d28d6f726fbc15e52d2e2f3a"
+   },
+   "receipt": null,
+   "account": {
+    "tariff": "DM-04",
+    "line_status": "active",
+    "roaming_active": true,
+    "mobile_q": 1200,
+    "wallet_q": 100,
+    "packs": [
+     {
+      "auto_renew": true,
+      "pack_id": "NET-02",
+      "used_pct": 95
+     }
+    ],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 600,
+   "session_id": "s_7df5bb886cbb337ca616885e",
+   "request_id": "r_d28d6f726fbc15e52d2e2f3a",
+   "sources": [
+    {
+     "id": "NET-01",
+     "title": "3 GB əlavə internet",
+     "text": "3 GB internet paketi 9 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir. Qoşulmaq üçün *100*3# kodunu yığmaq və ya 2525-ə “3” göndərmək olar.",
+     "page": 6
+    },
+    {
+     "id": "NET-24",
+     "title": "Daha kiçik paket üçün 95% həddi",
+     "text": "Aktiv internet paketindən daha kiçik həcmli paket almaq üçün cari paketin ən azı 95%-i istifadə edilməlidir. Dəqiq 95% bu şərti ödəyir. Daha böyük paketə bu hədd tətbiq edilmir. Eyni gün ərzində bir neçə paket sifariş edilə bilər.",
+     "page": 9
+    },
+    {
+     "id": "NET-25",
+     "title": "Bir neçə paketdən hansı yenilənir?",
+     "text": "Eyni vaxtda bir neçə internet paketi aktiv ola bilər. Avtomatik yenilənən iki paket alınıbsa, yalnız sonuncu alınan yenilənir. Məsələn, 6 GB-dan sonra 350 MB günlük paket alınarsa, 6 GB öz müddətinin sonunda bitir və günlük paket yenilənir.",
+     "page": 9
+    }
+   ],
+   "round_trip_ms": 899
+  },
+  "offline > Xaricdəyəm, şəbəkə yoxdur": {
+   "reply": "Hesabınızda rominq xidməti aktiv deyil. Azercell tətbiqində rominqi aktivləşdirin, sonra telefonun şəbəkə seçimini əl rejiminə keçirib Azercell ilə razılaşması olan yerli operatoru seçin. Rominq aktiv olsa da şəbəkə tapılmasa, SIM kartı başqa telefonda yoxlayın; problem qalarsa, onlayn dəstəkdə “Operator” yazın.",
+   "source_ids": [
+    "ROAM-01",
+    "ROAM-02",
+    "ROAM-03",
+    "SUP-01"
+   ],
+   "offer": null,
+   "receipt": null,
+   "account": {
+    "tariff": "DM-02",
+    "line_status": "active",
+    "roaming_active": false,
+    "mobile_q": 650,
+    "wallet_q": 200,
+    "packs": [],
+    "version": 1
+   },
+   "charges": [],
+   "provider": "openai",
+   "total_ms": 1220,
+   "session_id": "s_9f2a67ab67e7dadb6f2ad60b",
+   "request_id": "r_48da784387ffc8304d610bbf",
+   "sources": [
+    {
+     "id": "ROAM-01",
+     "title": "Səfərdən əvvəl",
+     "text": "Rominq xəttini Azercell tətbiqində aktivləşdirmək və ya deaktiv etmək mümkündür. Səfərdən əvvəl təyinat ölkəsində xidmət göstərən tərəfdaş operatorları, şəbəkə rejimlərini, mobil internet imkanını və tarifləri yoxlamaq lazımdır.",
+     "page": 14
+    },
+    {
+     "id": "ROAM-02",
+     "title": "Şəbəkəyə qoşulmaq olmursa",
+     "text": "Əvvəlcə nömrədə rominq xidmətinin aktiv olub-olmadığını yoxlayın. Telefon avtomatik qoşulmursa, şəbəkə seçimini əl rejiminə keçirin və Azercell ilə razılaşması olan yerli operatoru seçin.",
+     "page": 14
+    },
+    {
+     "id": "ROAM-03",
+     "title": "Əl ilə seçim də kömək etmirsə",
+     "text": "Rominq aktivdirsə və uyğun operatoru əl ilə seçdikdən sonra problem qalırsa, SIM kartı başqa telefonda yoxlamaq olar. Problem davam edərsə, onlayn dəstəyə “Operator” yazaraq müraciət edin.",
+     "page": 14
+    },
+    {
+     "id": "SUP-01",
+     "title": "Onlayn dəstək",
+     "text": "Onlayn Müştəri Dəstək Mərkəzi həftənin hər günü 24 saat işləyir. Canlı nümayəndə ilə danışmaq üçün həmin xidmətin söhbət pəncərəsində “Operator” yazmaq olar. Tariflər, kampaniyalar, xidmətlər və texniki problemlər üzrə müraciətlər qəbul edilir.",
+     "page": 13
+    }
+   ],
+   "round_trip_ms": 1538
+  }
+ }
+}
