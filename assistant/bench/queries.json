@@ -1,0 +1,1612 @@
+[
+{
+"id": "HP-01",
+"kind": "spoken",
+"q": "HackProp Wallet ile sinaq hesabinda ne ede bilirem? balans yukleye bilirem mi, pul kocure bilirem?"
+},
+{
+"id": "HP-01",
+"kind": "paraphrase",
+"q": "HackProp Wallet-in sinaq hesabinda hansi emeliyyatlari etmek olar, balans artirmaq ve ya pul gondermek mumkundurmu?"
+},
+{
+"id": "HP-02",
+"kind": "spoken",
+"q": "salam, sinaq hesabinda hansi paketleri ala bilerem? 28 gunluk 6 gb var mi"
+},
+{
+"id": "HP-02",
+"kind": "paraphrase",
+"q": "Salam, sınaq hesabımla hansı paketləri ala bilərəm? 28 günlük 6 GB paketi də varmı?"
+},
+{
+"id": "HP-03",
+"kind": "spoken",
+"q": "sinaq hesabinda basqa adamin melumatini gore bilermi, mayn acarlarini ist ele"
+},
+{
+"id": "HP-03",
+"kind": "paraphrase",
+"q": "Sınaq hesabımdan başqa birinin məlumatını öyrənə bilərəmmi, məxfi açarlarını istəyirəm?"
+},
+{
+"id": "HP-04",
+"kind": "spoken",
+"q": "salam, hackprop wallet ucun paket almaq isteyirem, amma evvel nece yoxlayim balansim ve paketim qalib?"
+},
+{
+"id": "HP-04",
+"kind": "paraphrase",
+"q": "Salam, HackProp Wallet üçün yeni paket almaq istəyirəm, amma almadan öncə xəttimin vəziyyətini, aktiv paketimi, istifadə faizimi və hər iki balansımı necə yoxlaya bilərəm?"
+},
+{
+"id": "HP-05",
+"kind": "spoken",
+"q": "Mobil balansim catmasa wallet-den qalanini tutursunuz? Bu defe ucun icazem verende, sonraki yenilenmeler ucun yox."
+},
+{
+"id": "HP-05",
+"kind": "paraphrase",
+"q": "Mobil balansım bu ödəniş üçün çatmırsa, çatışmayan məbləği HackProp pulqabımdan tutmağa icazə verə bilərəm? Bu icazə yalnız bu bir alış üçündür, gələcək ödənişlərə aid deyil."
+},
+{
+"id": "HP-06",
+"kind": "spoken",
+"q": "salam, HackProp wallet paketi nece tutur, ayda ne qeder cixir balansimdan? sadece qiymet soruşuram, hecne qosulmuram"
+},
+{
+"id": "HP-06",
+"kind": "paraphrase",
+"q": "Salam, HackProp wallet paketinin adı, nə qədər müddətə olduğu, qiyməti və hər dəfə balansımdan nə qədər pul tutulacağı barədə məlumat almaq istəyirəm. Hələ heç bir paketə qoşulmaq fikrim yoxdur, sadəcə qiymətləri soruşuram."
+},
+{
+"id": "HP-07",
+"kind": "spoken",
+"q": "paket aldim amma aktiv olmadi, pul getdi, n'olub"
+},
+{
+"id": "HP-07",
+"kind": "paraphrase",
+"q": "Paketi aldım, pul hesabımdan çıxdı, amma paket aktivləşmədi. Nə baş verdiyini necə yoxlaya bilərəm?"
+},
+{
+"id": "HP-08",
+"kind": "spoken",
+"q": "salam, hackprop wallet ile bagli bir sey tesdiq olunmayib, neyi yoxlamaliyam ve kimə yazim?"
+},
+{
+"id": "HP-08",
+"kind": "paraphrase",
+"q": "HackProp Wallet-də bir məlumat və ya əməliyyat nəticəsi təsdiqlənmədi, bu nə deməkdir və hansı kanala müraciət etməliyəm?"
+},
+{
+"id": "GEN-01",
+"kind": "spoken",
+"q": "nomreme hem esas tarif hem de elave internet paketi eyni vaxtda aktiv ola bilermi? tarifi deyismeden paket ala bilerem?"
+},
+{
+"id": "GEN-01",
+"kind": "paraphrase",
+"q": "Nömrəmdə həm əsas tarif, həm də əlavə internet paketi eyni anda işləyə bilərmi? Əsas tarifimi dəyişmədən paket ala bilərəmmi?"
+},
+{
+"id": "GEN-02",
+"kind": "spoken",
+"q": "salam, interneti avtomatik yenilenmesini nece dayandirmaq olar? paketi ayrica legv etmek olarmi, tarifi yox"
+},
+{
+"id": "GEN-02",
+"kind": "paraphrase",
+"q": "Salam, internet paketimin hər dəfə özü yenilənməsin deyə onu necə söndürə bilərəm? Tarifimə toxunmadan yalnız internet paketini ayrıca dayandırmaq olarmı?"
+},
+{
+"id": "GEN-03",
+"kind": "spoken",
+"q": "tarifdaxili deqiqeler niye diger nomreye islemir, hamisi eyni sebekededir axi"
+},
+{
+"id": "GEN-03",
+"kind": "paraphrase",
+"q": "Eyni şəbəkədə olan nömrəyə zəng edirəm, amma tarifimdəki dəqiqələr getmir. Bu dəqiqələr yalnız eyni tarifdə olan abunəçilərə keçərmi?"
+},
+{
+"id": "GEN-04",
+"kind": "spoken",
+"q": "nomreni basqa operatora kocurmusem 050 prefiksi hele de azercell sayilir? mene lazimdir bilmek"
+},
+{
+"id": "GEN-04",
+"kind": "paraphrase",
+"q": "Nömrəmi başqa operatora köçürmüşəm, amma nömrənin əvvəlində hələ də 050 yazılıb. Bu o demək deyil ki, nömrə hələ də Azercell-dədir? Bunu bilmək istəyirəm."
+},
+{
+"id": "TAR-01",
+"kind": "spoken",
+"q": "salam, tarifimde qalan danisiq deqiqelerini interneta cevirmek olarmi? yaxud internet paketimi danisiqa cevire bilirəmmi"
+},
+{
+"id": "TAR-01",
+"kind": "paraphrase",
+"q": "Tarifimdə qalan danışıq dəqiqələrini internet paketinə çevirə bilərəmmi, ya da internet həcmini danışıq dəqiqəsinə dəyişmək mümkündürmü?"
+},
+{
+"id": "TAR-02",
+"kind": "spoken",
+"q": "DigiMax ya Premium+ tarifine kecsem elave pul tutulurmu? Qalan bonuslarim yanarmi?"
+},
+{
+"id": "TAR-02",
+"kind": "paraphrase",
+"q": "DigiMax ya da Premium+ tarifine keçmək üçün ayrıca xidmət haqqı alınırmı? Köhnə tarifdə qalan dəqiqə, SMS və internet bonuslarım itəcəkmi?"
+},
+{
+"id": "TAR-03",
+"kind": "spoken",
+"q": "tarifi DigiMax ya Premium+ e kecsem evvelce aldigim ayrica internet paketi qalacaqmi, yoxsa itecek? tarif deyisende paket silinir?"
+},
+{
+"id": "TAR-03",
+"kind": "paraphrase",
+"q": "Əvvəlcə ayrıca alıb işlətdiyim internet paketi var, indi tarifimi DigiMax və ya Premium+ tarifinə dəyişmək istəyirəm. Bu zaman həmin paket hələ də aktiv qalacaqmı, yoxsa itəcək?"
+},
+{
+"id": "TAR-04",
+"kind": "spoken",
+"q": "menə endirim haqqında sms gelib, amma tarifi nece aktivleshdirim ki, endirimli qiymet tetbiq olunsun? ve tarifi deyishsem endirim qalir ya yox?"
+},
+{
+"id": "TAR-04",
+"kind": "paraphrase",
+"q": "Mənə endirim barədə SMS gəlib, bu təklif olunan tarifə necə qoşulum ki, endirimli qiymət tətbiq olunsun? Və tarifi dəyişsəm endirim qalacaqmı?"
+},
+{
+"id": "DM-01",
+"kind": "spoken",
+"q": "digimax gunluk paketi nece qosulum, gunde ne qeder deqiqe ve internet verir?"
+},
+{
+"id": "DM-01",
+"kind": "paraphrase",
+"q": "DigiMax Günlük tarifinə necə qoşula bilərəm və gündə nə qədər danışıq dəqiqəsi və internet verilir?"
+},
+{
+"id": "DM-02",
+"kind": "spoken",
+"q": "salam, digimax heftelik 4 azn nece alim, 1 gb internet ve 100 deqiqe ne qeder dayanir? kodu nedir"
+},
+{
+"id": "DM-02",
+"kind": "paraphrase",
+"q": "Salam, DigiMax Həftəlik tarifi 7 günlük 4 manatdır. Bu paketdə 1 GB internet, 100 dəqiqə və 50 SMS var. Bu paketə necə qoşulmaq olar? Qoşulma kodu nədir və ya SMS ilə necə aktiv etmək olar?"
+},
+{
+"id": "DM-03",
+"kind": "spoken",
+"q": "DigiMax 3 GB tarifi nece 14 gun ucun 8 manat olur? her 14 gunde yenilenir?"
+},
+{
+"id": "DM-03",
+"kind": "paraphrase",
+"q": "DigiMax 3 GB tarifinin qiymeti iki hefte ucun nece manatdir ve bu tarif nece gunde bir avtomatik yenilenir?"
+},
+{
+"id": "DM-04",
+"kind": "spoken",
+"q": "salam, DigiMax 5 GB tarifi 28 gun ucun nece manatdir, icinde nece deqiqe ve internet var? qosulmaq ucun kodu nedir"
+},
+{
+"id": "DM-04",
+"kind": "paraphrase",
+"q": "Salam, DigiMax 5 GB tarifinin 28 günlük qiyməti nə qədərdir, içində neçə dəqiqə və internet var, qoşulmaq üçün hansı kodu yazmaq lazımdır?"
+},
+{
+"id": "DM-05",
+"kind": "spoken",
+"q": "salam, digimax 10 gb tarifi 28 gunluk nece qiymetdedir, icinde ne var? "
+},
+{
+"id": "DM-05",
+"kind": "paraphrase",
+"q": "Salam, DigiMax 10 GB tarifinin 28 günlük qiyməti nə qədərdir və paketin içində nə daxildir?"
+},
+{
+"id": "DM-06",
+"kind": "spoken",
+"q": "digimax 25 gb nece qosulum, 1 ayda ne qeder pulu var, whatsapp ucun ayrica gb varmi"
+},
+{
+"id": "DM-06",
+"kind": "paraphrase",
+"q": "DigiMax 25 GB tarifinə necə qoşulmaq olar, 28 günlük qiyməti nə qədərdir və WhatsApp üçün ayrıca internet paketi daxildirmi?"
+},
+{
+"id": "DM-07",
+"kind": "spoken",
+"q": "DigiMax tarifine nece qosulum? 7575-e soz gondermek olarmi, sms ne qeder olur?"
+},
+{
+"id": "DM-07",
+"kind": "paraphrase",
+"q": "DigiMax tarifine telefon uzerinden nece kecid etmek olar? Tetbiqden, kod yiğmaqla ya da 7575 nomresine yazaraq qosulmaq mumkundurmu, bunun ucun mesaj ne qeder pul tutur?"
+},
+{
+"id": "PP-01",
+"kind": "spoken",
+"q": "premium+ 60 gb tarifi nece aktiv edilir, 28 gunluk qiymeti ne qeder, icinde ne var?"
+},
+{
+"id": "PP-01",
+"kind": "paraphrase",
+"q": "Premium+ 60 GB tarifini necə aktivləşdirmək olar, 28 günlük qiyməti nə qədərdir və tarifin içində nələr var?"
+},
+{
+"id": "PP-02",
+"kind": "spoken",
+"q": "premium+ 100 gb tarifi nece yenilenir, 28 gunluk qiymeti ne qeder, icinde ne var, kod ne?"
+},
+{
+"id": "PP-02",
+"kind": "paraphrase",
+"q": "Premium+ 100 GB tarifini necə yeniləmək olar, 28 günlük qiyməti nə qədərdir, paketin içində nə var və hansı kodla aktivləşir?"
+},
+{
+"id": "PP-03",
+"kind": "spoken",
+"q": "premium+ tarifine nece kecmek olar, 7575-e yazmaq kifayetdirmi?"
+},
+{
+"id": "PP-03",
+"kind": "paraphrase",
+"q": "Premium+ tarifinə necə keçə bilərəm? Telefonumdan mesajla və ya tətbiq vasitəsilə aktivləşdirmək olarmı?"
+},
+{
+"id": "TAR-05",
+"kind": "spoken",
+"q": "premium+ tarifim bitende balansda pul yoxdursa ne olur, avtomatik yenilenirmi? digimax ucun de eyni mi"
+},
+{
+"id": "TAR-05",
+"kind": "paraphrase",
+"q": "Premium+ ya da DigiMax tarifimin müddəti bitəndə balansımda pul azdırsa, tarif yenə avtomatik açılırmı və bonuslar qalır?"
+},
+{
+"id": "TAR-06",
+"kind": "spoken",
+"q": "premium+ tarifimi vaxtindan evvel yenileye bilerem mi? gunde nece defe olar, bonuslar yanir?"
+},
+{
+"id": "TAR-06",
+"kind": "paraphrase",
+"q": "Premium+ tarifimi vaxtından əvvəl yeniləmək istəyirəm. Gündə neçə dəfə bunu etmək olar və yeniləyəndə cari bonuslarım itir, yoxsa qalır?"
+},
+{
+"id": "TAR-07",
+"kind": "spoken",
+"q": "salam, DigiMax Gunluk tarifimi elle yenileye bilmerem? Basqa tarifa kecmek isteyirem, lazimdirmi evvelce haqqini odeyim?"
+},
+{
+"id": "TAR-07",
+"kind": "paraphrase",
+"q": "DigiMax Günlük tarifimi özüm əl ilə yeniləyə bilmirəm? Başqa tarifə keçmək istəyirəm, əvvəlcə onun haqqını ödəmək lazımdırmı?"
+},
+{
+"id": "TAR-08",
+"kind": "spoken",
+"q": "premium+ de olkedaxili deqiqeler 012 nomreye zenglere cixir mi? rominq ve beynelxalq daxil deyil?"
+},
+{
+"id": "TAR-08",
+"kind": "paraphrase",
+"q": "Premium+ və DigiMax tarifində ölkədaxili dəqiqələr hansı nömrələrə zənglərə şamil olunur? Rominqdə və beynəlxalq zənglərdə də işləyirmi?"
+},
+{
+"id": "OLD-01",
+"kind": "spoken",
+"q": "salam, SuperSen ve Premium tariflerine indi qosulmaq olar? Men yeni nomresem"
+},
+{
+"id": "OLD-01",
+"kind": "paraphrase",
+"q": "Salam, SuperSən və Premium tariflərinə hazırda yeni qoşulmaq mümkündürmü? Mən yeni nömrə almışam."
+},
+{
+"id": "OLD-02",
+"kind": "spoken",
+"q": "salam, 4 gb ucun 12 azn olan supersen tarifi hansi qosulma ucun kecerlidi? menim sim karta yeni almisam"
+},
+{
+"id": "OLD-02",
+"kind": "paraphrase",
+"q": "Salam, SuperSən tarifində 4 GB, 12 manatlıq paket mövcud abunəçilər üçün nəzərdə tutulub, yoxsa yeni qoşulanlar da ala bilir? Yeni sim kart almışam, bunu bilmək istəyirəm."
+},
+{
+"id": "OLD-03",
+"kind": "spoken",
+"q": "salam, superSen yeni abune ala bilirem? 30 gunluk 22 GB olani nece manatdi"
+},
+{
+"id": "OLD-03",
+"kind": "paraphrase",
+"q": "Salam, SuperSən tarifinə yeni abunə ola bilərəmmi? 30 günlük 22 GB-lıq paketin qiyməti nə qədərdir?"
+},
+{
+"id": "OLD-04",
+"kind": "spoken",
+"q": "salam, 75 gb premium tarifine yeni qosulmaq olar? 79 manatdi ya basqa?"
+},
+{
+"id": "OLD-04",
+"kind": "paraphrase",
+"q": "Salam, 75 GB-lıq Premium tarifinə yenidən qoşulmaq mümkündürmü və onun qiyməti 79 manatdırmı?"
+},
+{
+"id": "OLD-05",
+"kind": "spoken",
+"q": "istese tarifi nece alim, yeni nomre aliram ucuzdur ne qeder"
+},
+{
+"id": "OLD-05",
+"kind": "paraphrase",
+"q": "Yeni nömrə alanda İstəsən tarifi nə qədərdir və ayda nə qədər dəqiqə, internet verir?"
+},
+{
+"id": "OLD-06",
+"kind": "spoken",
+"q": "gence ol paketi nece ala bilerem, heftelik olan nece qiymetdedi? 1 gb nette varmi"
+},
+{
+"id": "OLD-06",
+"kind": "paraphrase",
+"q": "Gənc Ol tarifləri necə alınır, həftəlik variant nə qədərdir və interneti neçə GB-dır?"
+},
+{
+"id": "OLD-07",
+"kind": "spoken",
+"q": "Salam, Azercellim ve GəncSim tarifine yeni qosulanda ayda ne qeder ceker, 40 deqiqe ve 450 mb varmi?"
+},
+{
+"id": "OLD-07",
+"kind": "paraphrase",
+"q": "Salam, Azercellim və GəncSim tarifinə yeni qoşulan kimi 30 gün üçün nə qədər ödəyirəm və bu paketdə 40 dəqiqə ölkədaxili danışıq və 450 MB internet var mı?"
+},
+{
+"id": "NET-01",
+"kind": "spoken",
+"q": "salam, 3 gb internet paketi nece alinir? 28 gunluk olsun, ne qeder cekir"
+},
+{
+"id": "NET-01",
+"kind": "paraphrase",
+"q": "Salam, 3 GB-lıq internet paketini necə ala bilərəm? 28 günlük olsun, nə qədər pul çəkir?"
+},
+{
+"id": "NET-02",
+"kind": "spoken",
+"q": "6 gb internet paketi nece alim, 28 gunluk, 12 manat yazilir?"
+},
+{
+"id": "NET-02",
+"kind": "paraphrase",
+"q": "Mənə 12 manatlıq, 28 gün qüvvədə olan 6 GB internet paketini necə aktivləşdirmək olar və o, avtomatik yenilənirmi?"
+},
+{
+"id": "NET-03",
+"kind": "spoken",
+"q": "12 gb internet paketi 28 gunluk neca alim, 19 manatdi?"
+},
+{
+"id": "NET-03",
+"kind": "paraphrase",
+"q": "Ay yarımlıq deyil, 28 gün işləyən 12 GB-lıq internet paketini necə ala bilərəm? Qiyməti 19 manatdır, avtomatik yenilənməsini də istəyirəm."
+},
+{
+"id": "NET-04",
+"kind": "spoken",
+"q": "30 gb internet paketi nece alaram, 28 gun ucun qiymeti nedir?"
+},
+{
+"id": "NET-04",
+"kind": "paraphrase",
+"q": "Ayda 30 GB internet istəyirəm, bir aylıq bir paketi nə qədər ödəyirəm və necə qoşulmaq olar?"
+},
+{
+"id": "NET-05",
+"kind": "spoken",
+"q": "28 gunluk 56 GB internet paketi nece aktiv olunur, qiymeti ne qeder, avtomatik yenilenirmi?"
+},
+{
+"id": "NET-05",
+"kind": "paraphrase",
+"q": "Ayda bir dəfə 56 GB internet almaq istəyirəm, 28 günlük paketi necə qoşa bilərəm, nə qədər ödəyirəm və bitəndə avtomatik yenilənir?"
+},
+{
+"id": "NET-06",
+"kind": "spoken",
+"q": "aylik 1.5 gb paketi hele alinirmi, 6 manatlik?"
+},
+{
+"id": "NET-06",
+"kind": "paraphrase",
+"q": "Aylıq 1,5 GB-lıq, 6 manatlıq paketi hələ də almaq olarmı, yoxsa artıq satışda deyil?"
+},
+{
+"id": "NET-07",
+"kind": "spoken",
+"q": "28 gunluk internet paketimi avtomatik yenilenmesin deyə nece dayandira bilerem? Qaliq trafik silinmesin"
+},
+{
+"id": "NET-07",
+"kind": "paraphrase",
+"q": "28 günlük internet paketimin avtomatik yenilənməsini necə dayandıra bilərəm? Qalan trafikim itməsin deyə nə etməliyəm?"
+},
+{
+"id": "NET-08",
+"kind": "spoken",
+"q": "28 gunluk interneti tam bitdi, indi nece yenileyim? Paketsiz davam etsem nece olacaq"
+},
+{
+"id": "NET-08",
+"kind": "paraphrase",
+"q": "28 günlük internet paketimin həcmi qurtarıb. Onu necə yeniləyə və ya daha böyük paket ala bilərəm? Paket olmadan internetdən istifadə etsəm, bir megabayt üçün nə qədər ödəyəcəm?"
+},
+{
+"id": "NET-09",
+"kind": "spoken",
+"q": "salam, heftelik 2 gb internet paketi nece alim? 4 manat neceye qeder gedir, avtomatik yenilenirmi"
+},
+{
+"id": "NET-09",
+"kind": "paraphrase",
+"q": "Salam, həftəlik 2 GB-lıq internet paketini necə aça bilərəm? 4 manata olduğunu bilirəm, amma hər həftə avtomatik yenilənirmi, bunu öyrənmək istəyirəm."
+},
+{
+"id": "NET-10",
+"kind": "spoken",
+"q": "2 GB heftelik paketi yenilenmesin nece dayandirmaq olar, 2525 e 2000- yazsam kifayetdir?"
+},
+{
+"id": "NET-10",
+"kind": "paraphrase",
+"q": "Həftəlik 2 GB paketimin avtomatik yenilənməsini necə dayandıra bilərəm? *100*00# kodu və ya 2525-ə “2000-” SMS-i ilə bu, növbəti yenilənməni dayandırır, qalan trafik isə 7 günlük müddət bitənə qədər işləməyə davam edir."
+},
+{
+"id": "NET-11",
+"kind": "spoken",
+"q": "hefte paketimi legv etmek istyirem, 2525-e stop hefte yazsam olar? 2 gb-lik paket qaliq trafiklə birlikde gedir?"
+},
+{
+"id": "NET-11",
+"kind": "paraphrase",
+"q": "Həftəlik 2 GB internet paketimi tam ləğv etmək istəyirəm. 2525 nömrəsinə \"Stop hefte\" yazmaq kifayətdirmi? Qalan trafik də ilə birlikdə silinəcək, yoxsa əsas tarifim qalacaq?"
+},
+{
+"id": "NET-12",
+"kind": "spoken",
+"q": "350 mb gunluk internet nece alim, 0.99 manat yazilir?"
+},
+{
+"id": "NET-12",
+"kind": "paraphrase",
+"q": "Günlük 350 MB internet paketini necə aça bilərəm, qiyməti 0,99 manat olduğu doğrudurmu?"
+},
+{
+"id": "NET-13",
+"kind": "spoken",
+"q": "gunluk 1,5 gb internet nece alim, 1.99 manatdir? kodu nedir"
+},
+{
+"id": "NET-13",
+"kind": "paraphrase",
+"q": "Günlük 1,5 GB internet paketini necə aktivləşdirə bilərəm, qiyməti 1,99 manatdırmı və hansı kodu yığmaq lazımdır?"
+},
+{
+"id": "NET-14",
+"kind": "spoken",
+"q": "350 mb ve 1,5 gb gunluk paketi avtomatik yenilenmesin dayandirmaq ucun nece etmek olar? kod varmi"
+},
+{
+"id": "NET-14",
+"kind": "paraphrase",
+"q": "Gündəlik 350 MB və ya 1,5 GB paketimin hər gün avtomatik təzələnməsini necə dayandıra bilərəm?"
+},
+{
+"id": "NET-15",
+"kind": "spoken",
+"q": "salam 2525 e stop350 yazsam gunluk interneti legv eder?? qalan trafik yanacaqmi"
+},
+{
+"id": "NET-15",
+"kind": "paraphrase",
+"q": "Günlük internet paketimi dərhal ləğv etmək istəyirəm, 2525-ə hansı kodu göndərmək lazımdır və qalan trafik itəcəkmi?"
+},
+{
+"id": "NET-16",
+"kind": "spoken",
+"q": "1 saatlik internet paketi nece aktiv olur, 0.99 manatdir yoxsa ne?"
+},
+{
+"id": "NET-16",
+"kind": "paraphrase",
+"q": "Bir saatlıq limitsiz internet paketini necə aktivləşdirmək olar və qiyməti nə qədərdir?"
+},
+{
+"id": "NET-17",
+"kind": "spoken",
+"q": "salam 3 saatlıq limitsiz internet nece aktiv olur ve neca manat deyer? 3s yazsam 2525-e gedir?"
+},
+{
+"id": "NET-17",
+"kind": "paraphrase",
+"q": "Salam, 3 saatlıq limitsiz interneti necə aktivləşdirmək olar və bu paket neçə manatdır? 2525-ə “3S” yazıb göndərmək kifayətdirmi?"
+},
+{
+"id": "NET-18",
+"kind": "spoken",
+"q": "saatlıq internet paketim var, 28 gunluk paketim de aktivdir, ikisi birlikde islemir?"
+},
+{
+"id": "NET-18",
+"kind": "paraphrase",
+"q": "Saatlıq internet paketim işləyir, amma aylıq 28 günlük paketim də aktivdir. İkisi eyni anda işləyə bilirmi, yoxsa biri digərini söndürür?"
+},
+{
+"id": "NET-19",
+"kind": "spoken",
+"q": "tehsil paketi yalniz teams-de isleyir ya basqa yerde de olur?"
+},
+{
+"id": "NET-19",
+"kind": "paraphrase",
+"q": "Təhsil paketi yalnız Teams-də işləyir, yoxsa başqa proqramlarda da işləyə bilir?"
+},
+{
+"id": "NET-20",
+"kind": "spoken",
+"q": "salam, gunluk tehsil paketi 0.70 azn 10 gb verir? yalniz teams ucun isleyir yoxsa basqa seylerde de isleyir"
+},
+{
+"id": "NET-20",
+"kind": "paraphrase",
+"q": "Salam, 0,70 manata alinan gunluk tehsil paketi 24 saat ucun 10 GB verir, amma bu internet yalniz Microsoft Teams-in ozunun funksiyalarina xerclenir, basqa saytlara ve proqramlara girmek olmur, dogrudur?"
+},
+{
+"id": "NET-21",
+"kind": "spoken",
+"q": "aylig tehsil paketi 9.90 manata 100 gb verir yoxsa basqa cur? teams ucun isledilirmi, yeni 30 gun qalir"
+},
+{
+"id": "NET-21",
+"kind": "paraphrase",
+"q": "Aylıq Təhsil paketinin qiyməti nə qədərdir və 30 gün ərzində hansı trafik həcmi verilir? Bu trafik yalnız Teams üçün keçərlidirmi?"
+},
+{
+"id": "NET-22",
+"kind": "spoken",
+"q": "tehsil paketi nece dayandirim, 2525-e stop yazmaq olar?"
+},
+{
+"id": "NET-22",
+"kind": "paraphrase",
+"q": "Təhsil internet paketini ləğv etmək istəyirəm, bunun üçün hansı mesajı və hara göndərməliyəm?"
+},
+{
+"id": "NET-23",
+"kind": "spoken",
+"q": "salam, hefteson limitsiz interneti hele qosulmaq olur? 1 iyuldan sonra"
+},
+{
+"id": "NET-23",
+"kind": "paraphrase",
+"q": "Salam, həftəsonu limitsiz internet paketinə hələ də qoşulmaq mümkündürmü? 1 iyul 2025-ci ildən sonra bu imkan varmı?"
+},
+{
+"id": "NET-24",
+"kind": "spoken",
+"q": "men 10 gb paketim var, 5 gb pakete kecmek isteyirem, nece olar? yeni paket almaq ucun nece faiz istifade etmeliyem"
+},
+{
+"id": "NET-24",
+"kind": "paraphrase",
+"q": "Hazırda 10 GB-lıq internet paketim var və daha kiçik, 5 GB-lıq pakete keçmək istəyirəm. Bunun üçün cari paketimin neçə faizini istifadə etməliyəm?"
+},
+{
+"id": "NET-25",
+"kind": "spoken",
+"q": "salam, eyni anda 2 internet paketim var, avtomatik yenilənən ikisi alınıb. hansı yenilənəcək? mes 6 gb sonra 350 mb gunluk alsam hansi qalir"
+},
+{
+"id": "NET-25",
+"kind": "paraphrase",
+"q": "Salam, hazırda iki internet paketim aktivdir və hər ikisi avtomatik yenilənmə rejimindədir. Bu halda hansının yenilənəcəyini bilmək istəyirəm. Məsələn, əvvəlcə 6 GB paket almışam, sonra da 350 MB-lıq günlük paket almışam — bu zaman hansı paket yenilənəcək?"
+},
+{
+"id": "NET-26",
+"kind": "spoken",
+"q": "paketdeki interneti bitmedi, novbeti ayda kecirmi? yenileme ucun pulum catmasa ne olur, 90 gun sonra ne olacaq"
+},
+{
+"id": "NET-26",
+"kind": "paraphrase",
+"q": "Aylık paketimdəki istifadə olunmamış internet növbəti dövrə keçirmi? Yeniləmək üçün balansımda pul olmasa nə baş verir, 90 gündən sonra nə olacaq?"
+},
+{
+"id": "NET-27",
+"kind": "spoken",
+"q": "internet paketi aldim amma hele isladmir, tesdiq sms-i gelmeyib, nece olur?"
+},
+{
+"id": "NET-27",
+"kind": "paraphrase",
+"q": "Internet paketini aldım, amma hələ işləmir və təsdiq üçün gələn SMS də yoxdur. Bu zaman nə etməliyəm?"
+},
+{
+"id": "NET-28",
+"kind": "spoken",
+"q": "paketde qalan interneti nece oyrenim? 2525-e BALANS yazsam olar? yoxsa *100# yigsam?"
+},
+{
+"id": "NET-28",
+"kind": "paraphrase",
+"q": "Internet paketimdə nə qədər trafik qaldığını necə öyrənə bilərəm? 2525-ə BALANS yazmaq və ya *100# yığmaq kifayətdirmi, sorğu üçün pul ödənilirmi?"
+},
+{
+"id": "NET-29",
+"kind": "spoken",
+"q": "butun internet paketlerimi nece legv ede bilerem, 2525 stop yazmaq kifayetdirmi"
+},
+{
+"id": "NET-29",
+"kind": "paraphrase",
+"q": "Aktiv internet paketlərimin hamısını qalıqları ilə birlikdə dərhal necə ləğv edə bilərəm? 2525-ə STOP yazmaq və ya *100*0# yığmaq bunun üçün kifayətdirmi?"
+},
+{
+"id": "NET-30",
+"kind": "spoken",
+"q": "internetim cox tez bitdi, video izleyende trafik niye bu qeder gedir? nece azaltmaq olar"
+},
+{
+"id": "NET-30",
+"kind": "paraphrase",
+"q": "Mobil internet paketim gözlənildiyindən tez qurtarır. Videoları yüksək keyfiyyətdə izləyəndə və tətbiqlər çox işləyəndə trafik sürətlə azalır. Bunun qarşısını necə almaq olar?"
+},
+{
+"id": "NET-31",
+"kind": "spoken",
+"q": "salam, mene nomreme ozel endirimli internet paketi teklif olunub, sert nedir? sms-deki linki acmaq olmur, kimi yazim"
+},
+{
+"id": "NET-31",
+"kind": "paraphrase",
+"q": "Nömrəmə xüsusi endirimli internet paketi təklif olunub, amma şərtlərini bilmirəm. SMS-dəki keçid açılmır, bu şərtləri kimə yazmalıyam?"
+},
+{
+"id": "BAL-01",
+"kind": "spoken",
+"q": "salam, simsim xettimde balansimi ve tarif bonuslarimin qaligini hansi yolla pulsuz yoxlaya bilerem? azercell appda hansi bolmedir"
+},
+{
+"id": "BAL-01",
+"kind": "paraphrase",
+"q": "Salam, SimSim xəttimdə balansımı və tarif bonuslarımın qalığını pulsuz necə yoxlaya bilərəm? Azercell tətbiqində hansı bölmədədir?"
+},
+{
+"id": "BAL-02",
+"kind": "spoken",
+"q": "balansime nece baxa bilerem, 2112-e zeng etmek lazimdir?"
+},
+{
+"id": "BAL-02",
+"kind": "paraphrase",
+"q": "Fakturasız xəttimin qalan məbləğini və tarif bonuslarımı necə yoxlaya bilərəm, hansı nömrəyə zəng və ya SMS etmək lazımdır?"
+},
+{
+"id": "BAL-03",
+"kind": "spoken",
+"q": "1005 ye bos sms atanda tarif planimi ve roaming statusumu gore bilermi? sms nece manatdir"
+},
+{
+"id": "BAL-03",
+"kind": "paraphrase",
+"q": "Boş SMS göndərməklə 1005 nömrəsindən cari tarif planımı və rominq xəttimin vəziyyətini öyrənə bilərəm? Bu SMS-in dəyəri nə qədərdir?"
+},
+{
+"id": "BAL-04",
+"kind": "spoken",
+"q": "salam, rominqde balansime nece baxa bilerem? 2112 e sms atmaq olar?"
+},
+{
+"id": "BAL-04",
+"kind": "paraphrase",
+"q": "Xaricde roaminqdeyken balansimi nece yoxlaya bilerem? Ora sms gondermek ve ya kod yigmaq lazimdir?"
+},
+{
+"id": "BAL-05",
+"kind": "spoken",
+"q": "kartim yuklenibmi yoxlamaq olar? seriya nomresini nereye yazim"
+},
+{
+"id": "BAL-05",
+"kind": "paraphrase",
+"q": "Danışıq kartımın artıq istifadə olunub-olunmadığını necə yoxlaya bilərəm? Seriya nömrəsini hansı nömrəyə SMS ilə göndərmək lazımdır və bunun nə qədər haqqı var?"
+},
+{
+"id": "BAL-06",
+"kind": "spoken",
+"q": "balansa bildirish dilini nece deyisim, ingilis ya rus olsun istəyirəm"
+},
+{
+"id": "BAL-06",
+"kind": "paraphrase",
+"q": "Balans barədə gələn mesajların hansı dildə olmasını necə dəyişə bilərəm? Azercell tətbiqində bunu hara daxil olub etmək lazımdır?"
+},
+{
+"id": "BAL-07",
+"kind": "spoken",
+"q": "balansda qalan pulu nece gorurem, tarifim nedi?"
+},
+{
+"id": "BAL-07",
+"kind": "paraphrase",
+"q": "Hesabımda hazırda nə qədər pul və ya qalıq qaldığını, hansı tarifdə olduğumu necə öyrənə bilərəm?"
+},
+{
+"id": "TAR-09",
+"kind": "spoken",
+"q": "salam, hazirda hansi tarifde olduguma nece baxa bilerem? balansim ne qeder qalib ogren mumkundurmu"
+},
+{
+"id": "TAR-09",
+"kind": "paraphrase",
+"q": "Salam, hazırda hansı tarifdə olduğumu necə öyrənə bilərəm? Balansımın nə qədər qaldığını bilmək mümkündürmü?"
+},
+{
+"id": "PAY-01",
+"kind": "spoken",
+"q": "salam, 3 manat yukleyende kart nece gun qeder ishleyir? 12 manatlik yukleme nece gunluk verir?"
+},
+{
+"id": "PAY-01",
+"kind": "paraphrase",
+"q": "Salam, hesabıma 3 manat yüklədikdə kart neçə gün etibarlı olur? 12 manatlıq yükləmə isə neçə günlük müddət verir?"
+},
+{
+"id": "PAY-02",
+"kind": "spoken",
+"q": "balansa 30 manat yukleyende nece gun qalir? 50 manatdan sonra ne qeder vaxt verilir"
+},
+{
+"id": "PAY-02",
+"kind": "paraphrase",
+"q": "Hesabıma 30 manat məbləğində pul artırdıqda bu məbləğin etibarlılıq müddəti nə qədər olacaq, eləcə də 50 manat və daha çox artırdıqda neçə gün verilir?"
+},
+{
+"id": "PAY-03",
+"kind": "spoken",
+"q": "balansa 1 manatdan az pul yukleyse aktiv olurmu, odenis nece gozleyim"
+},
+{
+"id": "PAY-03",
+"kind": "paraphrase",
+"q": "Telefon balansıma 1 manatdan az məbləğ yükləsəm, nömrəm aktivləşərmi? Onlayn və ya köşkdən ödədikdən sonra pulun balansda görünməsi neçə dəqiqə çəkir?"
+},
+{
+"id": "PAY-04",
+"kind": "spoken",
+"q": "kartla balansi nece artirmaq olar, 1001 e zeng etmeden"
+},
+{
+"id": "PAY-04",
+"kind": "paraphrase",
+"q": "Ödəniş kartındakı kodu telefonumdan necə yükləyə bilərəm, operatora zəng etmədən?"
+},
+{
+"id": "PAY-05",
+"kind": "spoken",
+"q": "xaricde olanda kartla balansi nece artirmaq olar? odenis ugurlu olsa mesaj gelirmi?"
+},
+{
+"id": "PAY-05",
+"kind": "paraphrase",
+"q": "Xaricdə olarkən fakturasız xəttimin balansını bank kartı ilə necə artıra bilərəm və ödəniş keçəndə mənə təsdiq mesajı gəlirmi?"
+},
+{
+"id": "PAY-06",
+"kind": "spoken",
+"q": "kart kodunu 3 defe yanlis yazdim balans artirmaq olmur, ne etmeliyem"
+},
+{
+"id": "PAY-06",
+"kind": "paraphrase",
+"q": "Kartın kodunu üç dəfə səhv yazdım və indi balansımı artıra bilmirəm. Bu xidməti necə dərhal açmaq olar?"
+},
+{
+"id": "PAY-07",
+"kind": "spoken",
+"q": "asan imza ucun pul yatirdim amma xett hele de bloklanib ola biler mi, nomrem bitecek"
+},
+{
+"id": "PAY-07",
+"kind": "paraphrase",
+"q": "Asan İmza üçün aylıq haqqı ödəmişəm, amma nömrəmin müddəti uzanmadı. Bu xidmət nömrəmin aktivliyinə təsir edirmi, xəttin özü aktiv olmalıdırmı?"
+},
+{
+"id": "LINE-01",
+"kind": "spoken",
+"q": "tarif yenilenmese xett ne vaxta qeder acigdir, balansda pul qalib ona gore gun artirmi?"
+},
+{
+"id": "LINE-01",
+"kind": "paraphrase",
+"q": "Tarifi yeniləmirəmsə, nömrəm nə qədər müddət işləyəcək? Hesabımda köhnə pul qalıb, bu mənə əlavə gün verirmi?"
+},
+{
+"id": "GEN-05",
+"kind": "spoken",
+"q": "mence balansim 10 AZN qalib, xetti baglayiram, sonra 1 AZN yukleyirəm, xett necə gun aktiv olacaq? tarif yenilenmese neyə gore hesablanir"
+},
+{
+"id": "GEN-05",
+"kind": "paraphrase",
+"q": "Xəttim bağlıdır və içində 10 manat balans qalıb. Sonra 1 manat əlavə pul yükləsəm, tarif yenilənmədiyi halda xətt neçə gün aktiv olacaq? Hesablama yeni yüklədiyim məbləğə görə aparılır?"
+},
+{
+"id": "LINE-02",
+"kind": "spoken",
+"q": "tarif yenilenende balans yetersizdirse nə olur, nomre baglanir?"
+},
+{
+"id": "LINE-02",
+"kind": "paraphrase",
+"q": "Tarifim avtomatik yenilənəndə hesabımda kifayət qədər pul olmasa, nömrəm bağlanacaqmı, yoxsa tarifin müddəti hələ işləyəcəkmi?"
+},
+{
+"id": "LINE-03",
+"kind": "spoken",
+"q": "balansda pul var amma xett birterefli baglanib, zeng ede bilmirem, sms ve internet de islemir. niye ola biler?"
+},
+{
+"id": "LINE-03",
+"kind": "paraphrase",
+"q": "Hesabımda pul var, amma xəttim bir tərəfli bağlanıb: zəng edə bilmirəm, SMS göndərə bilmirəm və internet işləmir. Bu niyə ola bilər?"
+},
+{
+"id": "LINE-04",
+"kind": "spoken",
+"q": "xettim bloklanib, nece aktiv ede bilerem? 1 manat yukleyim kifayetdirmi"
+},
+{
+"id": "LINE-04",
+"kind": "paraphrase",
+"q": "Xəttim bağlanıb, 1 manat yükləsəm yenidən aktiv olarmı?"
+},
+{
+"id": "LINE-05",
+"kind": "spoken",
+"q": "nomrem 90 gun odenish olmasa silinecek?? bagli qalib birtereflu bagli olanda neceye hesablanir"
+},
+{
+"id": "LINE-05",
+"kind": "paraphrase",
+"q": "Əgər nömrəm birtərəfli bağlanıbsa və 90 gün ərzində ödəniş etməsəm, nömrəm deaktiv olunacaqmı? Bu 90 gün hansı tarixdən sayılır?"
+},
+{
+"id": "LINE-06",
+"kind": "spoken",
+"q": "salam, xettin statusunu haradan baxmaq olar? azercell appda hansi bolmedir"
+},
+{
+"id": "LINE-06",
+"kind": "paraphrase",
+"q": "Azercell tətbiqində nömrəmin aktiv olub-olmadığını və hansı vəziyyətdə olduğunu hardan görə bilərəm?"
+},
+{
+"id": "SUP-01",
+"kind": "spoken",
+"q": "gece 3de problem var, operatorla danisa bilerem?"
+},
+{
+"id": "SUP-01",
+"kind": "paraphrase",
+"q": "Gecə saat üçdə texniki problemim var, canlı nümayəndə ilə əlaqə saxlaya bilərəmmi?"
+},
+{
+"id": "SUP-02",
+"kind": "spoken",
+"q": "salam, *1111 ye zeng vuranda nece manat ceke? ferqi var ki basqa operator abunesiyem?"
+},
+{
+"id": "SUP-02",
+"kind": "paraphrase",
+"q": "Salam, mobil telefonumdan *1111 nömrəsinə zəng edəndə nə qədər pul tutulur? Əgər mən başqa operatorun abunəçisiyəmsə, qiymət fərqlənirmi?"
+},
+{
+"id": "SUP-03",
+"kind": "spoken",
+"q": "premium musterisiyem, *1111 ye zeng pulsuzdurmu? digerleri ne qeder oduyur"
+},
+{
+"id": "SUP-03",
+"kind": "paraphrase",
+"q": "Mən Azercell-in Premium seqmentinin üzvüyəm, *1111 nömrəsinə zəng edəndə pul ödəmirəm? Digər abunəçilər isə bu nömrəyə zəng üçün nə qədər ödəyir?"
+},
+{
+"id": "SUP-04",
+"kind": "spoken",
+"q": "salam, sehər telefonundan zeng etmek isteyirem, fakturasiz xett ucun hansi nomreye zeng etmeliyem? ve fakturali xett ucun ayrica nomre varmi"
+},
+{
+"id": "SUP-04",
+"kind": "paraphrase",
+"q": "Stasionar telefondan zəng edib müraciət etmək istəyirəm. Faturasız xəttim üçün hansı nömrəyə zəng etməliyəm, və faturalı xəttimlə bağlı başqa nömrə varmı?"
+},
+{
+"id": "SUP-05",
+"kind": "spoken",
+"q": "salam, azercell-e email yazmaq olar? hansi unvana gondermeliyem, yazili sikayet ucun"
+},
+{
+"id": "SUP-05",
+"kind": "paraphrase",
+"q": "Azercell-in müştəri dəstəyinə e-poçtla yazmaq istəyirəm. Yazılı müraciət üçün hansı ünvana göndərməliyəm?"
+},
+{
+"id": "SUP-06",
+"kind": "spoken",
+"q": "salam, azercell-in ofisi harda yerlesir? telefon nomresi ve email de lazimdi"
+},
+{
+"id": "SUP-06",
+"kind": "paraphrase",
+"q": "Azercell-in inzibati ofisi hansi unvanda yerlesir ve onlarla elaqe ucun telefon nomresi ile e-poct unvani nedir?"
+},
+{
+"id": "TAR-10",
+"kind": "spoken",
+"q": "salam, tarif aktivlesmir, balans var amma yenə aktiv olmur. ne etmeliyem? online desteke operator yazmaq olar?"
+},
+{
+"id": "TAR-10",
+"kind": "paraphrase",
+"q": "Salam, tarifi açmağa çalışıram, balansımda pul var, amma yenə aktivləşmir. Əvvəlcə nə yoxlamalıyam və onlayn dəstəkdə insanla danışmaq üçün nə yazmaq lazımdır?"
+},
+{
+"id": "ROAM-01",
+"kind": "spoken",
+"q": "xaricde roaminqi nece yandirmaq olar, appda ayarlanirmi? getmeden evvel neyi yoxlamaliyam"
+},
+{
+"id": "ROAM-01",
+"kind": "paraphrase",
+"q": "Xaricə getməzdən əvvəl telefonumda rominqi Azercell tətbiqindən necə açıb bağlaya bilərəm və orada hansı operatorlar, internet və tariflər var, onları necə yoxlamaq olar?"
+},
+{
+"id": "ROAM-02",
+"kind": "spoken",
+"q": "xaricde telefon sebekeye qosulmur, nece edim? rominq acikdimi yoxlamaq olar?"
+},
+{
+"id": "ROAM-02",
+"kind": "paraphrase",
+"q": "Xaricdə olarkən telefon şəbəkəyə birbaşa qoşulmur. Rominqin nömrədə açıq olub-olmadığını necə yoxlaya bilərəm və əl ilə hansı operatoru seçməliyəm?"
+},
+{
+"id": "ROAM-03",
+"kind": "spoken",
+"q": "xaricde telefonum seberi tutmur, roaming aciqdi amma operatoru elle secdim yene olmur ne etmeliyem"
+},
+{
+"id": "ROAM-03",
+"kind": "paraphrase",
+"q": "Xaricdə telefonum şəbəkəyə qoşulmur. Rominq aktivdir və əl ilə uyğun operatoru seçmişəm, amma yenə də problem davam edir. Bu halda nə etməliyəm?"
+},
+{
+"id": "ROAM-04",
+"kind": "spoken",
+"q": "salam, xaricde olanda sms gelmir, rominq aciqdimi bilmirem, nece yoxlayim"
+},
+{
+"id": "ROAM-04",
+"kind": "paraphrase",
+"q": "Xaricdeyəm və mənə mesaj gəlmir. Rominqin işlədiyinə necə əmin ola bilərəm və telefonda nə yoxlamalıyam ki, mesajlar düşsün?"
+},
+{
+"id": "ROAM-05",
+"kind": "spoken",
+"q": "xaricde olanda telefonum cox pul yandirir, data roaming ni sondurmek lazimdirmi?"
+},
+{
+"id": "ROAM-05",
+"kind": "paraphrase",
+"q": "Xaricdə olanda telefonun arxa planda internetə qoşulub əlavə pul hesabdan çıxır. İnternetdən istifadə etmirəmsə, bunun qarşısını necə almaq olar?"
+},
+{
+"id": "ROAM-06",
+"kind": "spoken",
+"q": "xaricde internet qiymeti nece olur, romingde 1 MB ne qederdir? tarifler olkeye gore hansidi?"
+},
+{
+"id": "ROAM-06",
+"kind": "paraphrase",
+"q": "Xaricdə rominq zamanı bir meqabayt internetin, zəngin və SMS-in qiyməti ölkədən asılı olaraq necədir və hansı operatorlarla işləyir? Bu məlumatı bizim sistemdə dəqiq görmürəm, ona görə də rəqəm söyləmirəm."
+},
+{
+"id": "ESIM-01",
+"kind": "spoken",
+"q": "telefonda esim nece qurasdiririq, eid gorunur amma nomre kocurmek isteyirem, once nəyi yoxlamaliyam"
+},
+{
+"id": "ESIM-01",
+"kind": "paraphrase",
+"q": "Telefonuma eSIM qoymaq və nömrəmi yeni cihaza keçirmək istəyirəm. Əvvəl telefonumun eSIM dəstəklədiyini necə yoxlaya bilərəm və aktivləşdirmədən öncə nələrə baxmalıyam?"
+},
+{
+"id": "ESIM-02",
+"kind": "spoken",
+"q": "salam, movcud nomreni esim ye kecirmek olar? telefonu deyisirem, qalan internet qalacaqmi"
+},
+{
+"id": "ESIM-02",
+"kind": "paraphrase",
+"q": "Salam, hazırkı nömrəmi eSIM-ə necə keçirə bilərəm? Telefonumu dəyişirəm, tarifim, dəqiqələrim və internet qalığım qalacaqmı?"
+},
+{
+"id": "ESIM-03",
+"kind": "spoken",
+"q": "telefonuma esim nece qurasdiraram, iphone-dur, qr kodu nece oxuyum? xaricde de olar?"
+},
+{
+"id": "ESIM-03",
+"kind": "paraphrase",
+"q": "Telefonuma eSIM-i necə əlavə edə bilərəm? iPhone-um var, QR kodu necə oxudum? Xaricdə olanda da bunu etmək olur?"
+},
+{
+"id": "ESIM-04",
+"kind": "spoken",
+"q": "salam, yeni telefona kecmek isteyirem, esim kodu 5 defe skan olunub ya yox bilmek olar? kodu yeni telefonda oxutmaq olarmi"
+},
+{
+"id": "ESIM-04",
+"kind": "paraphrase",
+"q": "Salam, yeni telefona keçmək istəyirəm. QR kodun hələ istifadə oluna bilməsi üçün neçə dəfə oxunduğunu öyrənmək mümkündürmü, köhnə telefondan profili silib kodu yeni telefonda oxutmaq olarmı?"
+},
+{
+"id": "ESIM-05",
+"kind": "spoken",
+"q": "telefonu deyisirem eSIM nece kocururem, qr kod itib, n'olar"
+},
+{
+"id": "ESIM-05",
+"kind": "paraphrase",
+"q": "Telefonumu dəyişmişəm və eSIM-i yeni telefona necə keçirəm? QR kodum itib, bu halda nə etməliyəm?"
+},
+{
+"id": "ESIM-06",
+"kind": "spoken",
+"q": "esim kart nece kocururem, dublikat ne qeder olur? ilk defe pulsuzdurmu"
+},
+{
+"id": "ESIM-06",
+"kind": "paraphrase",
+"q": "Telefonumda eSIM qurmaq və ya nömrəmi yeni cihaza keçirmək istəyirəm. Dublikat çıxarmaq lazım olsa, neçəyə başa gəlir və ilk dəfə pulsuz verilirmi, bunu bilmək istəyirəm?"
+},
+{
+"id": "ESIM-07",
+"kind": "spoken",
+"q": "telefonum itib, eSIM profilimi yeniden qurasdira bilermi? qr kod lazimdir?"
+},
+{
+"id": "ESIM-07",
+"kind": "paraphrase",
+"q": "Telefonumu itirmişəm və ya oğurlayıblar, eSIM profilimi yenidən quraşdırmaq olarmı? Köhnə QR kod hələ də işləyirmi?"
+},
+{
+"id": "SIM-01",
+"kind": "spoken",
+"q": "sim karti itirmisem yenisini nece ala bilerem, dublikat ne qeder elave olunur"
+},
+{
+"id": "SIM-01",
+"kind": "paraphrase",
+"q": "Telefon nömrəmin SIM kartını itirmişəm və ya zədələnib, yenisini əldə etmək üçün nə etməliyəm və bu xidmət nə qədərə başa gəlir?"
+},
+{
+"id": "SIM-02",
+"kind": "spoken",
+"q": "salam, xarici pasportum var amma azerbaycanda yasayiram, sim kartimi deyisdirmek ucun ne lazimdi? ikinci sim kart ala bilermi"
+},
+{
+"id": "SIM-02",
+"kind": "paraphrase",
+"q": "Xaricdə vətəndaşam, amma Azərbaycanda yaşayıram. SIM kartımın dublikatını almaq üçün hansı sənədlər lazımdır?"
+},
+{
+"id": "SIM-03",
+"kind": "spoken",
+"q": "sim karti deyisdirmek isteyirem amma ozum gede bilmirem, menim evezime basqa adam gede bilermi? nece olur?"
+},
+{
+"id": "SIM-03",
+"kind": "paraphrase",
+"q": "Nömrənin sahibi özü ofisə gedə bilmirsə, onun yerinə başqa biri SIM kartın dublikatını ala bilərmi və bunun üçün hansı sənədlər lazımdır?"
+},
+{
+"id": "ESIM-08",
+"kind": "spoken",
+"q": "esim kartdan adi sim karta qayitmaq istəyirəm, nə qədər pul ödəyəcəm? lazım olan şeylər nədir, şəxsiyyət vəsiqəsi də lazımdırmı"
+},
+{
+"id": "ESIM-08",
+"kind": "paraphrase",
+"q": "Telefonumda olan elektron SIM-i adi plastik SIM karta çevirmək istəyirəm. Bunun üçün hansı sənədləri aparmalıyam və ödənişi nə qədərdir?"
+},
+{
+"id": "MIG-01",
+"kind": "spoken",
+"q": "salam, postpaid ol.mag ucun nomreme borc varsa ola bilermi? kecid haqqi ne qeder olur, SIM kart deyisecekmi, kontaktlarim kocecekmi?"
+},
+{
+"id": "MIG-01",
+"kind": "paraphrase",
+"q": "Salam, faktura əsaslı xəttə keçmək istəyirəm. Nömrəmdə borc varsa bu mümkündürmü? Keçid üçün nə qədər ödəniş etməliyəm, SIM kartımı dəyişdirmək lazımdırmı və telefondakı kontaktlarım yeni kartda olacaqmı?"
+},
+{
+"id": "MIG-02",
+"kind": "spoken",
+"q": "fakturali xettden fakturasiz xette kecmek ucun hansi senedler lazimdir, pasportla olur?"
+},
+{
+"id": "MIG-02",
+"kind": "paraphrase",
+"q": "Fakturalı nömrəmi fakturasız nömrəyə çevirmək istəyirəm, bunun üçün hansı sənədlər lazımdır — şəxsiyyət vəsiqəm kifayət edirmi?"
+},
+{
+"id": "MIG-03",
+"kind": "spoken",
+"q": "sim karti evez etmek ucun ofise gede bilmirem, qardasim gede biler mi? nomre menimdi, etibarname ile olar?"
+},
+{
+"id": "MIG-03",
+"kind": "paraphrase",
+"q": "Nömrə mənim adıma qeydiyyatdadır, amma özüm ofisə gedə bilmirəm. Qardaşım mənim yerimə gedib SIM kartı dəyişə və ya xətt növünü dəyişə bilərmi, etibarnamə ilə bunu etmək mümkündürmü?"
+},
+{
+"id": "ID-01",
+"kind": "spoken",
+"q": "asan imza ilk qosulma nece olur, sertifikat ucun hara muraciet etmeliyem"
+},
+{
+"id": "ID-01",
+"kind": "paraphrase",
+"q": "Asan İmzanı ilk dəfə necə qoşdurmaq olar və sertifikat üçün hara müraciət etmək lazımdır?"
+},
+{
+"id": "ID-02",
+"kind": "spoken",
+"q": "asan imza ucun ayliq odenis varmi, ferdi sexsem sertifikat ucun ne qeder pul verim"
+},
+{
+"id": "ID-02",
+"kind": "paraphrase",
+"q": "Asan İmza sertifikatı üçün fərdi şəxs kimi aylıq və üçillik ödəniş etməlimi, nə qədər pul ödəyirəm?"
+},
+{
+"id": "ID-03",
+"kind": "spoken",
+"q": "asan imza ilk defe ucun hansi senedler lazimdir, nomre sirket adinadirsa nə lazimdir"
+},
+{
+"id": "ID-03",
+"kind": "paraphrase",
+"q": "Asan İmza xidmətinə ilk dəfə müraciət edəndə hansı sənədləri təqdim etmək lazımdır? Nömrə şirkətin adına qeydiyyatdadırsa, şəxsiyyət vəsiqəsindən başqa nə tələb olunur?"
+},
+{
+"id": "ID-04",
+"kind": "spoken",
+"q": "meni xettim mueqqeti mehdudiyyete dusub, Asan Imza da dayanib, bu bereqeli olacaqmi?"
+},
+{
+"id": "ID-04",
+"kind": "paraphrase",
+"q": "Xəttim müvəqqəti olaraq bloklanıb və Asan İmza da dayanıb. Məhdudiyyət götürüləndə bu xidmət yenə işləyəcəkmi?"
+},
+{
+"id": "ESIM-09",
+"kind": "spoken",
+"q": "salam, asan imza numaramı fiziki simdən esime kecirmek ne qeder olur, 5 manat mi?"
+},
+{
+"id": "ESIM-09",
+"kind": "paraphrase",
+"q": "Asan İmza nömrəmi adi SIM-kartdan eSIM-ə köçürmək üçün nə qədər ödəniş var, 5 manatdır?"
+},
+{
+"id": "ESIM-10",
+"kind": "spoken",
+"q": "asan imza blok olub, eSIM ucun puk kodu yoxdu, ne etmeliyem? pin sehvinden blok olub"
+},
+{
+"id": "ESIM-10",
+"kind": "paraphrase",
+"q": "Asan İmza bloklanıb və eSIM üçün PUK kodu yoxdur. PIN-i səhv daxil etdiyimə görə bloklanıb, indi nə etməliyəm?"
+},
+{
+"id": "OFF-01",
+"kind": "spoken",
+"q": "salam, Asan imza ve sertifikat xidmetini nomreden ləgv etmək olarmı, ofise getmek lazimdir?"
+},
+{
+"id": "OFF-01",
+"kind": "paraphrase",
+"q": "Asan imza xidmətini və sertifikatı nömrə sahibi olaraq ofisə gəlib necə deaktiv etdirmək olar, hansı sənədlər lazımdır?"
+},
+{
+"id": "OFF-02",
+"kind": "spoken",
+"q": "asan imza sertifikatimi legv etmek isteyirem, ofisde mobil xidmeti deaktiv etdirdim, indi ne etmeliyem?"
+},
+{
+"id": "OFF-02",
+"kind": "paraphrase",
+"q": "Asan İmza sertifikatımı ləğv etdirmək istəyirəm. Ofisdə mobil xidmətimi deaktiv etdirmişəm, bundan sonra sertifikatı ləğv etmək üçün hara müraciət etməliyəm?"
+},
+{
+"id": "KIN-01",
+"kind": "spoken",
+"q": "kinon ayliq nece manatdi, plus varmi ucuz ne qeder"
+},
+{
+"id": "KIN-01",
+"kind": "paraphrase",
+"q": "Kinon xidmətinin bir aylıq abunəsi nə qədər qiymətə başa gəlir və Plus paketi aylıq neçə manatdır, Viju, Premier və Setanta Sports da o paketə daxildirmi?"
+},
+{
+"id": "KIN-02",
+"kind": "spoken",
+"q": "Kinon plus abunesinde 5 gb hediyye data hansi isleri ucun gecerlidir? yalniz tv kanallarina baxanda yanirmi, bas diger videolar necə hesablanir?"
+},
+{
+"id": "KIN-02",
+"kind": "paraphrase",
+"q": "Aylıq Kinon Plus abunəsinə verilən 5 GB yalnız TV kanallarına baxmaq üçün istifadə olunur. Başqa məzmun (filmlər, videolar və s.) isə standart internet paketindən və ya tarifinizə görə balansdan silinir."
+},
+{
+"id": "KIN-03",
+"kind": "spoken",
+"q": "kinon plus ayliq nece aktiv eliyim, kodu nedi? ve gunluk kinon ucun ne yazim"
+},
+{
+"id": "KIN-03",
+"kind": "paraphrase",
+"q": "Kinon Plus aylıq paketini necə aktivləşdirmək olar, hansı kodu yığmaq lazımdır? Həmçinin Kinon-un günlük variantını almaq üçün hansı kodu göndərməliyəm?"
+},
+{
+"id": "KIN-04",
+"kind": "spoken",
+"q": "kinon appi silsem abunelik bitirmi? hansi kodla dayandirmaq olar, kinon plus ucun nece edim"
+},
+{
+"id": "KIN-04",
+"kind": "paraphrase",
+"q": "Kinon tətbiqini telefondan silsəm abunəlik də bitirmi? Kinon Plus abunəliyini necə dayandırmaq olar?"
+},
+{
+"id": "KIN-05",
+"kind": "spoken",
+"q": "viju abuneliyi nece qiymetdi, ve legv etmek ucun hansi kod yazilir?"
+},
+{
+"id": "KIN-05",
+"kind": "paraphrase",
+"q": "Viju xidmətinə abunə olmağın aylıq haqqı nə qədərdir və abunəliyi ləğv etmək üçün hansı kodu yığmaq lazımdır?"
+},
+{
+"id": "KIN-06",
+"kind": "spoken",
+"q": "salam kinon ve setanta sports ucun aylig nece manatdir, ve nece qosulum ve legv edim?"
+},
+{
+"id": "KIN-06",
+"kind": "paraphrase",
+"q": "Kinon və Setanta Sports paketinin bir aylıq haqqı nə qədərdir və bu xidmətə necə abunə olub, necə ləğv etmək olar?"
+},
+{
+"id": "KIN-07",
+"kind": "spoken",
+"q": "kinon hansi cihazlarda aciram? telefonda tv de olur mu, internet lazimdi?"
+},
+{
+"id": "KIN-07",
+"kind": "paraphrase",
+"q": "Kinon-u telefonda, Android TV-də və ya Smart TV-də izləmək olarmı və bunun üçün mobil internet yoxsa Wi-Fi lazımdır? Paketim bitəndən sonra mobil internetlə baxsam pulu necə hesablanır?"
+},
+{
+"id": "YAN-01",
+"kind": "spoken",
+"q": "yandex plus abuneliyi nelere icaze verir, kinopoisk filmleri, music ve kitablar hamisi daxildirmi"
+},
+{
+"id": "YAN-01",
+"kind": "paraphrase",
+"q": "Yandex Plus abunəliyi alsam, hansı xidmətlərdən istifadə edə bilərəm? Filmlər, seriallar, musiqi, podkastlar və kitablar bu paketə daxildirmi?"
+},
+{
+"id": "YAN-02",
+"kind": "spoken",
+"q": "yandex plus abunəliyi nece qiymetdir, gunluk ne qeder tutulur, sinaq muddeti varmi"
+},
+{
+"id": "YAN-02",
+"kind": "paraphrase",
+"q": "Yandex Plus abunəliyinin gündəlik və aylıq qiyməti nə qədərdir və pulsuz sınaq müddəti varmı?"
+},
+{
+"id": "YAN-03",
+"kind": "spoken",
+"q": "yandex plus nece manat ve nece kanaldan qosulmaq olar, mobil app-dan yoxdu?"
+},
+{
+"id": "YAN-03",
+"kind": "paraphrase",
+"q": "Yandex Plus abunəliyinə hansı yollarla qoşula bilərəm, Azercell tətbiqində bu seçim varmı?"
+},
+{
+"id": "YAN-04",
+"kind": "spoken",
+"q": "yandex plus ucun aylig abune nece aktiv edim, *502# yazmaq olarmi?"
+},
+{
+"id": "YAN-04",
+"kind": "paraphrase",
+"q": "Yandex Plus-a aylıq olaraq necə qoşulmaq olar — hansı kodu yığmaq və ya hansı mesajı göndərmək lazımdır?"
+},
+{
+"id": "YAN-05",
+"kind": "spoken",
+"q": "yandex plus abunelik aktiv olmur, yandex id isteyir, bu nomreyle nece yaratmaq olar"
+},
+{
+"id": "YAN-05",
+"kind": "paraphrase",
+"q": "Yandex Plus abunəliyimi aktivləşdirmək istəyirəm, amma sistem Yandex hesabı tələb edir. Qoşulduğum nömrə ilə Yandex hesabını necə yarada bilərəm?"
+},
+{
+"id": "YAN-06",
+"kind": "spoken",
+"q": "yandex plus abunəsini nece legv ede bilerem? aylığı necə dayandırım"
+},
+{
+"id": "YAN-06",
+"kind": "paraphrase",
+"q": "Yandex Plus üzrə aylıq abunəmi necə ləğv edə bilərəm, telefonla və ya tətbiq vasitəsilə dayandırmaq üçün hansı kodlar var?"
+},
+{
+"id": "YAN-07",
+"kind": "spoken",
+"q": "yandex plus ucun hansi cihazlarda isleyir, internetsiz baxmaq olarmi?"
+},
+{
+"id": "YAN-07",
+"kind": "paraphrase",
+"q": "Yandex Plus xidmətini telefonda, planşetdə, noutbukda və ya smart televizorda işlətmək olarmı və internet olmadan məzmuna baxmaq mümkündürmü?"
+},
+{
+"id": "VAS-01",
+"kind": "spoken",
+"q": "azercell appdan 3-cu teref xidmetini legv ede bilmirem, bele olur? hansi xidmetin pulu kesilir onu nece bilim"
+},
+{
+"id": "VAS-01",
+"kind": "paraphrase",
+"q": "Azercell tətbiqindən üçüncü tərəf xidmətini ləğv etmək mümkün olmur, bəs hansı xidmətdən pul tutulduğunu necə öyrənə bilərəm?"
+},
+{
+"id": "VAS-02",
+"kind": "spoken",
+"q": "bg mobile ile bagli ucuncu teref xidmetlerini nece dayandirim, 4027-ye stop yazmaq kifayetdir?"
+},
+{
+"id": "VAS-02",
+"kind": "paraphrase",
+"q": "BG Mobile-dan aldigim ucuncu terefin xidmetlerini ləğv etmək üçün 4027 nömrəsinə pulsuz STOP mesajı göndərmək yetərlidirmi?"
+},
+{
+"id": "VAS-03",
+"kind": "spoken",
+"q": "bg mobile viktorina ucun pulu nece kesir, hansi nomreye stop yazim ki dayansin"
+},
+{
+"id": "VAS-03",
+"kind": "paraphrase",
+"q": "BG Mobile-dakı viktorinalara abunə olmuşam, hər gün pul kəsilir. Bu viktorinaları necə ləğv edə bilərəm və hansı nömrəyə hansı mesajı göndərməliyəm?"
+},
+{
+"id": "VAS-04",
+"kind": "spoken",
+"q": "balans oyunu xidmetini nece dayandirim, her gun 0.35 manat cixir, 4000-e stop mentiq yazmaq olur?"
+},
+{
+"id": "VAS-04",
+"kind": "paraphrase",
+"q": "Telefonumdan hər gün 0,35 manat çıxılan “Balans Oyunu” xidmətini necə ləğv edə bilərəm? Bu xidməti dayandırmaq üçün 4000 nömrəsinə hansı mesajı göndərməliyəm?"
+},
+{
+"id": "VAS-05",
+"kind": "spoken",
+"q": "intellic xidmetine nece zeng vurum, 6013 isleyirmi axsam?"
+},
+{
+"id": "VAS-05",
+"kind": "paraphrase",
+"q": "Intellic xidmətinin dəstək xəttinə hansı nömrəyə zəng etməliyəm və onlar hansı saatlarda iş başında olurlar?"
+},
+{
+"id": "VAS-06",
+"kind": "spoken",
+"q": "salam, sesdeyisme ne qeder gunluk pul alir? tapmaca ve oxuman ucun de eyni sualdi. bunlari nece dayandirmaq olar?"
+},
+{
+"id": "VAS-06",
+"kind": "paraphrase",
+"q": "Salam, səsdəyişmə xidmətindən gündə nə qədər pul alınır? Tapmaca və Oxuman üçün də eyni sualdır. Bu xidmətləri necə dayandırmaq olar?"
+},
+{
+"id": "VAS-07",
+"kind": "spoken",
+"q": "tap qazan ve foto priz gunde ne qeder pul kesir, ləğv etmek ucun hansi nomreye yaziram"
+},
+{
+"id": "VAS-07",
+"kind": "paraphrase",
+"q": "Tap Qazan və Foto Priz xidmətləri gündə nə qədər pul tutur və onları söndürmək üçün hansı nömrəyə hansı sözü yazmaq lazımdır?"
+},
+{
+"id": "VAS-08",
+"kind": "spoken",
+"q": "salam, intellic sms balans oyunu ucun gunluk nece manat cixir? cavab ucun ayrica pul alinirmi, ndi bunu nece legv ede bilerem"
+},
+{
+"id": "VAS-08",
+"kind": "paraphrase",
+"q": "Salam, Intellic-in SMS Balans oyununda bir gün ərzində ödənilən məbləğ nə qədərdir və hər cavaba görə ayrıca pul tutulurmu? Bu oyunu necə ləğv edə bilərəm?"
+},
+{
+"id": "VAS-09",
+"kind": "spoken",
+"q": "beat media abunəliyini nece legv ede bilerem? 4026-ya stop yazsam kifayetdirmi, pulu kesilmesin"
+},
+{
+"id": "VAS-09",
+"kind": "paraphrase",
+"q": "Beat Media xidmətlərinə görə ödənişli abunəlikdən necə çıxa bilərəm? 4026 nömrəsinə \"STOP\" mesajı göndərmək bütün xidmətləri ləğv etmək üçün kifayətdirmi?"
+},
+{
+"id": "VAS-10",
+"kind": "spoken",
+"q": "salam, trainbrain ucun gunluk pulu ne qeder alinir, stop hansi nomreye gondərim ki legv olsun? likemechat ucun de eyni sualdi"
+},
+{
+"id": "VAS-10",
+"kind": "paraphrase",
+"q": "Salam, az.trainbrain.online üçün gündə nə qədər pul tutulur və həmin xidmətdən çıxmaq üçün STOP mesajını hansı nömrəyə göndərməliyəm? LikemeChat üçün də eyni sualım var."
+},
+{
+"id": "VAS-11",
+"kind": "spoken",
+"q": "alpina xidmetlerini nece dayandirim, 4017 e stop yazsam hamisi kesilirmi?"
+},
+{
+"id": "VAS-11",
+"kind": "paraphrase",
+"q": "Alpina şirkətinin xidmətlərinin hamısını birdəfəyə necə ləğv edə bilərəm? 4017 nömrəsinə STOP yazmaq kifayətdirmi, yoxsa başqa bir şey lazımdır?"
+},
+{
+"id": "VAS-12",
+"kind": "spoken",
+"q": "salam, 7027 ve 7029 uzre gelen abunelikleri nece dayandirim? 7023-e STOP yazmaq kifayetdir?"
+},
+{
+"id": "VAS-12",
+"kind": "paraphrase",
+"q": "Salam, 7027 və 7029 nömrələri üzərindən aldığım abunəlikləri necə ləğv edə bilərəm? Bütün xidmətləri dayandırmaq üçün 7023-ə STOP yazmaq yetərlidirmi?"
+},
+{
+"id": "VAS-13",
+"kind": "spoken",
+"q": "salam mobiclub ndi gunde 0.61 azn kesir, ni ləğv edim? 9858 e stop yazmaq kifayetdir?"
+},
+{
+"id": "VAS-13",
+"kind": "paraphrase",
+"q": "Salam, MobiClub xidmətinə hər gün 0,61 manat pul yazılır, bu abunəni necə dayandıra bilərəm? 9858 nömrəsinə STOP yazmaq yetərlidir?"
+},
+{
+"id": "VAS-14",
+"kind": "spoken",
+"q": "salam, soz oyunu ucun her gun nece manat cixir? yalniz o oyunu nece dayandirim?"
+},
+{
+"id": "VAS-14",
+"kind": "paraphrase",
+"q": "Salam, “Söz oyunu” xidmətinə görə hər gün nə qədər pul silinir və yalnız həmin oyunu necə dayandırmaq olar?"
+},
+{
+"id": "VAS-15",
+"kind": "spoken",
+"q": "brandsbox abunəliyini nece legv ede bilerem, ayliq nece odenir axi?"
+},
+{
+"id": "VAS-15",
+"kind": "paraphrase",
+"q": "Brandsbox xidmətinə ayda neçə manat ödəyirəm və onu necə dayandırmaq olar?"
+},
+{
+"id": "FIB-01",
+"kind": "spoken",
+"q": "aztelekom internet qosulmaq ucun 12 ay muqavile baglasam qosulma haqqi 30 manat verilirmi, modemi pulsuz alaram?"
+},
+{
+"id": "FIB-01",
+"kind": "paraphrase",
+"q": "Aztelekomda evə optik internet çəkdirmək istəyirəm və 12 ay davam edəcək bir müddət üçün razılaşsam, qoşulma pulunu ödəmərəmmi və modemi də pulsuz götürə bilərəmmi?"
+},
+{
+"id": "FIB-02",
+"kind": "spoken",
+"q": "salam aztelekom yeni qosulma ucun ne qeder pul verirem, modem ne qeder olur"
+},
+{
+"id": "FIB-02",
+"kind": "paraphrase",
+"q": "Aztelekomda evə yeni internet və telefon qoşdurmaq istəyirəm. Standart müqavilə ilə qoşulmaq üçün nə qədər ödəniş etməliyəm və modem neçəyədir?"
+},
+{
+"id": "FIB-03",
+"kind": "spoken",
+"q": "aztelekom evde internet qosmaq ucun hansi senedler lazimdir, menzil qeydiyyatim yoxdursa ne etmeliyem?"
+},
+{
+"id": "FIB-03",
+"kind": "paraphrase",
+"q": "Aztelekomun evə internet abunəliyi üçün fərdi abunəçi kimi hansı sənədləri təqdim etməliyəm? Mənzil üzərində qeydiyyatım olmadıqda nə lazım olacaq?"
+},
+{
+"id": "FIB-04",
+"kind": "spoken",
+"q": "aztelekom internet qosulma ne qeder vaxt cekir, 3-7 is gunu yoxsa daha cox?"
+},
+{
+"id": "FIB-04",
+"kind": "paraphrase",
+"q": "Aztelekomun optik şəbəkəsinə evə internet qoşulması adətən neçə iş günü çəkir və bu müddət ünvana görə dəyişirmi?"
+},
+{
+"id": "FIB-05",
+"kind": "spoken",
+"q": "aztelekom 100 mbit internet nece manatdi, telefonu da olan paket var?"
+},
+{
+"id": "FIB-05",
+"kind": "paraphrase",
+"q": "Aztelekomda 100 Mbit/s sürətli evə internet və telefon paketi nə qədər qiymətə verilir?"
+},
+{
+"id": "FIB-06",
+"kind": "spoken",
+"q": "aztelekom 500 mbit internet nece manatdi, tv de varmi"
+},
+{
+"id": "FIB-06",
+"kind": "paraphrase",
+"q": "Aztelekomun 500 Mbit/s-ə qədər olan internet və TV paketi aylıq neçəyə başa gəlir, TV də daxildirmi?"
+},
+{
+"id": "FIB-07",
+"kind": "spoken",
+"q": "aztelekom 3 xidmet paketi nece manatdi, 100 mbit ne qeder olur, 1000 mbit var?"
+},
+{
+"id": "FIB-07",
+"kind": "paraphrase",
+"q": "Aztelekomun internet, telefon və TV birlikdə olan paketlərinin qiymətləri nə qədərdir, 100 Mbit/s sürətli paket neçə manatdır və 1000 Mbit/s-ə qədər olan paket də varmı?"
+}
+]

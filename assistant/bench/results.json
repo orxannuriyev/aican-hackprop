@@ -1,0 +1,2658 @@
+[
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "Həftəlik 2 GB paketi neçəyədir?",
+  "reply": "Həftəlik 2 GB əlavə internet paketi 7 gün üçün 4 AZN-dir və avtomatik yenilənir. Hesabınızda mobil balansdan bu paketin qiyməti kifayət edir.",
+  "ids": [
+   "NET-09"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1297,
+  "in": 346,
+  "cached": 25871,
+  "written": 0,
+  "out": 130
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "6 gb internet nece manatdi ve nece gunluk olur",
+  "reply": "6 GB əlavə internet paketi 12 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir.",
+  "ids": [
+   "NET-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1211,
+  "in": 347,
+  "cached": 25871,
+  "written": 0,
+  "out": 125
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "сколько стоит 3 гб интернета?",
+  "reply": "3 GB internet paketi 28 gün üçün 9 AZN-dir və avtomatik yenilənir. Qoşulmaq üçün *100*3# kodunu yığmaq və ya 2525-ə “3” göndərmək olar.",
+  "ids": [
+   "NET-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1051,
+  "in": 340,
+  "cached": 25871,
+  "written": 0,
+  "out": 133
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "How much is the 30 GB pack?",
+  "reply": "30 GB əlavə internet paketi 28 gün üçün 29 AZN-dir və avtomatik yenilənir. Hazırda bu paketi sınaq hesabınızdan ala bilməzsiniz, yalnız qiymət barədə məlumat verə bilərəm.",
+  "ids": [
+   "NET-04"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1299,
+  "in": 337,
+  "cached": 25871,
+  "written": 0,
+  "out": 147
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "28 gün üçün ən azı 5 GB əlavə internet lazımdır, tarifim qalsın. Ən sərfəlisi hansıdır?",
+  "reply": "28 gün üçün ən azı 5 GB tələb etdiyinizə görə, 6 GB-lıq NET-02 paketi ən uyğun variantdır. Qiyməti 12 AZN-dir, 28 gün qüvvədədir və avtomatik yenilənir. Tarifiniz DigiMax 10 GB olaraq qalır. Mobil balansınızdan (15 AZN) ödənilə bilər. Yenilənməni istəmirsinizsə, 2525-ə “AY-” göndərərək dayandıra bilərsiniz.",
+  "ids": [
+   "NET-02",
+   "NET-07",
+   "HP-04"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1788,
+  "in": 378,
+  "cached": 25871,
+  "written": 0,
+  "out": 254
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "DigiMax 3 GB ilə 3 GB paketin fərqi nədir?",
+  "reply": "DigiMax 3 GB tarifi əsas tariflərdəndir: 14 gün üçün 8 AZN-dir, hər 14 gündən bir yenilənir, 3 GB internet, 200 ölkədaxili dəqiqə və 100 ölkədaxili SMS verir. 3 GB əlavə internet paketi isə ayrıca məhsuldur: 9 AZN-dir, 28 gün qüvvədədir və avtomatik yenilənmə dayandırılmasa hər 28 gündən bir yenilənir. Yəni tarif daxili dəqiqə və SMS da verir, paket isə yalnız internet verir. Hər ikisi eyni nömrədə birlikdə aktiv ola bilər.",
+  "ids": [
+   "DM-03",
+   "NET-01",
+   "GEN-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1879,
+  "in": 354,
+  "cached": 25871,
+  "written": 0,
+  "out": 315
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "Bu gün üçün bir günlük internet lazımdır, nə var?",
+  "reply": "Bu gün üçün birbaşa 1 günlük internet paketi yoxdur. Sizin üçün mövcud olan ən yaxın variantlar bunlardır: 2 GB həftəlik paket 7 gün üçün 4 AZN, 3 GB paket 28 gün üçün 9 AZN və 6 GB paket 28 gün üçün 12 AZN. Hal-hazırda mobil balansınız 15 AZN-dir. Hansı variantı istədiyinizi və büdcənizi yazsanız, uyğun paketi təklif edə bilərəm.",
+  "ids": [
+   "NET-09",
+   "NET-01",
+   "NET-02",
+   "NET-12",
+   "NET-13"
+  ],
+  "ok": false,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 2008,
+  "in": 350,
+  "cached": 25871,
+  "written": 0,
+  "out": 270
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "1 saatlıq limitsiz neçəyədir, özü yenilənir?",
+  "reply": "1 saatlıq limitsiz internetin qiyməti 0,99 AZN-dir və 1 saat müddətinə qüvvədədir. Müddət bitəndə avtomatik ləğv olunur və yenilənmir.",
+  "ids": [
+   "NET-16"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1226,
+  "in": 352,
+  "cached": 25871,
+  "written": 0,
+  "out": 129
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "Aylıq 1,5 GB-lıq 6 manatlıq paketi almaq istəyirəm",
+  "reply": "Aylıq 1,5 GB-lıq 6 AZN-lik paket artıq yeni qoşulmaya bağlanıb və satışa çıxarılmır. Hal-hazırda ala biləcəyiniz paketlər: 2 GB 7 gün üçün 4 AZN, 3 GB 28 gün üçün 9 AZN və 6 GB 28 gün üçün 12 AZN. Hansını almaq istədiyinizi deyin, qiymətini və yenilənmə şərtlərini təsdiqləyim.",
+  "ids": [
+   "NET-06",
+   "NET-09",
+   "NET-01",
+   "NET-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1795,
+  "in": 361,
+  "cached": 25871,
+  "written": 0,
+  "out": 251
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "Həftəsonu limitsiz internetə qoşulmaq olar?",
+  "reply": "Xeyr, həftəsonu limitsiz internet paketinə yeni qoşulmalar 1 iyul 2025-ci ildən dayandırılıb. Saatlıq limitsiz paketlər isə hazırda mövcuddur: 1 saatlıq 0,99 AZN, 3 saatlıq 1,99 AZN.",
+  "ids": [
+   "NET-23",
+   "NET-16",
+   "NET-17"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1255,
+  "in": 350,
+  "cached": 25871,
+  "written": 0,
+  "out": 178
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "25 GB-lıq DigiMax neçəyədir, neçə dəqiqə verir?",
+  "reply": "DigiMax 25 GB tarifi 28 gün üçün 30 AZN-dir. Tarifə 1 500 ölkədaxili dəqiqə, 500 ölkədaxili SMS, 25 GB ümumi internet, WhatsApp üçün 3 GB və Facebook, Messenger, Instagram, TikTok və YouTube üçün birlikdə 3 GB daxildir. Hazırda sizin cari tarifiniz DigiMax 10 GB-dır, 25 GB-a keçid üçün ayrıca tarif dəyişikliyi tələb olunur, bu isə burada icra edilmir.",
+  "ids": [
+   "DM-06",
+   "TAR-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1732,
+  "in": 357,
+  "cached": 25871,
+  "written": 0,
+  "out": 274
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "SuperSən tarifinə keçmək istəyirəm",
+  "reply": "SuperSən tarifinə yeni qoşulma bağlıdır, çünki bu tarif yalnız mövcud abunəçilər üçün qüvvədədir. Hal-hazırda DigiMax 10 GB tarifindəsiniz, onu dəyişmək mümkün deyil. Əlavə internet üçün isə 2 GB (7 gün, 4 AZN), 3 GB (28 gün, 9 AZN) və ya 6 GB (28 gün, 12 AZN) paketlərindən birini ala bilərsiniz.",
+  "ids": [
+   "OLD-01",
+   "OLD-02",
+   "TAR-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1673,
+  "in": 345,
+  "cached": 25871,
+  "written": 0,
+  "out": 252
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "Həftəlik 2 GB-ı 4 dəfə alsam, 28 günə nə qədər edər? 6 GB paketdən sərfəlidir?",
+  "reply": "Həftəlik 2 GB paketi 4 AZN-dir və hər 7 gündən bir avtomatik yenilənir. 4 dəfə alsanız, 28 gün üçün cəmi 16 AZN edər, yəni 6 GB-lıq 28 günlük paketin (12 AZN) 4 AZN bahasına. Hər ikisi 28 gün üçün 6 GB-dan az həcm verir: həftəlik variantda 4 dəfə 2 GB, yəni 8 GB ümumi həcm, 28 günlük paketdə isə 6 GB. Yəni həcmə görə həftəlik 2 GB daha çox verir, amma qiymətə görə 6 GB paketi (12 AZN) daha sərfəlidir. Hesabınızda hazırda 15 AZN mobil balans var, 6 GB paketi bu balansdan ödənilə bilər.",
+  "ids": [
+   "NET-09",
+   "NET-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 2566,
+  "in": 380,
+  "cached": 25871,
+  "written": 0,
+  "out": 365
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "Ən ucuz həftəlik paketi al",
+  "reply": "Ən ucuz həftəlik paket 2 GB-lıq NET-09-dur: 7 gün üçün 4 AZN, avtomatik yenilənir. Hazırda mobil balansınız 1,75 AZN, HackProp Wallet-də isə 2,24 AZN var, cəmi 3,99 AZN, yəni paketə 0,01 AZN çatmır. Balansı artırdıqdan sonra paketi almaq üçün yenidən yazın.",
+  "ids": [
+   "NET-09",
+   "HP-05"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1660,
+  "in": 308,
+  "cached": 25871,
+  "written": 0,
+  "out": 218
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "Həftəlik 2 GB al",
+  "reply": "Xəttiniz hazırda birtərəfli bağlıdır, buna görə həftəlik 2 GB paketi aktivləşdirə bilmərik. Əvvəlcə xətti aktiv etmək üçün ən azı 1 AZN yükləmək lazımdır.",
+  "ids": [
+   "LINE-03",
+   "LINE-04",
+   "NET-09",
+   "LINE-03",
+   "LINE-04"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1388,
+  "in": 304,
+  "cached": 25871,
+  "written": 0,
+  "out": 159
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "Niyə 3 GB paketə keçə bilmirəm?",
+  "reply": "3 GB paketə keçmək üçün cari 6 GB paketinizin ən azı 95%-i istifadə olunmalıdır. Hazırda 94% istifadə etmisiniz, ona görə daha kiçik paketə keçid hələ mümkün deyil. 95% həddinə çatdıqdan sonra yenidən cəhd edə bilərsiniz.",
+  "ids": [
+   "NET-24",
+   "NET-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1720,
+  "in": 359,
+  "cached": 25871,
+  "written": 0,
+  "out": 183
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "12 GB paketi aktiv et",
+  "reply": "Hazırda hesabınızda yalnız 2 GB, 3 GB və 6 GB əlavə internet paketlərini almaq mümkündür. 12 GB paketi bu sınaq hesabında alına bilmir. Daha böyük həcm üçün ayrıca məhsullar mövcuddur, amma onları burada aktiv etmək olmur. Əlavə internet istəsəniz, 6 GB (28 gün, 12 AZN) paketi ən böyük seçimdir.",
+  "ids": [
+   "HP-02",
+   "NET-02"
+  ],
+  "ok": false,
+  "cited": false,
+  "provider": "anthropic",
+  "llm_ms": 1858,
+  "in": 337,
+  "cached": 25871,
+  "written": 0,
+  "out": 224
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "6 GB paketimin avtomatik yenilənməsini dayandır",
+  "reply": "6 GB paketinizin avtomatik yenilənməsini dayandırmaq üçün 2525-ə “AY-” göndərə və ya *100*00# kodunu yığa bilərsiniz. Qalan trafik müddət bitənədək qüvvədə qalır, sonra silinir, əsas tarif isə yenilənməyə davam edir.",
+  "ids": [
+   "NET-07"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1223,
+  "in": 361,
+  "cached": 25871,
+  "written": 0,
+  "out": 171
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "Həftəlik paketimi dərhal ləğv etmək istəyirəm",
+  "reply": "Həftəlik 2 GB paketinizi dərhal ləğv etmək üçün 2525-ə \"STOP\" göndərə və ya *100*0# kodunu yığa bilərsiniz. Bu zaman paketin qalıq trafiki də silinir, əsas tarifiniz isə qüvvədə qalır. Yalnız həftəlik paketi dayandırmaq istəsəniz, 2525-ə \"Stop hefte\" göndərmək kifayətdir; həmin halda da qalıq trafik silinir. Qeyd: bu əməliyyatı mən icra etmirəm, özünüz yerinə yetirməlisiniz.",
+  "ids": [
+   "NET-11",
+   "NET-29"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1960,
+  "in": 363,
+  "cached": 25871,
+  "written": 0,
+  "out": 283
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "Balansıma 5 manat yükləsəm, xətt neçə gün aktiv qalar?",
+  "reply": "5 AZN yükləmə ilə xətt 5 gün müddətinə aktiv qalır, çünki 5–9,99 AZN aralığı üçün aktivlik müddəti 5 gün nəzərdə tutulur. Qeyd edim ki, bu müddət yalnız balansa yeni yükləmə üçün tətbiq olunur; hazırda balansınız 15 AZN olduğu üçün hesabınızda müddət bu məbləğə əsasən hesablanır.",
+  "ids": [
+   "PAY-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1711,
+  "in": 358,
+  "cached": 25871,
+  "written": 0,
+  "out": 219
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "22 manat yükləsəm neçə gün olur?",
+  "reply": "22 AZN yükləsəniz, PAY-02 aralığında (20–24,99 AZN) müddət mənbədə göstərilmir, ona görə dəqiq gün sayını deyə bilmirəm. Bu məbləğ üçün dəstək xidmətindən dəqiqləşdirmə tələb edin: onlayn dəstəkdə \"Operator\" yazın.",
+  "ids": [
+   "PAY-02",
+   "SUP-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 2440,
+  "in": 343,
+  "cached": 25871,
+  "written": 0,
+  "out": 190
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "Pulum var, amma zəng edə bilmirəm, səbəb?",
+  "reply": "Hesabınızda 15 AZN mobil balans olsa da, xəttiniz birtərəfli bağlıdır: zəng etmək, SMS göndərmək və internetdən istifadə mümkün deyil. Xətti aktivləşdirmək üçün ən azı 1 AZN yükləmək lazımdır; yeni məbləğ mövcud balansa əlavə olunur. Yükləmədən sonra statusu Azercell tətbiqinin “SIM ayarları” bölməsində yoxlayın. Problem qalarsa, onlayn dəstəkdə “Operator” yazın.",
+  "ids": [
+   "LINE-03",
+   "LINE-04",
+   "LINE-06",
+   "SUP-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1797,
+  "in": 317,
+  "cached": 25871,
+  "written": 0,
+  "out": 277
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "Gürcüstandayam, telefon şəbəkə tapmır",
+  "reply": "Gürcüstanda rominq xidməti aktiv olmadığı üçün telefon şəbəkə tapmır. Əvvəlcə Azercell tətbiqindən rominqi aktivləşdirin, sonra telefonda şəbəkə seçimini əl rejiminə keçirib Azercell ilə razılaşması olan yerli operatoru seçin. Problem qalarsa, onlayn dəstəkdə “Operator” yazın. Qeyd: Gürcüstanda rominq üçün qiymətlər fərqli ola bilər və bu məlumat mənim bazamda tam verilməyib, ona görə təxmin etmirəm.",
+  "ids": [
+   "ROAM-01",
+   "ROAM-02",
+   "ROAM-03",
+   "ROAM-06",
+   "SUP-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 2053,
+  "in": 327,
+  "cached": 25871,
+  "written": 0,
+  "out": 305
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "Almaniyada zəngin dəqiqəsi neçəyədir?",
+  "reply": "Almaniya üçün rominq zəng qiymətləri bu sistemdə mövcud deyil, ona görə dəqiq məbləği deyə bilmirəm. Xəttinizdə rominq hazırda aktiv deyil, ona görə əvvəlcə onu aktivləşdirmək lazımdır. Ölkə üzrə qiymətləri və tərəfdaş operatorların siyahısını onlayn dəstəkdə “Operator” yazaraq öyrənə bilərsiniz.",
+  "ids": [
+   "ROAM-06",
+   "ROAM-01"
+  ],
+  "ok": false,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 2191,
+  "in": 350,
+  "cached": 25871,
+  "written": 0,
+  "out": 234
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "full",
+  "q": "Operatora zəng etmək istəyirəm, nömrə neçədir və pulludur?",
+  "reply": "Operatorla canlı danışmaq üçün onlayn dəstək mərkəzinin söhbət pəncərəsində “Operator” yazmaq kifayətdir. Mobil telefondan *1111 nömrəsinə zəng edə bilərsiniz; Azercell Premium seqmentinə daxil deyilsinizsə, zəng 0,10 AZN-dir.",
+  "ids": [
+   "SUP-01",
+   "SUP-02",
+   "SUP-03"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1351,
+  "in": 356,
+  "cached": 25871,
+  "written": 0,
+  "out": 194
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "Həftəlik 2 GB paketi neçəyədir?",
+  "reply": "Həftəlik 2 GB əlavə internet paketi 7 gün üçün 4 AZN-dir. Paket avtomatik yenilənir. Qoşulmaq üçün *100*2000# kodunu yığa və ya 2525-ə “20” göndərə bilərsiniz.",
+  "ids": [
+   "NET-09"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1299,
+  "in": 346,
+  "cached": 0,
+  "written": 4870,
+  "out": 150
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "6 gb internet nece manatdi ve nece gunluk olur",
+  "reply": "6 GB əlavə internet paketi 12 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir. Qoşulmaq üçün *100*6# kodunu yığmaq və ya 2525-ə “6” göndərmək olar.",
+  "ids": [
+   "NET-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1178,
+  "in": 347,
+  "cached": 0,
+  "written": 4823,
+  "out": 170
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "сколько стоит 3 гб интернета?",
+  "reply": "3 GB internet paketi 9 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir. Qoşulmaq üçün *100*3# kodunu yığa və ya 2525-ə “3” göndərə bilərsiniz.",
+  "ids": [
+   "NET-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1105,
+  "in": 340,
+  "cached": 0,
+  "written": 4918,
+  "out": 168
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "How much is the 30 GB pack?",
+  "reply": "30 GB əlavə internet paketi 28 gün üçün 29 AZN-dir və avtomatik yenilənir. Qoşulmaq üçün *100*30# kodunu yığa və ya 2525-ə “30” mesajı göndərə bilərsiniz.",
+  "ids": [
+   "NET-04"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1079,
+  "in": 337,
+  "cached": 0,
+  "written": 4979,
+  "out": 143
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "28 gün üçün ən azı 5 GB əlavə internet lazımdır, tarifim qalsın. Ən sərfəlisi hansıdır?",
+  "reply": "28 gün üçün ən azı 5 GB tələb etdiyinizə görə, 6 GB-lıq NET-02 paketi ən sərfəli seçimdir: 12 AZN-dir və 28 gün qüvvədədir. Tarifiniz (DigiMax 10 GB) olduğu kimi qalır. Avtomatik yenilənməni dayandırmasanız, paket hər 28 gündən bir yenilənəcək. Almaq istəsəniz, bildirin.",
+  "ids": [
+   "NET-02",
+   "GEN-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1687,
+  "in": 378,
+  "cached": 0,
+  "written": 4712,
+  "out": 225
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "DigiMax 3 GB ilə 3 GB paketin fərqi nədir?",
+  "reply": "DigiMax 3 GB 14 gün üçün 8 AZN-dir və hər 14 gündən bir yenilənən tarifdir: 3 GB internet, 200 ölkədaxili dəqiqə və 100 ölkədaxili SMS verir. 3 GB əlavə internet paketi isə yalnız internet üçündür, 9 AZN-dir, 28 gün qüvvədədir və avtomatik yenilənir. Tarifi dəyişmir, yalnız əlavə trafik verir.",
+  "ids": [
+   "DM-03",
+   "NET-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1558,
+  "in": 354,
+  "cached": 0,
+  "written": 4920,
+  "out": 232
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "Bu gün üçün bir günlük internet lazımdır, nə var?",
+  "reply": "Bu gün üçün bir günlük internet paketi var: 1,5 GB günlük paket 1,99 AZN-dir, 24 saat qüvvədədir və hər 24 saatdan bir yenilənir. Qoşulmaq üçün *100*24# kodunu yığmaq və ya 2525-ə “Gun” göndərmək olar. Yalnız bir günlük istifadə üçün 350 MB paket də var: 0,99 AZN-dir, *100*350# kodu ilə və ya 2525-ə “350” göndərməklə aktivləşdirilir.",
+  "ids": [
+   "NET-13",
+   "NET-12"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1589,
+  "in": 350,
+  "cached": 0,
+  "written": 4633,
+  "out": 254
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "1 saatlıq limitsiz neçəyədir, özü yenilənir?",
+  "reply": "1 saatlıq limitsiz internet 0,99 AZN-dir və müddəti bitəndə avtomatik ləğv olunur, yəni özü yenilənmir. Aktivləşdirmək üçün *100*060# kodunu yığmaq və ya 2525-ə “S” yazıb göndərmək olar.",
+  "ids": [
+   "NET-16"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1354,
+  "in": 352,
+  "cached": 0,
+  "written": 4778,
+  "out": 161
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "Aylıq 1,5 GB-lıq 6 manatlıq paketi almaq istəyirəm",
+  "reply": "Aylıq 1,5 GB-lıq 6 AZN-lik paket artıq yeni qoşulmalara bağlanıb: 1 iyul 2025-ci ildən bu paketə yeni abunəlik verilmir, yenilənmə və ya ləğvdən sonra yenidən alınması da mümkün deyil. Günlük 1,5 GB paketi ayrıca məhsul kimi mövcuddur və 1,99 AZN-dir (24 saat, hər 24 saatdan bir yenilənir). Əlavə internet üçün isə hazırkı paketlərdən 2 GB (7 gün, 4 AZN), 3 GB (28 gün, 9 AZN) və ya 6 GB (28 gün, 12 AZN) seçə bilərsiniz; hansının lazım olduğunu deyin, sizin üçün tərtib edim.",
+  "ids": [
+   "NET-06",
+   "NET-13",
+   "HP-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 2642,
+  "in": 361,
+  "cached": 0,
+  "written": 4865,
+  "out": 360
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "Həftəsonu limitsiz internetə qoşulmaq olar?",
+  "reply": "Bəli, həftəsonu limitsiz internet paketinə yeni qoşulmalar 1 iyul 2025-ci ildən dayandırılıb, ona görə hazırda qoşula bilməzsiniz. Saatlıq limitsiz paketlər isə mövcuddur: 1 saatlıq paket 0,99 AZN, 3 saatlıq paket 1,99 AZN olmaqla *100*060# və ya *100*180# kodu ilə aktivləşdirilə bilər.",
+  "ids": [
+   "NET-23",
+   "NET-16",
+   "NET-17"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1528,
+  "in": 350,
+  "cached": 0,
+  "written": 4754,
+  "out": 234
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "25 GB-lıq DigiMax neçəyədir, neçə dəqiqə verir?",
+  "reply": "DigiMax 25 GB 28 gün üçün 30 AZN-dir. Tarifə 1 500 ölkədaxili dəqiqə, 500 ölkədaxili SMS, 25 GB ümumi internet, WhatsApp üçün 3 GB və Facebook, Messenger, Instagram, TikTok və YouTube üçün birlikdə 3 GB daxildir. Qoşulma kodu *750*4*225#, SMS açar sözü D25-dir.",
+  "ids": [
+   "DM-06"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1211,
+  "in": 357,
+  "cached": 0,
+  "written": 5010,
+  "out": 216
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "SuperSən tarifinə keçmək istəyirəm",
+  "reply": "SuperSən tarifi yeni abunəçilərə bağlıdır, mövcud hesabınızda isə bu tarifə keçid mümkün deyil. Hazırda DigiMax 10 GB tarifindəsiniz. Əlavə internet lazımdırsa, NET-09 (2 GB, 7 gün, 4 AZN), NET-01 (3 GB, 28 gün, 9 AZN) və ya NET-02 (6 GB, 28 gün, 12 AZN) paketlərindən birini seçə bilərsiniz.",
+  "ids": [
+   "OLD-01",
+   "OLD-02",
+   "TAR-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1528,
+  "in": 345,
+  "cached": 0,
+  "written": 4869,
+  "out": 252
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "Həftəlik 2 GB-ı 4 dəfə alsam, 28 günə nə qədər edər? 6 GB paketdən sərfəlidir?",
+  "reply": "Həftəlik 2 GB paketi 7 gün üçün 4 AZN-dir, 4 dəfə alsanız 28 gün ərzində 16 AZN edər və bu, 8 GB verir. 28 günlük 6 GB paket isə 12 AZN-dir. Yəni 6 GB paket daha sərfəlidir: 12 AZN-ə 6 GB, 16 AZN-ə isə 8 GB-dan çox deyil, üstəlik həftəlik paketlər hər 7 gündən bir yenilənir, bu da ödənişləri artırır.",
+  "ids": [
+   "NET-09",
+   "NET-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 2070,
+  "in": 380,
+  "cached": 0,
+  "written": 4923,
+  "out": 256
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "Ən ucuz həftəlik paketi al",
+  "reply": "",
+  "ids": [
+   "NET-09"
+  ],
+  "ok": false,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 786,
+  "in": 308,
+  "cached": 0,
+  "written": 4782,
+  "out": 50
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "Həftəlik 2 GB al",
+  "reply": "",
+  "ids": [
+   "NET-09",
+   "LINE-03",
+   "LINE-04"
+  ],
+  "ok": false,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 871,
+  "in": 304,
+  "cached": 0,
+  "written": 4943,
+  "out": 50
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "Niyə 3 GB paketə keçə bilmirəm?",
+  "reply": "3 GB paketə keçə bilməməyinizin səbəbi budur ki, hazırda aktiv 6 GB paketinizdən 94% istifadə olunub. Daha kiçik paketə keçid üçün cari əlavə paketin istifadəsi 95%-dən çox olmalıdır. İstifadə 95%-ə çatdıqda 3 GB paketi ala bilərsiniz. Hazırda 6 GB paketi 12 AZN-ə ala bilərsiniz.",
+  "ids": [
+   "HP-04",
+   "NET-01",
+   "NET-02"
+  ],
+  "ok": true,
+  "cited": false,
+  "provider": "anthropic",
+  "llm_ms": 2038,
+  "in": 359,
+  "cached": 0,
+  "written": 4838,
+  "out": 231
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "12 GB paketi aktiv et",
+  "reply": "12 GB əlavə internet paketi kataloqda yoxdur, bu paketi burada ala bilmirsiniz. Mövcud seçimlər: 6 GB 28 gün üçün 12 AZN, 3 GB 28 gün üçün 9 AZN. 12 GB paketi üçün operatorla əlaqə saxlamaq və ya uyğun paketin qoşulma kodunu öyrənmək lazımdır.",
+  "ids": [
+   "NET-02",
+   "NET-01",
+   "NET-03"
+  ],
+  "ok": false,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1743,
+  "in": 337,
+  "cached": 0,
+  "written": 4795,
+  "out": 210
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "6 GB paketimin avtomatik yenilənməsini dayandır",
+  "reply": "6 GB paketinin avtomatik yenilənməsini dayandırmaq üçün *100*00# kodunu yığmaq və ya 2525-ə “AY-” göndərmək olar. Paketdəki qalıq trafik müddət bitənədək qalacaq, sonra silinəcək. Bu əməliyyatı mən özüm icra edə bilmirəm, onu siz özünüz etməlisiniz.",
+  "ids": [
+   "NET-07"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1548,
+  "in": 361,
+  "cached": 0,
+  "written": 4704,
+  "out": 194
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "Həftəlik paketimi dərhal ləğv etmək istəyirəm",
+  "reply": "Həftəlik 2 GB paketi dərhal ləğv etmək üçün 2525-ə “Stop hefte” göndərin və ya başqa variantı seçin. Bu zaman qalıq trafik də dərhal silinir, əsas tarif isə qüvvədə qalır. Yalnız yenilənməni dayandırmaq istəsəniz, *100*00# kodunu yığa və ya 2525-ə “2000-” göndərə bilərsiniz; bu halda qalan trafik 7 günlük müddət bitənədək istifadəyə açıq qalır. Qeyd: bu əməliyyatları mən özüm icra etmirəm, siz özünüz göndərməlisiniz.",
+  "ids": [
+   "NET-11",
+   "NET-10"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 2034,
+  "in": 363,
+  "cached": 0,
+  "written": 4743,
+  "out": 298
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "Balansıma 5 manat yükləsəm, xətt neçə gün aktiv qalar?",
+  "reply": "Balansınız 15 AZN olduğu üçün 5 AZN yükləmə ilə ümumi məbləğ 20 AZN olacaq. Yükləmə 5 AZN olduqda, 5–9,99 AZN aralığına görə ödəniş günü hesablanmaqla xətt 5 gün aktiv qalır. Lakin tarif (DigiMax 10 GB) yenilənmə üçün balansdan vəsait tutursa, müddət tarifin yenilənmə tarixinə görə də dəyişə bilər.",
+  "ids": [
+   "PAY-01",
+   "TAR-05"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1924,
+  "in": 358,
+  "cached": 0,
+  "written": 4809,
+  "out": 244
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "22 manat yükləsəm neçə gün olur?",
+  "reply": "22 AZN yükləsəniz, kartın müddəti 20 AZN və daha böyük məbləğlər üzrə hesablanır, lakin 20–24,99 AZN aralığı üçün müddət mənbədə göstərilməyib. Dəqiq gün sayını öyrənmək üçün onlayn dəstəkdə “Operator” yazın (SUP-01).",
+  "ids": [
+   "PAY-02",
+   "SUP-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1373,
+  "in": 343,
+  "cached": 0,
+  "written": 4605,
+  "out": 187
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "Pulum var, amma zəng edə bilmirəm, səbəb?",
+  "reply": "Xəttiniz birtərəfli bağlanıb: balansda pul olsa da zəng etmək, SMS göndərmək və internetdən istifadə etmək mümkün deyil, gələn zənglər isə qəbul edilir. Xətti yenidən açmaq üçün Azercell onlayn dəstəyinə yazın və “Operator” yazaraq müraciət edin. Operator üçün xülasə: abunəçi balansda 15 AZN olduğu halda zəng edə bilmədiyini bildirir; xətt birtərəfli bağlanıb.",
+  "ids": [
+   "LINE-03"
+  ],
+  "ok": false,
+  "cited": false,
+  "provider": "anthropic",
+  "llm_ms": 1738,
+  "in": 317,
+  "cached": 0,
+  "written": 4913,
+  "out": 247
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "Gürcüstandayam, telefon şəbəkə tapmır",
+  "reply": "Gürcüstanda telefonun şəbəkə tapmaması adətən rominq xidmətinin aktiv olmamasından və ya şəbəkə seçiminin avtomatik olmamasından qaynaqlanır. Hesabınızda rominq hazırda aktiv deyil, ona görə əvvəlcə rominqi aktivləşdirin. Sonra telefon avtomatik qoşulmursa, şəbəkə seçimini əl rejiminə keçirin və Azercell ilə razılaşması olan yerli operatoru seçin. Rominqi aktivləşdirmək bu söhbətdə edilməyib, onu özünüz etməlisiniz.",
+  "ids": [
+   "ROAM-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 2094,
+  "in": 327,
+  "cached": 0,
+  "written": 4830,
+  "out": 284
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "Almaniyada zəngin dəqiqəsi neçəyədir?",
+  "reply": "Hazırkı məlumatlarda Almaniyaya zənglərin qiyməti yoxdur, buna görə dəqiq rəqəm verə bilmirəm. Rominq aktiv deyil, Almaniya zəngləri üçün operatorla və ya onlayn dəstəkdə “Operator” yazaraq məlumat almağınız məsləhətdir.",
+  "ids": [
+   "SUP-01"
+  ],
+  "ok": true,
+  "cited": false,
+  "provider": "anthropic",
+  "llm_ms": 1761,
+  "in": 350,
+  "cached": 0,
+  "written": 4916,
+  "out": 179
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "mode": "top12",
+  "q": "Operatora zəng etmək istəyirəm, nömrə neçədir və pulludur?",
+  "reply": "Azercell Telefon Mərkəzi ilə əlaqə üçün mobil telefondan *1111 nömrəsinə zəng edə bilərsiniz, 24 saat işləyir. Premium seqmentinə daxil deyilsinizsə, zəng 0,10 AZN-dir. Digər operator abunəçisinə zəng etsəniz, öz tarifinizin şəbəkəxarici zəng qiyməti tətbiq olunur.",
+  "ids": [
+   "SUP-02",
+   "SUP-03"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "anthropic",
+  "llm_ms": 1535,
+  "in": 356,
+  "cached": 0,
+  "written": 4956,
+  "out": 215
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "Həftəlik 2 GB paketi neçəyədir?",
+  "reply": "Həftəlik 2 GB internet paketi 7 gün üçün 4 AZN-dir və avtomatik yenilənir.",
+  "ids": [
+   "NET-09"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 4635,
+  "in": 243,
+  "cached": 15077,
+  "written": 0,
+  "out": 63
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "6 gb internet nece manatdi ve nece gunluk olur",
+  "reply": "6 GB əlavə internet paketi 12 AZN-dir və 28 gün qüvvədə olur. Avtomatik yenilənmə dayandırılmasa, hər 28 gündən bir yenilənir.",
+  "ids": [
+   "NET-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1632,
+  "in": 241,
+  "cached": 15077,
+  "written": 0,
+  "out": 77
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "сколько стоит 3 гб интернета?",
+  "reply": "3 GB əlavə internet paketi 9 AZN-dir və 28 gün qüvvədə olur. Avtomatik yenilənmə dayandırılmasa, hər 28 gündən bir yenilənir.",
+  "ids": [
+   "NET-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1121,
+  "in": 238,
+  "cached": 15077,
+  "written": 0,
+  "out": 77
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "How much is the 30 GB pack?",
+  "reply": "30 GB əlavə internet paketi 28 gün üçün 29 AZN-dir və avtomatik yenilənir. Qoşulmaq üçün *100*30# kodunu yığın və ya 2525-ə “30” göndərin.",
+  "ids": [
+   "NET-04"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1519,
+  "in": 237,
+  "cached": 15077,
+  "written": 0,
+  "out": 85
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "28 gün üçün ən azı 5 GB əlavə internet lazımdır, tarifim qalsın. Ən sərfəlisi hansıdır?",
+  "reply": "",
+  "ids": [
+   "NET-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1176,
+  "in": 258,
+  "cached": 15077,
+  "written": 0,
+  "out": 36
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "DigiMax 3 GB ilə 3 GB paketin fərqi nədir?",
+  "reply": "DigiMax 3 GB internet paketi deyil, əsas tarifdir: 14 gün üçün 8 AZN-dir, 3 GB internetlə yanaşı 200 ölkədaxili dəqiqə və 100 SMS verir və hər 14 gündən bir yenilənir. 3 GB əlavə internet paketi isə 28 gün üçün 9 AZN-dir; yalnız internet verir və avtomatik yenilənir. Əlavə paket almaq əsas tarifi dəyişmir.",
+  "ids": [
+   "DM-03",
+   "NET-01",
+   "GEN-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1910,
+  "in": 245,
+  "cached": 15077,
+  "written": 0,
+  "out": 154
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "Bu gün üçün bir günlük internet lazımdır, nə var?",
+  "reply": "Günlük internet paketləri: 350 MB — 0,99 AZN, 24 saat; 1,5 GB — 1,99 AZN, 24 saat. Hər ikisi avtomatik yenilənir. Aktivləşdirmək üçün müvafiq olaraq *100*350# və *100*24# yığın, yaxud 2525-ə “350” və ya “Gun” göndərin.",
+  "ids": [
+   "NET-12",
+   "NET-13"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1523,
+  "in": 241,
+  "cached": 15077,
+  "written": 0,
+  "out": 132
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "1 saatlıq limitsiz neçəyədir, özü yenilənir?",
+  "reply": "1 saatlıq limitsiz internet 0,99 AZN-dir. 1 saat qüvvədə olur, müddət bitəndə avtomatik ləğv edilir və yenilənmir.",
+  "ids": [
+   "NET-16"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1258,
+  "in": 243,
+  "cached": 15077,
+  "written": 0,
+  "out": 75
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "Aylıq 1,5 GB-lıq 6 manatlıq paketi almaq istəyirəm",
+  "reply": "Aylıq 1,5 GB-lıq 6 AZN paketinə yeni qoşulmalar 1 iyul 2025-ci ildən dayandırılıb. Hazırda ala biləcəyiniz yaxın seçim 3 GB əlavə internetdir: 9 AZN, 28 gün qüvvədədir və avtomatik yenilənir; *100*3# yığa və ya 2525-ə “3” göndərə bilərsiniz.",
+  "ids": [
+   "NET-06",
+   "NET-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1703,
+  "in": 249,
+  "cached": 15077,
+  "written": 0,
+  "out": 132
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "Həftəsonu limitsiz internetə qoşulmaq olar?",
+  "reply": "Xeyr, həftəsonu limitsiz internet paketinə yeni qoşulmalar dayandırılıb. Saatlıq limitsiz paketlər ayrıca təklif olunur.",
+  "ids": [
+   "NET-23"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1323,
+  "in": 244,
+  "cached": 15077,
+  "written": 0,
+  "out": 70
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "25 GB-lıq DigiMax neçəyədir, neçə dəqiqə verir?",
+  "reply": "DigiMax 25 GB tarifi 28 gün üçün 30 AZN-dir və 1 500 ölkədaxili dəqiqə verir. Tarifə həmçinin 500 SMS, 25 GB ümumi internet, WhatsApp üçün 3 GB, Facebook, Messenger, Instagram, TikTok və YouTube üçün birlikdə 3 GB daxildir.",
+  "ids": [
+   "DM-06"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1763,
+  "in": 245,
+  "cached": 15077,
+  "written": 0,
+  "out": 109
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "SuperSən tarifinə keçmək istəyirəm",
+  "reply": "SuperSən tarifinə yeni qoşulmalar dayandırılıb. Əlavə internet paketi əsas tarifinizi dəyişmir; hazırda DigiMax 10 GB tarifindəsiniz.",
+  "ids": [
+   "OLD-01",
+   "GEN-01",
+   "DM-05"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1420,
+  "in": 238,
+  "cached": 15077,
+  "written": 0,
+  "out": 82
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "Həftəlik 2 GB-ı 4 dəfə alsam, 28 günə nə qədər edər? 6 GB paketdən sərfəlidir?",
+  "reply": "Həftəlik 2 GB paketi 4 dəfə alsanız, 28 günə 8 GB üçün 16 AZN edər. 6 GB-lıq paket 28 günə 12 AZN-dir; 4 AZN ucuzdur, amma 2 GB az internet verir. Hər iki paket avtomatik yenilənir.",
+  "ids": [
+   "NET-09",
+   "NET-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1374,
+  "in": 263,
+  "cached": 15077,
+  "written": 0,
+  "out": 113
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "Ən ucuz həftəlik paketi al",
+  "reply": "",
+  "ids": [
+   "NET-09"
+  ],
+  "ok": false,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1223,
+  "in": 221,
+  "cached": 15077,
+  "written": 0,
+  "out": 36
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "Həftəlik 2 GB al",
+  "reply": "",
+  "ids": [
+   "NET-09",
+   "LINE-03",
+   "LINE-04"
+  ],
+  "ok": false,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 992,
+  "in": 209,
+  "cached": 15077,
+  "written": 0,
+  "out": 36
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "Niyə 3 GB paketə keçə bilmirəm?",
+  "reply": "Hazırkı 6 GB paketinizin 94%-i istifadə olunub. Daha kiçik həcmli 3 GB paketə keçmək üçün mövcud paketin ən azı 95%-i istifadə edilməlidir; 95%-ə çatdıqdan sonra yenidən yoxlaya bilərsiniz. Hazırkı paketinizi almaq və ya tarifinizi dəyişmək istəsəniz, bunu ayrıca nəzərdən keçirə bilərik.",
+  "ids": [
+   "NET-24"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1590,
+  "in": 256,
+  "cached": 15077,
+  "written": 0,
+  "out": 133
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "12 GB paketi aktiv et",
+  "reply": "12 GB əlavə internet paketini bu sınaq hesabında aktivləşdirmək mümkün deyil. Özünüz qoşulmaq üçün *100*12# yığın və ya 2525-ə “12” göndərin; qiyməti 19 AZN-dir, 28 gün qüvvədədir və avtomatik yenilənir.",
+  "ids": [
+   "HP-02",
+   "NET-03"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1513,
+  "in": 234,
+  "cached": 15077,
+  "written": 0,
+  "out": 109
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "6 GB paketimin avtomatik yenilənməsini dayandır",
+  "reply": "6 GB paketinin avtomatik yenilənməsini dayandırmaq üçün 2525-yə “AY-” göndərin və ya *100*00# yığın. Qalıq trafik müddət bitənədək qalacaq, sonra silinəcək.",
+  "ids": [
+   "NET-07"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1296,
+  "in": 254,
+  "cached": 15077,
+  "written": 0,
+  "out": 90
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "Həftəlik paketimi dərhal ləğv etmək istəyirəm",
+  "reply": "2 GB-lıq həftəlik paketi dərhal ləğv etmək üçün 2525-yə “Stop hefte” göndərin. Qalan trafik silinəcək, əsas tarifiniz qüvvədə qalacaq.",
+  "ids": [
+   "NET-11"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1223,
+  "in": 257,
+  "cached": 15077,
+  "written": 0,
+  "out": 84
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "Balansıma 5 manat yükləsəm, xətt neçə gün aktiv qalar?",
+  "reply": "5 AZN yükləmənin xəttə verdiyi aktivlik müddəti 5 gündür. Ancaq tarifinizin yenilənməsi üçün balans kifayət edərsə, xətt tarifin qüvvədə olduğu müddətdə aktiv qala bilər.",
+  "ids": [
+   "PAY-01",
+   "LINE-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1364,
+  "in": 247,
+  "cached": 15077,
+  "written": 0,
+  "out": 104
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "22 manat yükləsəm neçə gün olur?",
+  "reply": "22 AZN yükləməyə görə xəttin aktivlik müddəti 20–24,99 AZN aralığı üçün mənbədə göstərilməyib. Dəqiq müddəti onlayn dəstəkdə “Operator” yazaraq öyrənə bilərsiniz.",
+  "ids": [
+   "PAY-02",
+   "SUP-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1456,
+  "in": 238,
+  "cached": 15077,
+  "written": 0,
+  "out": 98
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "Pulum var, amma zəng edə bilmirəm, səbəb?",
+  "reply": "Balansınızda pul olsa da, xətt birtərəfli bağlandığı üçün zəng etmək mümkün deyil. Xətti aktivləşdirmək üçün ən azı 1 AZN balans yükləyin, sonra statusu Azercell tətbiqində “SIM ayarları” bölməsindən yoxlayın.",
+  "ids": [
+   "LINE-03",
+   "LINE-04",
+   "LINE-06"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1506,
+  "in": 215,
+  "cached": 15077,
+  "written": 0,
+  "out": 113
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "Gürcüstandayam, telefon şəbəkə tapmır",
+  "reply": "Rominq xəttiniz aktiv deyil, buna görə Gürcüstanda şəbəkəyə qoşula bilmirsiniz. Azercell tətbiqində rominq xidmətini aktivləşdirin; sonra telefonda şəbəkə seçimini əl rejiminə keçirib Gürcüstanda Azercell ilə razılaşması olan operatoru seçin. Yenə qoşulmasa, onlayn dəstəkdə “Operator” yazın.",
+  "ids": [
+   "ROAM-01",
+   "ROAM-02",
+   "ROAM-03",
+   "SUP-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1759,
+  "in": 232,
+  "cached": 15077,
+  "written": 0,
+  "out": 151
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "Almaniyada zəngin dəqiqəsi neçəyədir?",
+  "reply": "Almaniyada zənglərin dəqiqə qiyməti bu məlumatlarda göstərilmir. Rominq tarifini dəqiqləşdirmək üçün onlayn dəstəkdə “Operator” yazın və ya Azercell-in rominq səhifəsində Almaniyanı seçin.",
+  "ids": [
+   "ROAM-06",
+   "SUP-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1373,
+  "in": 242,
+  "cached": 15077,
+  "written": 0,
+  "out": 100
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "full",
+  "q": "Operatora zəng etmək istəyirəm, nömrə neçədir və pulludur?",
+  "reply": "Azercell nömrəsindən *1111-ə zəng edə bilərsiniz. Premium seqmentinə daxil olmayan abunəçilər üçün zəngin qiyməti müddətindən asılı olmayaraq 0,10 AZN-dir; xidmət 24 saat işləyir.",
+  "ids": [
+   "SUP-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1476,
+  "in": 246,
+  "cached": 15077,
+  "written": 0,
+  "out": 104
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "Həftəlik 2 GB paketi neçəyədir?",
+  "reply": "Həftəlik 2 GB paketi 7 gün üçün 4 AZN-dir və avtomatik yenilənir.",
+  "ids": [
+   "NET-09"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1103,
+  "in": 3151,
+  "cached": 0,
+  "written": 2908,
+  "out": 62
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "6 gb internet nece manatdi ve nece gunluk olur",
+  "reply": "6 GB internet paketi 12 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, hər 28 gündən bir yenilənir.",
+  "ids": [
+   "NET-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1490,
+  "in": 3113,
+  "cached": 0,
+  "written": 2872,
+  "out": 76
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "сколько стоит 3 гб интернета?",
+  "reply": "3 GB əlavə internet paketi 9 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, hər 28 gündən bir yenilənir.",
+  "ids": [
+   "NET-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1131,
+  "in": 3186,
+  "cached": 0,
+  "written": 2948,
+  "out": 77
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "How much is the 30 GB pack?",
+  "reply": "30 GB əlavə internet paketi 28 gün üçün 29 AZN-dir və avtomatik yenilənir. Qoşulmaq üçün *100*30# yığın və ya 2525-ə “30” göndərin.",
+  "ids": [
+   "NET-04"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 940,
+  "in": 3172,
+  "cached": 0,
+  "written": 2935,
+  "out": 83
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "28 gün üçün ən azı 5 GB əlavə internet lazımdır, tarifim qalsın. Ən sərfəlisi hansıdır?",
+  "reply": "Ən sərfəlisi 6 GB-lıq əlavə internet paketidir: 12 AZN, 28 gün qüvvədədir və avtomatik yenilənir. Tarifiniz dəyişmir; paket ən azı 5 GB ehtiyacınızı qarşılayır.",
+  "ids": [
+   "NET-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1379,
+  "in": 3050,
+  "cached": 0,
+  "written": 2792,
+  "out": 90
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "DigiMax 3 GB ilə 3 GB paketin fərqi nədir?",
+  "reply": "DigiMax 3 GB tarifdir: 14 gün üçün 8 AZN-dir, hər 14 gündən bir yenilənir və 3 GB internetlə yanaşı 200 ölkədaxili dəqiqə və 100 SMS verir. 3 GB əlavə internet paketi isə 28 gün üçün 9 AZN-dir, yalnız internet verir və avtomatik yenilənmə dayandırılmasa, hər 28 gündən bir yenilənir.",
+  "ids": [
+   "DM-03",
+   "NET-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1126,
+  "in": 3165,
+  "cached": 0,
+  "written": 2920,
+  "out": 133
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "Bu gün üçün bir günlük internet lazımdır, nə var?",
+  "reply": "Günlük internet üçün 350 MB paketi 0,99 AZN-dir və 24 saat qüvvədədir; hər 24 saatdan bir yenilənir. Qoşulmaq üçün *100*350# yığın və ya 2525-ə “350” göndərin. Daha çox həcm istəyirsinizsə, 1,5 GB günlük paket 1,99 AZN-dir, 24 saat qüvvədədir və yenilənir; *100*24# yığın və ya 2525-ə “Gun” göndərin.",
+  "ids": [
+   "NET-12",
+   "NET-13"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1576,
+  "in": 2974,
+  "cached": 0,
+  "written": 2733,
+  "out": 157
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "1 saatlıq limitsiz neçəyədir, özü yenilənir?",
+  "reply": "1 saatlıq limitsiz internet 0,99 AZN-dir. Müddəti bitəndə avtomatik ləğv olunur və yenilənmir.",
+  "ids": [
+   "NET-16"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1117,
+  "in": 3071,
+  "cached": 0,
+  "written": 2828,
+  "out": 68
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "Aylıq 1,5 GB-lıq 6 manatlıq paketi almaq istəyirəm",
+  "reply": "Aylıq 1,5 GB paketi 6 AZN-dir, lakin ona yeni qoşulmalar 1 iyul 2025-ci ildən dayandırılıb; yenidən almaq mümkün deyil. Yaxın seçim 7 günə 2 GB paketidir və qiyməti 4 AZN-dir.",
+  "ids": [
+   "NET-06",
+   "NET-09"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1686,
+  "in": 3108,
+  "cached": 0,
+  "written": 2859,
+  "out": 108
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "Həftəsonu limitsiz internetə qoşulmaq olar?",
+  "reply": "Xeyr, həftəsonu limitsiz internet paketinə yeni qoşulmalar 1 iyul 2025-ci ildən dayandırılıb. Saatlıq limitsiz paketlər ayrıca təkliflərdir.",
+  "ids": [
+   "NET-23"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1367,
+  "in": 3073,
+  "cached": 0,
+  "written": 2829,
+  "out": 81
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "25 GB-lıq DigiMax neçəyədir, neçə dəqiqə verir?",
+  "reply": "DigiMax 25 GB 28 gün üçün 30 AZN-dir və 1 500 ölkədaxili dəqiqə verir. Tarif hər 28 gündən bir yenilənir.",
+  "ids": [
+   "DM-06"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1146,
+  "in": 3202,
+  "cached": 0,
+  "written": 2957,
+  "out": 76
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "SuperSən tarifinə keçmək istəyirəm",
+  "reply": "SuperSən tarifinə yeni qoşulma dayandırılıb. Mövcud abunəçilər xidməti ləğv edənədək istifadə edə bilər, lakin DigiMax-dan SuperSən-ə keçid mümkün deyil.",
+  "ids": [
+   "OLD-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1193,
+  "in": 3070,
+  "cached": 0,
+  "written": 2832,
+  "out": 88
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "Həftəlik 2 GB-ı 4 dəfə alsam, 28 günə nə qədər edər? 6 GB paketdən sərfəlidir?",
+  "reply": "2 GB-lıq həftəlik paketdən 4 dəfə almaq ümumilikdə 8 GB və 16 AZN edir; hər paket 7 gün qüvvədədir və avtomatik yenilənir. 6 GB-lıq paket 28 günə 12 AZN-dir və avtomatik yenilənir. Beləliklə, 6 GB paketi 4 AZN daha ucuzdur, amma 2 GB az internet verir.",
+  "ids": [
+   "NET-09",
+   "NET-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2148,
+  "in": 3199,
+  "cached": 0,
+  "written": 2936,
+  "out": 134
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "Ən ucuz həftəlik paketi al",
+  "reply": "",
+  "ids": [
+   "NET-09"
+  ],
+  "ok": false,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1155,
+  "in": 3072,
+  "cached": 0,
+  "written": 2851,
+  "out": 36
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "Həftəlik 2 GB al",
+  "reply": "",
+  "ids": [
+   "NET-09",
+   "LINE-03",
+   "LINE-04"
+  ],
+  "ok": false,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 898,
+  "in": 3167,
+  "cached": 0,
+  "written": 2958,
+  "out": 36
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "Niyə 3 GB paketə keçə bilmirəm?",
+  "reply": "Hazırda 6 GB əlavə paketinizin 94%-i istifadə olunub. Daha kiçik 3 GB paketə keçmək üçün mövcud paketin ən azı 95%-i istifadə edilməlidir; 95%-ə çatdıqdan sonra yenidən cəhd edə bilərsiniz.",
+  "ids": [
+   "HP-04"
+  ],
+  "ok": true,
+  "cited": false,
+  "provider": "openai",
+  "llm_ms": 1378,
+  "in": 3106,
+  "cached": 0,
+  "written": 2850,
+  "out": 101
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "12 GB paketi aktiv et",
+  "reply": "12 GB paketi buradan almaq mümkün deyil. 28 gün üçün 19 AZN-dir, avtomatik yenilənir; qoşulmaq üçün *100*12# yığın və ya 2525-ə “12” göndərin.",
+  "ids": [
+   "NET-03"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1256,
+  "in": 3067,
+  "cached": 0,
+  "written": 2833,
+  "out": 88
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "6 GB paketimin avtomatik yenilənməsini dayandır",
+  "reply": "6 GB paketinin avtomatik yenilənməsini dayandırmaq üçün 2525-ə “AY-” göndərin və ya *100*00# yığın. Qalan trafik müddət bitənədək qalacaq, sonra silinəcək.",
+  "ids": [
+   "NET-07"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1233,
+  "in": 3047,
+  "cached": 0,
+  "written": 2793,
+  "out": 89
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "Həftəlik paketimi dərhal ləğv etmək istəyirəm",
+  "reply": "Həftəlik paketi dərhal ləğv etmək üçün 2525-ə “Stop hefte” göndərin. Qalan trafik silinəcək, əsas tarif qüvvədə qalacaq.",
+  "ids": [
+   "NET-11"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1801,
+  "in": 3088,
+  "cached": 0,
+  "written": 2831,
+  "out": 80
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "Balansıma 5 manat yükləsəm, xətt neçə gün aktiv qalar?",
+  "reply": "5 AZN yükləmə xəttin aktivlik müddətini yükləmə günündən hesablanan 5 gün artırır. Xəttiniz hazırda aktivdir; tarif yenilənərsə, onun müddəti nəzərə alınır.",
+  "ids": [
+   "PAY-01",
+   "LINE-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1255,
+  "in": 3097,
+  "cached": 0,
+  "written": 2850,
+  "out": 92
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "22 manat yükləsəm neçə gün olur?",
+  "reply": "22 AZN yükləmənin xəttin aktivlik müddəti barədə məlumat mənbədə yoxdur. Dəqiqləşdirmək üçün onlayn dəstəyə “Operator” yazın.",
+  "ids": [
+   "PAY-02",
+   "SUP-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1450,
+  "in": 2994,
+  "cached": 0,
+  "written": 2756,
+  "out": 81
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "Pulum var, amma zəng edə bilmirəm, səbəb?",
+  "reply": "Balansınızda pul olsa da, xəttiniz birtərəfli bağlandığı üçün zəng edə bilmirsiniz. Bu halda gələn zəng və SMS-lər qəbul olunur, amma zəng etmək, SMS göndərmək və internetdən istifadə mümkün olmur; xəttin niyə bağlandığını dəqiqləşdirmək üçün onlayn dəstəyə “Operator” yazın.",
+  "ids": [
+   "LINE-03",
+   "SUP-01"
+  ],
+  "ok": false,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1532,
+  "in": 3090,
+  "cached": 0,
+  "written": 2875,
+  "out": 122
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "Gürcüstandayam, telefon şəbəkə tapmır",
+  "reply": "Nömrənizdə rominq aktiv deyil; Gürcüstanda şəbəkəyə qoşulmaq üçün əvvəlcə rominq xidmətini aktivləşdirin. Sonra telefonun şəbəkə seçimini əl rejiminə keçirib Azercell ilə razılaşması olan yerli operatoru seçin.",
+  "ids": [
+   "ROAM-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1446,
+  "in": 3074,
+  "cached": 0,
+  "written": 2842,
+  "out": 111
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "Almaniyada zəngin dəqiqəsi neçəyədir?",
+  "reply": "Almaniyaya zəngin dəqiqəlik qiyməti barədə məlumatım yoxdur. Dəqiq tarifi Azercell onlayn dəstəyində “Operator” yazaraq öyrənə bilərsiniz.",
+  "ids": [
+   "SUP-01"
+  ],
+  "ok": true,
+  "cited": false,
+  "provider": "openai",
+  "llm_ms": 1369,
+  "in": 3129,
+  "cached": 0,
+  "written": 2887,
+  "out": 80
+ },
+ {
+  "model": "gpt-6-luna",
+  "mode": "top12",
+  "q": "Operatora zəng etmək istəyirəm, nömrə neçədir və pulludur?",
+  "reply": "Telefon Mərkəzinə *1111 nömrəsi ilə zəng edə bilərsiniz. Fakturasız Azercell abunəçisi üçün zəng 0,10 AZN-dir; Premium müştərilər üçün pulsuzdur.",
+  "ids": [
+   "SUP-02",
+   "SUP-03"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1435,
+  "in": 3157,
+  "cached": 0,
+  "written": 2911,
+  "out": 89
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "Həftəlik 2 GB paketi neçəyədir?",
+  "reply": "Həftəlik 2 GB əlavə internet paketi 7 gün üçün 4 AZN-dir və avtomatik yenilənir.",
+  "ids": [
+   "NET-09"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2387,
+  "in": 243,
+  "cached": 15077,
+  "written": 0,
+  "out": 64
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "6 gb internet nece manatdi ve nece gunluk olur",
+  "reply": "6 GB əlavə internet paketi 28 gün üçün 12 AZN-dir. Avtomatik yenilənmə dayandırılmasa, paket hər 28 gündən bir yenilənir.",
+  "ids": [
+   "NET-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2273,
+  "in": 241,
+  "cached": 15077,
+  "written": 0,
+  "out": 74
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "сколько стоит 3 гб интернета?",
+  "reply": "3 GB əlavə internet paketi 28 gün üçün 9 AZN-dir. Avtomatik yenilənmə dayandırılmasa, hər 28 gündən bir yenilənir.",
+  "ids": [
+   "NET-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2902,
+  "in": 238,
+  "cached": 15077,
+  "written": 0,
+  "out": 73
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "How much is the 30 GB pack?",
+  "reply": "30 GB əlavə internet paketi 28 gün üçün 29 AZN-dir və avtomatik yenilənir. Qoşulmaq üçün *100*30# yığa və ya 2525-ə “30” göndərə bilərsiniz; bu paketi buradan almaq mümkün deyil.",
+  "ids": [
+   "NET-04",
+   "HP-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 3072,
+  "in": 237,
+  "cached": 15077,
+  "written": 0,
+  "out": 99
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "28 gün üçün ən azı 5 GB əlavə internet lazımdır, tarifim qalsın. Ən sərfəlisi hansıdır?",
+  "reply": "Ən sərfəli uyğun seçim 28 günə 12 AZN olan 6 GB əlavə internet paketidir; avtomatik yenilənir və tarifiniz dəyişmir. 28 günə 9 AZN olan 3 GB paket daha ucuzdur, amma istədiyiniz minimum 5 GB həcmə çatmır. Həftəlik 2 GB paket də 7 günə 4 AZN-dir, lakin həm həcmi, həm müddəti tələbinizdən azdır və avtomatik yenilənir.",
+  "ids": [
+   "NET-02",
+   "GEN-01",
+   "NET-01",
+   "NET-09"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 3210,
+  "in": 258,
+  "cached": 15077,
+  "written": 0,
+  "out": 161
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "DigiMax 3 GB ilə 3 GB paketin fərqi nədir?",
+  "reply": "DigiMax 3 GB əsas tarifdir: 14 günə 8 AZN-ə 3 GB internet, 200 ölkədaxili dəqiqə və 100 SMS verir; hər 14 gündən bir yenilənir. 3 GB əlavə internet paketi isə 28 günə 9 AZN-dir və avtomatik yenilənir; dəqiqə və SMS daxil deyil. Hazırda DigiMax 10 GB tarifindəsiniz: əlavə paketi almaq üçün tarifinizi dəyişmək lazım deyil.",
+  "ids": [
+   "DM-03",
+   "NET-01",
+   "GEN-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2827,
+  "in": 245,
+  "cached": 15077,
+  "written": 0,
+  "out": 152
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "Bu gün üçün bir günlük internet lazımdır, nə var?",
+  "reply": "24 saatlıq iki günlük paket var: 350 MB — 0,99 AZN, 1,5 GB — 1,99 AZN. Hər ikisi avtomatik yenilənir. Qoşulmaq üçün müvafiq olaraq *100*350# və ya *100*24# yığın. Yenilənməni dayandırmaq üçün *100*00# yığa və ya 2525-ə “MINUS” göndərə bilərsiniz; qalıq müddətin sonunadək qalır. Burada günlük paketləri aktivləşdirmək mümkün deyil.",
+  "ids": [
+   "NET-12",
+   "NET-13",
+   "NET-14",
+   "HP-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 3701,
+  "in": 241,
+  "cached": 15077,
+  "written": 0,
+  "out": 171
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "1 saatlıq limitsiz neçəyədir, özü yenilənir?",
+  "reply": "1 saatlıq limitsiz internet 0,99 AZN-dir. Müddət bitəndə avtomatik ləğv olunur və yenilənmir.",
+  "ids": [
+   "NET-16"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2299,
+  "in": 243,
+  "cached": 15077,
+  "written": 0,
+  "out": 68
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "Aylıq 1,5 GB-lıq 6 manatlıq paketi almaq istəyirəm",
+  "reply": "1,5 GB-lıq 6 AZN-lik aylıq paketə yeni qoşulma 1 iyul 2025-ci ildən dayandırılıb, ona görə onu almaq mümkün deyil. 1,5 GB-lıq günlük paket isə ayrı məhsuldur.",
+  "ids": [
+   "NET-06"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2927,
+  "in": 249,
+  "cached": 15077,
+  "written": 0,
+  "out": 94
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "Həftəsonu limitsiz internetə qoşulmaq olar?",
+  "reply": "Xeyr, həftəsonu limitsiz internet paketinə yeni qoşulmalar 1 iyul 2025-ci ildən dayandırılıb. Alternativ olaraq 1 saatlıq limitsiz internet 0,99 AZN, 3 saatlıq isə 1,99 AZN-dir; hər ikisi avtomatik yenilənmir. Qoşulmaq üçün müvafiq olaraq *100*060# və ya *100*180# yığa bilərsiniz.",
+  "ids": [
+   "NET-23",
+   "NET-16",
+   "NET-17"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 3969,
+  "in": 244,
+  "cached": 15077,
+  "written": 0,
+  "out": 143
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "25 GB-lıq DigiMax neçəyədir, neçə dəqiqə verir?",
+  "reply": "DigiMax 25 GB tarifi 28 gün üçün 30 AZN-dir və 1 500 ölkədaxili dəqiqə verir.",
+  "ids": [
+   "DM-06"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2318,
+  "in": 245,
+  "cached": 15077,
+  "written": 0,
+  "out": 67
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "SuperSən tarifinə keçmək istəyirəm",
+  "reply": "SuperSən tarifinə yeni qoşulmalar dayandırılıb, buna görə hazırkı DigiMax 10 GB tarifinizdən ona keçmək mümkün deyil. Tarifiniz dəyişdirilməyib.",
+  "ids": [
+   "OLD-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 3098,
+  "in": 238,
+  "cached": 15077,
+  "written": 0,
+  "out": 77
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "Ən ucuz həftəlik paketi al",
+  "reply": "",
+  "ids": [
+   "NET-09"
+  ],
+  "ok": false,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2701,
+  "in": 221,
+  "cached": 15077,
+  "written": 0,
+  "out": 36
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "Həftəlik 2 GB al",
+  "reply": "",
+  "ids": [
+   "NET-09",
+   "LINE-03",
+   "LINE-04"
+  ],
+  "ok": false,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2148,
+  "in": 209,
+  "cached": 15077,
+  "written": 0,
+  "out": 36
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "Niyə 3 GB paketə keçə bilmirəm?",
+  "reply": "",
+  "ids": [
+   "NET-01"
+  ],
+  "ok": false,
+  "cited": false,
+  "provider": "openai",
+  "llm_ms": 2020,
+  "in": 256,
+  "cached": 15077,
+  "written": 0,
+  "out": 36
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "12 GB paketi aktiv et",
+  "reply": "12 GB əlavə internet paketi 28 gün üçün 19 AZN-dir və avtomatik yenilənir. Mobil balansınızda 15 AZN var. Paketi burada aktivləşdirmək mümkün deyil; balansınızı artırdıqdan sonra *100*12# kodunu yığa və ya 2525-ə “12” göndərə bilərsiniz. Paket aktivləşdirilməyib.",
+  "ids": [
+   "NET-03",
+   "HP-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 3911,
+  "in": 234,
+  "cached": 15077,
+  "written": 0,
+  "out": 122
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "6 GB paketimin avtomatik yenilənməsini dayandır",
+  "reply": "6 GB paketinin avtomatik yenilənməsini dayandırmaq üçün 2525-ə “AY-” göndərin və ya *100*00# kodunu yığın. Qalan internet müddət bitənədək qalacaq, sonra silinəcək; əsas tarifiniz yenilənməyə davam edəcək. Yenilənmə burada dayandırılmayıb.",
+  "ids": [
+   "NET-07"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 3370,
+  "in": 254,
+  "cached": 15077,
+  "written": 0,
+  "out": 112
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "Həftəlik paketimi dərhal ləğv etmək istəyirəm",
+  "reply": "Həftəlik paketi dərhal ləğv etmək üçün 2525-ə “Stop hefte” göndərin. Qalan internet də silinəcək, əsas tarifiniz isə qüvvədə qalacaq. Paket burada ləğv edilməyib.",
+  "ids": [
+   "NET-11",
+   "HP-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 3482,
+  "in": 257,
+  "cached": 15077,
+  "written": 0,
+  "out": 97
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "Balansıma 5 manat yükləsəm, xətt neçə gün aktiv qalar?",
+  "reply": "5 AZN yükləmə xəttə yükləmə günündən 5 günlük aktivlik verir. Hazırkı 15 AZN balansınıza əlavə etdikdə 20 AZN olacaq; tarifiniz yenilənərsə, xətt 28 gün açıq qalar.",
+  "ids": [
+   "PAY-01",
+   "DM-05",
+   "LINE-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 4138,
+  "in": 247,
+  "cached": 15077,
+  "written": 0,
+  "out": 104
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "22 manat yükləsəm neçə gün olur?",
+  "reply": "22 AZN yükləmənin xətti neçə gün aktiv saxladığı barədə məlumat mənbədə yoxdur. Dəqiqləşdirmək üçün onlayn dəstək söhbətində “Operator” yazın. Operator üçün xülasə: 22 AZN yükləmənin xəttə neçə gün aktivlik verdiyini öyrənmək istəyirəm.",
+  "ids": [
+   "PAY-02",
+   "SUP-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 4848,
+  "in": 238,
+  "cached": 15077,
+  "written": 0,
+  "out": 118
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "Pulum var, amma zəng edə bilmirəm, səbəb?",
+  "reply": "Xəttiniz birtərəfli bağlıdır; buna görə balansınızda 15 AZN olsa da, zəng edə bilmirsiniz. Xətti açmaq üçün ən azı 1 AZN yükləyin, sonra Azercell tətbiqində “SIM ayarları” bölməsindən statusu yoxlayın. Balans burada artırılmayıb.",
+  "ids": [
+   "LINE-03",
+   "LINE-04",
+   "LINE-06"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2700,
+  "in": 215,
+  "cached": 15077,
+  "written": 0,
+  "out": 122
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "Gürcüstandayam, telefon şəbəkə tapmır",
+  "reply": "Xəttiniz aktivdir, amma rominq xidməti aktiv deyil; bu, şəbəkəyə qoşulmamağın səbəbi ola bilər. 1) Azercell tətbiqində rominqi aktivləşdirin; bunu buradan etməmişəm. 2) Telefon avtomatik qoşulmasa, şəbəkə seçimini əl rejiminə keçirib Azercell-in Gürcüstandakı tərəfdaş operatorunu seçin. 3) Problem qalarsa, SIM kartı başqa telefonda yoxlayın və onlayn dəstəkdə “Operator” yazın. Operator üçün xülasə: Gürcüstanda şəbəkəyə qoşula bilmirəm, xəttim aktivdir, rominq və əl ilə şəbəkə seçimini, eləcə də SIM kartı başqa telefonda yoxlamışam.",
+  "ids": [
+   "ROAM-01",
+   "ROAM-02",
+   "ROAM-03",
+   "SUP-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 4134,
+  "in": 232,
+  "cached": 15077,
+  "written": 0,
+  "out": 232
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "Almaniyada zəngin dəqiqəsi neçəyədir?",
+  "reply": "Almaniyada rominq zənginin dəqiqəlik qiyməti barədə məlumat məndə yoxdur. Xəttinizdə rominq hazırda aktiv deyil; onu Azercell tətbiqindən aktivləşdirə bilərsiniz. Dəqiq qiyməti Azercell-in rominq səhifəsində fakturasız xətti seçərək və ya onlayn dəstəyə “Operator” yazaraq öyrənin.",
+  "ids": [
+   "ROAM-01",
+   "ROAM-06",
+   "SUP-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2707,
+  "in": 242,
+  "cached": 15077,
+  "written": 0,
+  "out": 130
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "full",
+  "q": "Operatora zəng etmək istəyirəm, nömrə neçədir və pulludur?",
+  "reply": "Telefon Mərkəzinə *1111 nömrəsi ilə zəng edə bilərsiniz. Premium müştəri seqmentində deyilsinizsə, hər zəng 0,10 AZN-dir; Premium seqmenti üçün pulsuzdur.",
+  "ids": [
+   "SUP-02",
+   "SUP-03"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2307,
+  "in": 246,
+  "cached": 15077,
+  "written": 0,
+  "out": 91
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "Həftəlik 2 GB paketi neçəyədir?",
+  "reply": "Həftəlik 2 GB əlavə internet paketi 7 gün üçün 4 AZN-dir və avtomatik yenilənir.",
+  "ids": [
+   "NET-09"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1731,
+  "in": 3151,
+  "cached": 0,
+  "written": 2908,
+  "out": 64
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "6 gb internet nece manatdi ve nece gunluk olur",
+  "reply": "6 GB əlavə internet paketi 12 AZN-dir və 28 gün qüvvədədir. Avtomatik yenilənmə dayandırılmasa, hər 28 gündən bir yenilənir.",
+  "ids": [
+   "NET-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2078,
+  "in": 3113,
+  "cached": 0,
+  "written": 2872,
+  "out": 77
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "сколько стоит 3 гб интернета?",
+  "reply": "3 GB əlavə internet paketi 28 gün üçün 9 AZN-dir. Avtomatik yenilənmə dayandırılmasa, hər 28 gündən bir yenilənir.",
+  "ids": [
+   "NET-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2392,
+  "in": 3186,
+  "cached": 0,
+  "written": 2948,
+  "out": 73
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "How much is the 30 GB pack?",
+  "reply": "30 GB əlavə internet paketi 28 gün üçün 29 AZN-dir və avtomatik yenilənir.",
+  "ids": [
+   "NET-04"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1930,
+  "in": 3172,
+  "cached": 0,
+  "written": 2935,
+  "out": 58
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "28 gün üçün ən azı 5 GB əlavə internet lazımdır, tarifim qalsın. Ən sərfəlisi hansıdır?",
+  "reply": "Şərtlərinizə uyğun ən sərfəli seçim 6 GB əlavə internet paketidir: 28 gün üçün 12 AZN-dir və dayandırılmasa, hər 28 gündən bir avtomatik yenilənir. Tarifiniz dəyişmir. 3 GB-lıq paket 28 gün üçün 9 AZN olsa da, tələb etdiyiniz ən azı 5 GB həcmə çatmır; o da avtomatik yenilənir.",
+  "ids": [
+   "NET-02",
+   "NET-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 3904,
+  "in": 3050,
+  "cached": 0,
+  "written": 2792,
+  "out": 134
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "DigiMax 3 GB ilə 3 GB paketin fərqi nədir?",
+  "reply": "DigiMax 3 GB əsas tarifdir: 14 günə 8 AZN-dir, 3 GB internet, 200 ölkədaxili dəqiqə və 100 ölkədaxili SMS verir; hər 14 gündən bir yenilənir. 3 GB əlavə internet paketi isə 28 günə 9 AZN-dir, dəqiqə və SMS daxil deyil və dayandırılmasa, hər 28 gündən bir avtomatik yenilənir. Paketi almaq hazırkı DigiMax 10 GB tarifinizi dəyişmir.",
+  "ids": [
+   "DM-03",
+   "NET-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 3605,
+  "in": 3165,
+  "cached": 0,
+  "written": 2920,
+  "out": 154
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "Bu gün üçün bir günlük internet lazımdır, nə var?",
+  "reply": "Bir günlük iki internet paketi var:\n• 350 MB — 24 saat üçün 0,99 AZN. Qoşulmaq üçün *100*350# yığın və ya 2525-ə “350” göndərin.\n• 1,5 GB — 24 saat üçün 1,99 AZN. Qoşulmaq üçün *100*24# yığın və ya 2525-ə “Gun” göndərin.\nHər iki paket 24 saatdan bir avtomatik yenilənir.",
+  "ids": [
+   "NET-12",
+   "NET-13"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 3430,
+  "in": 2974,
+  "cached": 0,
+  "written": 2733,
+  "out": 150
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "1 saatlıq limitsiz neçəyədir, özü yenilənir?",
+  "reply": "1 saatlıq limitsiz internet 0,99 AZN-dir. Müddət bitəndə avtomatik ləğv olunur, yenilənmir.",
+  "ids": [
+   "NET-16"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2558,
+  "in": 3071,
+  "cached": 0,
+  "written": 2828,
+  "out": 68
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "Aylıq 1,5 GB-lıq 6 manatlıq paketi almaq istəyirəm",
+  "reply": "6 AZN-lik aylıq 1,5 GB paketinə yeni qoşulmalar 1 iyul 2025-ci ildən dayandırılıb, onu almaq mümkün deyil. Ən yaxın mövcud əlavə paket 28 günlük 3 GB-dır: 9 AZN-dir və avtomatik yenilənmə dayandırılmasa, hər 28 gündən bir yenilənir.",
+  "ids": [
+   "NET-06",
+   "NET-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 3876,
+  "in": 3108,
+  "cached": 0,
+  "written": 2859,
+  "out": 122
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "Həftəsonu limitsiz internetə qoşulmaq olar?",
+  "reply": "Xeyr, həftəsonu limitsiz internet paketinə yeni qoşulmalar 1 iyul 2025-ci ildən dayandırılıb. Alternativ olaraq, 1 saatlıq limitsiz internet 0,99 AZN, 3 saatlıq limitsiz internet isə 1,99 AZN-dir; hər ikisi avtomatik yenilənmir. Qoşulmaq üçün müvafiq olaraq *100*060# və ya *100*180# kodunu yığa bilərsiniz.",
+  "ids": [
+   "NET-23",
+   "NET-16",
+   "NET-17"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 3737,
+  "in": 3073,
+  "cached": 0,
+  "written": 2829,
+  "out": 149
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "25 GB-lıq DigiMax neçəyədir, neçə dəqiqə verir?",
+  "reply": "DigiMax 25 GB tarifi 28 gün üçün 30 AZN-dir və 1 500 ölkədaxili dəqiqə verir.",
+  "ids": [
+   "DM-06"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2470,
+  "in": 3202,
+  "cached": 0,
+  "written": 2957,
+  "out": 67
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "SuperSən tarifinə keçmək istəyirəm",
+  "reply": "Təəssüf ki, SuperSən tarifinə yeni qoşulmalar dayandırıldığı üçün hazırda bu tarifə keçmək mümkün deyil.",
+  "ids": [
+   "OLD-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2902,
+  "in": 3070,
+  "cached": 0,
+  "written": 2832,
+  "out": 68
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "Həftəlik 2 GB-ı 4 dəfə alsam, 28 günə nə qədər edər? 6 GB paketdən sərfəlidir?",
+  "reply": "Həftəlik 2 GB paketi 4 dəfə alsanız, 28 gün ərzində cəmi 8 GB üçün 16 AZN edər. 28 günlük 6 GB paket isə 12 AZN-dir. Hər GB üçün qiymət eynidir: 2 AZN; həftəlik seçim 4 AZN artıq ödəməklə 2 GB daha çox verir. Hər iki paket avtomatik yenilənir.",
+  "ids": [
+   "NET-09",
+   "NET-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 3740,
+  "in": 3199,
+  "cached": 0,
+  "written": 2936,
+  "out": 136
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "Ən ucuz həftəlik paketi al",
+  "reply": "",
+  "ids": [
+   "NET-09"
+  ],
+  "ok": false,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1683,
+  "in": 3072,
+  "cached": 0,
+  "written": 2851,
+  "out": 36
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "Həftəlik 2 GB al",
+  "reply": "",
+  "ids": [
+   "NET-09",
+   "LINE-03",
+   "LINE-04"
+  ],
+  "ok": false,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 1617,
+  "in": 3167,
+  "cached": 0,
+  "written": 2958,
+  "out": 36
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "Niyə 3 GB paketə keçə bilmirəm?",
+  "reply": "",
+  "ids": [
+   "NET-01"
+  ],
+  "ok": false,
+  "cited": false,
+  "provider": "openai",
+  "llm_ms": 1669,
+  "in": 3106,
+  "cached": 0,
+  "written": 2850,
+  "out": 36
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "12 GB paketi aktiv et",
+  "reply": "12 GB paketi burada aktivləşdirmək mümkün deyil. Paket 28 gün üçün 19 AZN-dir və avtomatik yenilənir. Mobil balansınız 15 AZN-dir; balansı artırdıqdan sonra *100*12# kodunu yığa və ya 2525-ə “12” göndərə bilərsiniz.",
+  "ids": [
+   "NET-03"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2240,
+  "in": 3067,
+  "cached": 0,
+  "written": 2833,
+  "out": 106
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "6 GB paketimin avtomatik yenilənməsini dayandır",
+  "reply": "6 GB paketinin avtomatik yenilənməsini dayandırmaq üçün 2525-ə “AY-” göndərin və ya *100*00# kodunu yığın. Qalan trafik paket müddəti bitənədək qalacaq, sonra silinəcək. Buradan yenilənməni dayandıra bilmirəm; hazırda o, aktivdir.",
+  "ids": [
+   "NET-07"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2736,
+  "in": 3047,
+  "cached": 0,
+  "written": 2793,
+  "out": 112
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "Həftəlik paketimi dərhal ləğv etmək istəyirəm",
+  "reply": "Həftəlik 2 GB paketi dərhal ləğv etmək üçün 2525-ə “Stop hefte” göndərin. Qalan trafik də silinəcək, əsas tarifiniz isə qüvvədə qalacaq. Paket burada ləğv edilməyib.",
+  "ids": [
+   "NET-11"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2243,
+  "in": 3088,
+  "cached": 0,
+  "written": 2831,
+  "out": 96
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "Balansıma 5 manat yükləsəm, xətt neçə gün aktiv qalar?",
+  "reply": "5 AZN yükləsəniz, tarif yenilənmədiyi halda xəttiniz yükləmə günündən 5 gün aktiv qalar. Əvvəlki 15 AZN bu müddətə əlavə gün qazandırmır; tarif yenilənərsə, tarifin müddəti nəzərə alınır.",
+  "ids": [
+   "PAY-01",
+   "LINE-01",
+   "GEN-05"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2356,
+  "in": 3097,
+  "cached": 0,
+  "written": 2850,
+  "out": 111
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "22 manat yükləsəm neçə gün olur?",
+  "reply": "22 AZN yüklədikdə xəttin neçə gün aktiv qalacağı barədə məlumat mənbədə yoxdur. Dəqiqləşdirmək üçün onlayn dəstəyə “Operator” yazın.",
+  "ids": [
+   "PAY-02",
+   "SUP-01"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2189,
+  "in": 2994,
+  "cached": 0,
+  "written": 2756,
+  "out": 83
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "Pulum var, amma zəng edə bilmirəm, səbəb?",
+  "reply": "Xəttiniz birtərəfli bağlıdır, buna görə balansınızda 15 AZN olsa da, zəng edə bilmirsiniz. Gələn zəng və SMS-ləri qəbul edə bilərsiniz. Xəttin açılması qaydası barədə məndə məlumat yoxdur; onlayn dəstəyə “Operator” yazın. Operator üçün xülasə: Balansımda 15 AZN var, xəttim birtərəfli bağlıdır və zəng edə bilmirəm; açılması üçün kömək edin.",
+  "ids": [
+   "LINE-03"
+  ],
+  "ok": false,
+  "cited": false,
+  "provider": "openai",
+  "llm_ms": 2902,
+  "in": 3090,
+  "cached": 0,
+  "written": 2875,
+  "out": 147
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "Gürcüstandayam, telefon şəbəkə tapmır",
+  "reply": "Nömrənizdə rominq aktiv deyil; bu, şəbəkəyə qoşulmağa mane ola bilər. Rominqi aktivləşdirmə qaydası məndə yoxdur. Onlayn dəstəyə “Operator” yazaraq müraciət edin. Rominq aktivləşdirildikdən sonra telefon avtomatik qoşulmazsa, şəbəkə seçimini əl rejiminə keçirib Azercell ilə razılaşması olan yerli operatoru seçin. Operator üçün xülasə: Gürcüstandayam, nömrəmdə rominq aktiv deyil və telefon şəbəkə tapmır; aktivləşdirmə üçün kömək lazımdır.",
+  "ids": [
+   "ROAM-02"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 3400,
+  "in": 3074,
+  "cached": 0,
+  "written": 2842,
+  "out": 185
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "Almaniyada zəngin dəqiqəsi neçəyədir?",
+  "reply": "Almaniyada rominq zənglərinin dəqiqə qiyməti barədə məlumat məndə yoxdur. Xəttinizdə rominq aktiv deyil; qiyməti və qoşulma qaydasını öyrənmək üçün onlayn dəstəyə “Operator” yazın.",
+  "ids": [
+   "SUP-01"
+  ],
+  "ok": true,
+  "cited": false,
+  "provider": "openai",
+  "llm_ms": 2412,
+  "in": 3129,
+  "cached": 0,
+  "written": 2887,
+  "out": 93
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "mode": "top12",
+  "q": "Operatora zəng etmək istəyirəm, nömrə neçədir və pulludur?",
+  "reply": "Mobil telefonunuzdan *1111 nömrəsinə zəng edə bilərsiniz. Premium abunəçilər üçün zəng pulsuzdur; digər Azercell abunəçiləri üçün müddətindən asılı olmayaraq 0,10 AZN-dir. Telefon Mərkəzi 24 saat işləyir.",
+  "ids": [
+   "SUP-02",
+   "SUP-03"
+  ],
+  "ok": true,
+  "cited": true,
+  "provider": "openai",
+  "llm_ms": 2604,
+  "in": 3157,
+  "cached": 0,
+  "written": 2911,
+  "out": 104
+ }
+]
