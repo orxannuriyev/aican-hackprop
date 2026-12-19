@@ -49,6 +49,8 @@ def plain(m):
 _STOP = {"de", "bir", "ve", "ne", "ucun", "bu", "ki", "mi", "men", "ile", "da", "var", "nedir", "nece", "olar"}
 def tokens(s): return [w[:6] for w in re.findall(r"\w+", fold(s)) if w not in _STOP]
 
+def tokens_full(s): return re.findall(r"\w+", fold(s))
+
 def words(r): return collections.Counter(tokens(" ".join((r["topic"], r["title"], r["title"], r["text"], asked(r["source_id"])))))
 _DOCS = {i: words(r) for i, r in ROWS.items()}
 _DF = collections.Counter(w for d in _DOCS.values() for w in d)

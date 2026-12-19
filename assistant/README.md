@@ -126,7 +126,7 @@ psql "$DATABASE_URL" -f db/schema.sql -f db/kb_index.sql   # pgvector lazımdır
 .venv/bin/uvicorn app:app --port 8080
 ```
 
-Testlər: `tests/test_core.py`, `tests/test_audit.py`, `tests/test_meaning.py` (modelsiz və şəbəkəsiz; baza testləri üçün `TEST_DATABASE_URL` lazımdır), `tests/test_purchase.py`, `tests/regression.py`, `tests/consent_stress.py`; axtarış və rejim müqayisəsi: `bench/retrieval.py`, `bench/judge.py`; sınaq imtahanı: `bench/mock_exam.py`.
+Testlər: `tests/test_core.py`, `tests/test_audit.py`, `tests/test_meaning.py`, `tests/test_answers.py` (modelsiz və şəbəkəsiz; baza testləri üçün `TEST_DATABASE_URL` lazımdır), `tests/test_purchase.py`, `tests/regression.py`, `tests/consent_stress.py`; axtarış və rejim müqayisəsi: `bench/retrieval.py`, `bench/judge.py`; sınaq imtahanı: `bench/mock_exam.py`.
 
 ## Hazır komponentlər
 

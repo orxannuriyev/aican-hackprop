@@ -45,6 +45,7 @@ const WORDS = {  // az: [en, ru]
 };
 const FORMS = [  // texts with numbers or names inside
   [/^Salam, (.+)!$/, "Hello, $1!", "Здравствуйте, $1!"],
+  [/^Növbəti yenilənmə üçün mobil balansınızda ([\d,]+) AZN olmalıdır\.$/, "The next renewal needs $1 AZN on your mobile balance.", "Для следующего продления на мобильном балансе нужно $1 AZN."], [/^Hazırda ([\d,]+) AZN çatmır\.$/, "$1 AZN is missing now.", "Сейчас не хватает $1 AZN."],
   [/^([\d,]+) GB qalıb$/, "$1 GB left", "Осталось $1 GB"], [/^(\d+) GB paketdən$/, "of $1 GB", "из $1 GB"], [/^(\d+) GB internet$/, "$1 GB internet", "$1 GB интернета"], [/^(\d+) gün$/, "$1 days", "$1 дней"],
   [/^([\d,]+) ₼ ödə və aktiv et$/, "Pay $1 ₼ and activate", "Оплатить $1 ₼ и подключить"], [/^(\d+) gün qüvvədədir, avtomatik yenilənir$/, "Valid for $1 days, renews automatically", "Действует $1 дней, продлевается автоматически"], [/^(\d+) GB aktivdir, (\d+) gün$/, "$1 GB is active for $2 days", "$1 GB подключено на $2 дней"],
   [/^(.+), gündə ([\d,]+ ₼)$/, "$1, $2 a day", "$1, $2 в день"], [/^(.+), ayda ([\d,]+ ₼)$/, "$1, $2 a month", "$1, $2 в месяц"], [/^(.+), həftədə ([\d,]+ ₼)$/, "$1, $2 a week", "$1, $2 в неделю"], [/^(.+), (\d+) gündən bir ([\d,]+ ₼)$/, "$1, $3 every $2 days", "$1, $3 раз в $2 дней"], [/^(\d+)-[əa] “(.+)”$/, "“$2” to $1", "«$2» на $1"],

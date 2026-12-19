@@ -77,6 +77,30 @@ def period(text):
     if m := re.search(n, t): return every(m)
     return "həftə" if "heftelik" in t else "ay" if "ayliq" in t else "gün" if re.search(r"gunluk|gundelik", t) else None
 
+# 'how much is that a month?' asks for a sum over a month, it does not say how often the money is taken
+_HORIZON = r"(?:ayda|ilde|heftede|gunde|bir (?:ayda|ilde|heftede)|(?:\d+|bir) (?:gun|ay|hefte|il)\w*|ay erzinde|il erzinde|ayliq|illik)"
+_SUM = re.compile(rf"\b({_HORIZON})\W+(?:(?!her\b)\w+\W+){{0,2}}?(?:ne ?qeder|nece|neceye)\b[^,;!?]*|\b(?:ne ?qeder|nece)\W+(?:\w+\W+){{0,2}}?({_HORIZON})\b[^,;!?]*")
+def horizon(text):
+    """Days of the period a sum is asked for ('ayda nə qədər edir?' -> 30), or None."""
+    m = _SUM.search(plain(text))
+    if not m: return None
+    h = m[1] or m[2]; n = int(x[0]) if (x := re.match(r"\d+", h)) else 1
+    return n * (365 if re.search(r"il\b|ilde|illik", h) else 30 if "ay" in h else 7 if "hefte" in h else 1)
+
+def charges_in(text):
+    """Every charge the message names, as (amount in qəpik, period or None): 'hər gün 0,35 AZN, hər ay 3,99 AZN' -> [(35, 'gün'), (399, 'ay')]."""
+    t = _SUM.sub(" ", plain(text))
+    parts = [p for p in re.split(r"[,;!?\n](?!\d)|\.(?!\d)|\b(?:ve|hem(?: de)?|bir de|and|plus)\b", t) if p.strip()]
+    rows, everywhere = [], {p for x in parts if (p := period(x))}
+    for x in parts:
+        named, every = amounts(x), period(x)
+        marks = [m.start() for m in re.finditer(r"\bher (?!\w* ?bir\b)", x)]
+        if len(named) > 1 and len(marks) > 1:  # no comma between them: 'hər gün 35 qəpik hər ay 3,99'
+            cut = [x[i:j] for i, j in zip([0, *marks[1:]], [*marks[1:], None])]; rows += [(q, period(c)) for c in cut for q in amounts(c)]
+        else: rows += [(q, every) for q in named]
+    if len(everywhere) == 1: rows = [(q, p or next(iter(everywhere))) for q, p in rows]  # the period was said once, for all of them
+    return list(dict.fromkeys(rows))
+
 def about_charge(text):
     t = fold(text)
     return bool(_CHARGE.search(t) and (_PERIOD.search(t) or amounts(text)))
@@ -89,13 +113,37 @@ def about_trouble(text):
     t = fold(text)
     return not _BUYS.search(t) and bool(_TROUBLE.search(t) or about_charge(text) or amounts(text) and re.search(r"\bged\w*|getdi|cixdi|tutdu|azal", t))
 
+_SMS = re.compile(r"(?<![\d.,*#+])(\d{4})(?![\d#]|[.,]\d)")
+def hinted(text):
+    """Services the message points at by name or by short number."""
+    t, numbers = fold(text), set(_SMS.findall(text))
+    return {s[0] for s in SERVICES if s[4] in numbers or re.search(rf"\b{re.escape(re.sub(r' *[(].*', '', fold(s[0])))}", t) and len(re.sub(r" *[(].*", "", s[0])) > 3 and not s[0][0].isdigit()}
+
+def _hits(q, every):
+    hits = [s for s in SERVICES if s[3] == q and (every is None or s[2] == every)]
+    if not hits: hits = [(*s[:2], every, *s[3:]) for s in SERVICES if s[3] == q and s[2] == "ay" and _MONTHLY_DAYS.get(s[6]) == every]
+    if not hits and every == "ay": hits = [s for s in SERVICES if s[3] == q and s[2] == "28 gün"]  # "every month" is how people say 28 days; the period is shown as it is
+    return hits
+
 def find(text):
-    """Candidates whose price equals an amount named in the message."""
+    """Candidates whose price and period equal a charge named in the message, grouped by charge; the ones the subscriber points at come first."""
     if not about_charge(text): return []
-    want = set(amounts(text))
-    every = period(text)
-    hits = [s for s in SERVICES if s[3] in want and (every is None or s[2] == every)]
-    if not hits: hits = [(*s[:2], every, *s[3:]) for s in SERVICES if s[3] in want and s[2] == "ay" and _MONTHLY_DAYS.get(s[6]) == every]
-    if not hits and every == "ay": hits = [s for s in SERVICES if s[3] in want and s[2] == "28 gün"]  # "every month" is how people say 28 days; the period is shown as it is
-    return [{"name": n, "provider": v, "period": per, "amount_q": q, "sms_to": to, "sms_text": txt,
-             "source_ids": list(dict.fromkeys([src, STOP_SOURCE.get(src, src)]))} for n, v, per, q, to, txt, src in hits]
+    out, seen, hints = [], set(), hinted(text)
+    for q, every in charges_in(text):
+        for n, v, per, q_, to, txt, src in sorted(_hits(q, every), key=lambda s: s[0] not in hints):
+            if (n, per) in seen: continue
+            seen.add((n, per)); out.append({"name": n, "provider": v, "period": per, "amount_q": q_, "sms_to": to, "sms_text": txt, "likely": n in hints, "source_ids": list(dict.fromkeys([src, STOP_SOURCE.get(src, src)]))})
+    return out
+
+def unmatched(text):
+    """Charges with a stated period that no service in the knowledge base explains."""
+    return [(q, p) for q, p in charges_in(text) if p and not _hits(q, p)] if about_charge(text) else []
+
+def total(text):
+    """(amount, period, days, sum) for 'how much is that a month?': exact arithmetic on what the subscriber wrote, not a forecast."""
+    days, rows = horizon(text), charges_in(text)
+    if not days or len(rows) != 1 or not rows[0][1]: return None
+    q, p = rows[0]
+    if p == "ay": return (q, p, days, q * 12) if days == 365 else None
+    step = {"gün": 1, "həftə": 7}.get(p) or (int(m[1]) if (m := re.match(r"(\d+) gün", p)) else None)
+    return (q, p, days, q * (days // step)) if step and days >= step else None

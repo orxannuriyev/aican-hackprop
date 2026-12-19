@@ -30,7 +30,7 @@ function showAccount(a) {
   const blocked = a.line_status !== "active";
   $("line").textContent = blocked ? "Birtərəfli bağlı" : "Açıq"; $("line").className = blocked ? "warn" : ""; $("alert").hidden = !blocked;
   $("roam").textContent = a.roaming_active ? "Aktiv" : "Söndürülüb";
-  const box = $("packs"), key = JSON.stringify(a.packs); if (box.dataset.key === key) return; box.dataset.key = key; box.replaceChildren();
+  const note = renewal(a), box = $("packs"), key = JSON.stringify([a.packs, note]); if (box.dataset.key === key) return; box.dataset.key = key; box.replaceChildren();
   for (const p of a.packs) {
     const s = PACKS[p.pack_id], row = el("div", "pack"), m = el("div", "meter"), i = el("i");
     const left = 100 - p.used_pct, gb = s ? (s.gb * left / 100).toFixed(left % 100 ? 1 : 0).replace(".", ",") : "";
@@ -38,6 +38,13 @@ function showAccount(a) {
     row.append(el("b", "", s ? `${gb} GB qalıb` : p.pack_id), el("span", "", s ? `${s.gb} GB paketdən` : ""), el("small", "", p.auto_renew ? "Avtomatik yenilənir" : "Yenilənmir"), m);
     box.append(row);
   }
+  if (note) { const n = el("p", "renew" + (note[1] ? " short" : "")); n.append(el("span", "", note[0])); if (note[1]) n.append(" ", el("b", "", note[1])); box.append(n); }
+}
+/** What the next renewal needs: [sentence, what is missing or ""], or null. Only the last pack renews (NET-25); the wallet is asked for once per purchase, so it is not counted (HP-05); the account has no date, so none is shown. */
+function renewal(a) {
+  const p = a.packs.at(-1), s = p && p.auto_renew && PACKS[p.pack_id]; if (!s) return null;
+  const miss = s.price - a.mobile_q;
+  return [`Növbəti yenilənmə üçün mobil balansınızda ${azn(s.price)} AZN olmalıdır.`, miss > 0 ? `Hazırda ${azn(miss)} AZN çatmır.` : ""];
 }
 
 // ---------- messages ----------

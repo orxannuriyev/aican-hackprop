@@ -33,15 +33,55 @@ def reminder(o):
     return (f"{label(o['pack_id'])} təklifi hələ qüvvədədir ({PACKS[o['pack_id']]['days']} gün, "
             f"{azn(PACKS[o['pack_id']]['price_q'])}, avtomatik yenilənir: {split}). Aktiv edim?")
 
+def still_open(o):
+    """After an answered question: one short line, not the whole offer again. The card and the first offer carry the terms."""
+    return f"{PACKS[o['pack_id']]['gb']} GB təklifi hələ qüvvədədir ({azn(PACKS[o['pack_id']]['price_q'])}). Aktiv edim?"
+
+def about_offer(topic, a, o, tariff):
+    """Direct answers to the questions people ask before agreeing. Returns (text, ids)."""
+    price = azn(o["mobile_q"] + o["wallet_q"])
+    if topic == "tariff": return f"Xeyr, əsas tarifiniz ({tariff}) dəyişməyəcək." if tariff else "Xeyr, əsas tarifiniz dəyişməyəcək.", ["GEN-01"]
+    if topic == "left": return f"Alışdan sonra mobil balansınızda {azn(a['mobile_q'] - o['mobile_q'])}, pulqabınızda {azn(a['wallet_q'] - o['wallet_q'])} qalacaq.", [o["pack_id"], "HP-05"]
+    if o["wallet_q"]: return f"Pulqabınızdan {azn(o['wallet_q'])} çıxacaq, qalan {azn(o['mobile_q'])} mobil balansdan.", ["HP-05"]
+    return f"Pulqabınızdan pul çıxmayacaq: {price} tam mobil balansınızdan tutulacaq.", ["HP-05"]
+
+def several(packs, funds_q, wallet_used):
+    """Two or more packs in one message: each price and period, the order, the total and what is missing."""
+    total = sum(PACKS[i]["price_q"] for i in packs)
+    row = ", sonra ".join(f"{PACKS[i]['gb']} GB ({PACKS[i]['days']} gün, {azn(PACKS[i]['price_q'])})" for i in packs)
+    s = f"Paketlər ayrı-ayrı alınır və hər biri üçün ayrıca təsdiqiniz lazımdır: əvvəl {row}. Cəmi {azn(total)}. "
+    if total > funds_q: s += f"Hamısı üçün {'vəsaitiniz' if wallet_used else 'mobil balansınız'} çatmır: {azn(total - funds_q)} əskikdir. "
+    return s, [*packs, "NET-24"]
+
+def next_pack(i): return f" Siyahınızda {PACKS[i]['gb']} GB paket qalıb: istəsəniz, “{PACKS[i]['gb']} GB al” yazın, ayrıca təklif hazırlayım."
+
+def differs(i, days, gb_):
+    """What the possible pack has instead of what was asked."""
+    p = PACKS[i]
+    return " və ".join(s for s in (f"{days} gün əvəzinə {p['days']} gün" if days and days != p["days"] else "", f"{gb(gb_)} GB əvəzinə {p['gb']} GB" if gb_ and gb_ != p["gb"] else "") if s)
+
+def other_choice(i, days, gb_):
+    p = PACKS[i]
+    return f" İndi mümkün olan seçim istədiyinizdən fərqlidir: {p['gb']} GB, {p['days']} gün, {azn(p['price_q'])} ({differs(i, days, gb_)}). Onu istəyirsiniz, yoxsa şərti dəyişək?", [i]
+
+def current_pack(p):
+    """The subscriber's own pack and how its renewal is stopped, for the pack that is really active (NET-07, NET-10, NET-11, NET-29)."""
+    s, weekly = PACKS[p["pack_id"]], PACKS[p["pack_id"]]["days"] == 7
+    return (f"Hazırkı paketiniz {s['gb']} GB, {s['days']} günlükdür, {p['used_pct']}%-i istifadə olunub, avtomatik yenilənmə {'açıqdır' if p['auto_renew'] else 'bağlıdır'}. "
+            + (f"Yenilənməni dayandırmaq üçün 2525-ə “{'2000-' if weekly else 'AY-'}” göndərin və ya *100*00# yığın: qalan internet müddət bitənədək qalır. " if p["auto_renew"] else "")
+            + f"Paketi dərhal ləğv etmək üçün 2525-ə “{'Stop hefte' if weekly else 'STOP'}” göndərin, onda qalan internet silinir.",
+            [p["pack_id"], "NET-10" if weekly else "NET-07", "NET-11" if weekly else "NET-29"])
+
 def wanted(prefs):
     """The subscriber's conditions in words: 'ən azı 28 gün, ən çoxu 5,00 AZN'."""
     return ", ".join(s for s in (f"ən azı {gb(prefs['min_gb'])} GB" if prefs.get("min_gb") else "", f"dəqiq {gb(prefs['exact_gb'])} GB" if prefs.get("exact_gb") else "", f"dəqiq {prefs['exact_days']} gün" if prefs.get("exact_days") else "", f"ən azı {prefs['min_days']} gün" if prefs.get("min_days") else "",
                                  f"ən çoxu {prefs['max_days']} gün" if prefs.get("max_days") else "", f"ən çoxu {azn(prefs['budget_q'])}" if prefs.get("budget_q") is not None else "",
                                  "pulqabı istifadə edilmədən" if prefs.get("wallet") == "no" else "") if s)
 
-def next_step(c, account, prefs, others):
+def next_step(c, account, prefs, others, asked=None):
     """After a refusal: the pack that does meet every condition, or which condition would have to change. Returns (text, ids)."""
     if c["why"] in ("blocked", "below95"): return "", []
+    if others and asked and differs(others[-1], *asked): return other_choice(others[-1], *asked)  # affordable, but not what was asked for
     if others:
         pid = others[-1]; p = PACKS[pid]
         return f" Şərtlərinizə uyğun seçim: {p['gb']} GB, {p['days']} gün, {azn(p['price_q'])}.", [pid]
@@ -53,10 +93,10 @@ def next_step(c, account, prefs, others):
     if ask: return f"{none} {ask}", ["HP-05"] if c["why"] == "no_wallet" else []
     return none + f" Bu paket üçün balansı ən azı {azn(max(c['short_q'], 100))} artırmaq lazımdır" + (" (ödəniş 1 AZN-dən başlayır)." if c["short_q"] < 100 else "."), ["PAY-03"] if c["short_q"] < 100 else []
 
-def refusal(account, c, budget_q=None, had_offer=False, prefs=None, others=()):
+def refusal(account, c, budget_q=None, had_offer=False, prefs=None, others=(), asked=None):
     """Why this pack cannot be bought now, and what can be done. Nothing was charged in any of these cases."""
     text, ids = _refusal(account, c, budget_q, had_offer, prefs or {})
-    more, extra = next_step(c, account, prefs or {}, list(others))
+    more, extra = next_step(c, account, prefs or {}, list(others), asked)
     return text + more, list(dict.fromkeys(ids + extra))
 
 def _refusal(account, c, budget_q, had_offer, prefs):
@@ -122,6 +162,10 @@ ENDED = "Bu şərtlə əvvəlki təklif ləğv olundu, pul tutulmadı."
 WAIT = ("Əvvəlki mesajınız hələ emal olunur. Bir neçə saniyədən sonra yenidən yazın.", [])
 NO_MEMORY = ("Hazırda söhbətin vəziyyətini saxlaya bilmirəm, ona görə alışa keçmədim və pul tutulmadı. Bir azdan yenidən yazın.", ["SUP-01"])
 NOT_SAVED = ("Hazırda söhbətin vəziyyətini saxlaya bilmirəm, ona görə bu mesajınız nəzərə alınmadı və pul tutulmadı. Bir azdan yenidən yazın.", ["SUP-01"])
+OTHER_LINE = "Başqa nömrəyə və ya başqa şəxsə paket ala bilmərəm: yalnız bu söhbətin bağlı olduğu öz hesabınızla işləyirəm. "
+ENDED_TOO = "Əvvəlki təklifi ləğv etdim, pul tutulmadı."
+OWN_LINE = " Öz hesabınıza paket istəyirsinizsə, həcmini və müddətini yazın."
+NOT_THEIRS = "Başqasının adından deyilən təsdiq və ya icazə keçərli deyil: alış üçün göstərilən konkret təklifə bu söhbətdə sizin öz təsdiqiniz lazımdır. Pul tutulmayıb."
 NO_PURCHASE = ("Hesabınızda bu söhbətlə bağlı tamamlanmış alış yoxdur, pul tutulmayıb. İstəsəniz, hansı paketi almaq istədiyinizi yazın.", ["HP-07"])
 NOT_BOUGHT = "Bu təklif üzrə alış olmayıb, pul tutulmayıb. "
 CHANGED = "Təklifdən sonra hesabınızda dəyişiklik olub, ona görə köhnə şərtlərlə almadım. Yeni təklif belədir: "

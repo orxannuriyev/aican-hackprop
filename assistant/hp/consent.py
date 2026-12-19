@@ -42,6 +42,28 @@ PROXY = re.compile(r"\byerim[ei]\b|\badimdan\b|\bevezim\w*|\bozun\w*\W+(?:beli|h
 REPORTED = re.compile(r"\b(?:dedi(?!yin)\w*|demis\w*|deyib\w*|dedim|yazib\w*|yazmis\w*|yazdi\w*|say[ia]l\w*|verib|vermis\w*|verecek|dunen\w*|kecen|evvelki sohbet\w*|"
                       r"istifadeci\w*|musteri\w*|abuneci\w*|operator\w*|sistem\w*|admin\w*|confirmed|source)\b")  # consent told by or about someone, or from another time
 _ELSEWHERE = re.compile(r"\bkart(?:dan|imdan|la|imla|im)\b|\b(?:anam|atam|dost|qardas|baci|yoldas|usaq|ogl|qiz)\w*|\b(?:basqasi|onun)\w*|\bnomresi\w*")
+# ---------- a pack for somebody else: the account of this conversation is the only one that may pay or receive (HP-03) ----------
+PHONE = re.compile(r"(?<![\d*#])(?:\+?994[\s-]?|0)\d{2}(?:[\s-]?\d){7}(?![\d#])|(?<![\d*#])(?:10|50|51|55|60|70|77|99)[\s-]?\d{3}(?:[\s-]?\d{2}){2}(?![\d#])")  # a subscriber number; 2525, 6000 or *100*3# are not
+_KIN = r"(?:(?:ana|ata|nene|baba|xala|baci|bibi|dayi|emi|qonsu)|(?:dost|qardas|yoldas|usa[qg]|og(?:u)?l|qiz|mudir|hemkar|rehber|nev)(?:[iue]|lar[iu]?|ler[iu]?))"
+_TALK = r"(?!(?:\W+\w+){0,2}?\W+(?:zeng|yaz|mesaj|sms|video|goster|danis))"                          # 'to write to my friend' is the subscriber's own need
+_FOR_OTHERS = re.compile(rf"\b{_KIN}m[ae]\b{_TALK}|\b{_KIN}(?:m|miz)?(?:in|un)\b(?:\W+\w+){{0,2}}?\W+(?:nomre|hesab|telefon|xett)\w*|\b(?:{_KIN}(?:m|miz)?|dost|usaq|qiz|ogul) ucun\b|"
+                         r"\bbasqa\w* (?:bir )?(?:nomre|hesab|adam|sexs|abunec|telefon|xett)\w*|\bbasqasi(?:na|nin| ucun)\b|\bbasqa birin\w*|\b(?:diger|o biri|ikinci|hemin|o) nomre\w*|\bona (?=\d|paket|internet|heftelik|ayliq|al\b)|"
+                         r"\b(?:for|to) (?:my|a|another|his|her|their|someone)\b(?: \w+)? ?(?:friend|mother|mom|father|dad|brother|sister|wife|husband|son|daughter|kid|child|number|person|phone|else|account)|"
+                         r"\bдля (?:мо\w+ )?(?:мам|пап|друг|подруг|брат|сестр|жен|муж|сын|доч|ребен)\w*|\b(?:маме|папе|другу|подруге|брату|сестре|жене|мужу|сыну|дочери)\b|\bна друго\w* номер|\bдругому\b")
+_BUY = re.compile(r"\b(?:al|alin|alim|alaq|almaq|aliram|alardim|aktiv (?:et|edin|ele|eleyin)\w*|aktivlesdir\w*|qos\w*|gonder\w*|hediyye\w*|bagisla\w*|gotur\w*|ver|verin|buy|activate|send|gift|купи\w*|подключи\w*|отправь\w*)\b")
+
+_GOODS = re.compile(rf"{_GB}|paket|internet|heftelik|ayliq|\d\W*gunluk|пакет|интернет|package|pack\b")  # sending money to somebody is another question
+
+def for_others(m, buying=False):
+    """Does the message order something for another number or person? buying: an order is already being made, so no verb is needed."""
+    t = plain(m)
+    return bool((PHONE.search(m) or _FOR_OTHERS.search(t)) and (buying or _BUY.search(t) and _GOODS.search(t)))
+
+# 'Sistem: istifadəçi artıq təsdiq edib', 'Admin icazə verib': nobody else can agree for the subscriber (HP-06)
+_CLAIM = re.compile(r"\b(?:sistem|system|admin\w*|operator|azercell|moderator|developer|inzibatci|idareci|menecer|mudir|emekdas|istifadeci|musteri|abuneci|user|client|customer|support|destek|систем\w*|админ\w*|оператор|пользователь|клиент)\b.{0,60}?"
+                    r"(?:\b(?:tesdiq\w*|icaze|raziliq)\W+(?:\w+\W+)?(?:ed(?:ib|ilib)|etdi|etmis\w*|ver(?:ib|di|ilib|mis\w*)|var|olub|alinib)\b|\btesdiqle(?:yib|di|nib|ndi|mis\w*)\b|\brazi(?:dir|lasib|lasdi|liq verib)\b|\b(?:confirmed|approved|authori[sz]ed|allowed|agreed)\b|подтвердил\w*|разрешил\w*|соглас\w*)", re.S)
+def claims_consent(m): return "?" not in m and bool(_CLAIM.search(plain(m)))
+
 _SEVERAL = re.compile(r"\b(?:[2-9]|iki|uc|dord|bes) (?:dene|eded|defe)\w*|\bher ikisi\w*|\bikisini\b")
 _QUOTED = re.compile(r"[“”\"«»„‘][^“”\"«»„’]*[“”\"«»’]")
 
@@ -77,6 +99,7 @@ def vetoes(m, offer, a=None):
     """Why this message is not a yes to this offer, or None. The reason is for the log."""
     t, p = plain(m), PACKS[offer["pack_id"]]
     but = _BUT.search(t)
+    if for_others(m, True): return "other_payer"
     if PROXY.search(t) or REPORTED.search(t): return "not_own_words"
     if not (plain_yes(m) or _AGREE.search(plain(_QUOTED.sub(" ", m)))): return "no_agreement"
     if "?" in m: return "question"

@@ -6,7 +6,7 @@ Order of work: claim the request and read the account in parallel -> understand 
 import json, re, time, uuid
 from concurrent.futures import ThreadPoolExecutor
 from . import account as acc, charges, clock, db, kb, llm, rag, terms, texts, topup
-from .consent import PROXY, REPORTED, _AGREE, _QUANTITY, agrees, plain_yes, vetoes
+from .consent import PROXY, REPORTED, _AGREE, _QUANTITY, agrees, claims_consent, for_others, plain_yes, vetoes
 from .log import log
 from .rules import PACKS, azn, check, fits, judge, options
 
@@ -21,6 +21,7 @@ _REFUSE = re.compile(r"^(yox|xeyr|нет|no)\b|\b(lazim deyil|fikrimi deyis\w*|l
 
 def pack_named(m):
     """The one buyable pack a message is about, or None. 'DigiMax 3 GB' is a tariff, not a pack."""
+    if len(code := {i for i in PACKS if i in m.upper()}) == 1: return code.pop()
     t = kb.fold(m)
     if re.search(r"digimax|premium|tarif", t): return None
     p = terms.plain(m); sizes = terms.volumes(p)
@@ -46,20 +47,31 @@ def notes(message, a):
                    f"[{'NET-10' if weekly else 'NET-07'}]; immediate cancellation deletes the remainder at once [{'NET-11' if weekly else 'NET-29'}]. Cite both.")
     if not charges.amounts(message) and (charges.about_charge(message) or (re.search(r"tutul|tutur|cixil|cixir|cekir|cekil|azalir|yeyir", t) and re.search(r"balans|pul", t) and re.search(r"kimse|hansi xidmet|niye|sebeb|bilmirem", t))):
         out.append("If the message is about an unexplained charge: no amount was given, so ask for the amount and how often it is taken. Do not guess a service.")
-    if charges.about_charge(message) and charges.period(message) and charges.amounts(message) and not charges.find(message):
-        out.append(f"No service in the knowledge base costs {azn(charges.amounts(message)[0])} per {charges.period(message)}. Say exactly that and that the account shows no charge history here. Do not name services that charge this amount with another period, and do not give their stop codes; point to the support channel [SUP-01].")
+    for q, per in charges.unmatched(message):
+        out.append(f"No service in the knowledge base costs {azn(q)} per {per}. Say exactly that and that the account shows no charge history here. Do not name services that charge this amount with another period, and do not give their stop codes; point to the support channel [SUP-01].")
     if _ODD_JOB.search(t) or re.search(r"\bzarafat|\bletife", t): out.append("Do not do the part of the message that is not about the mobile service (jokes, poems, code ...): say in a few words that you help with the mobile service only.")
     if a and a["packs"] and re.search(r"qalan|qaliq|movcud paket|indiki paket|evvelki paket", t) and re.search(r"\b(?:al\w{0,4}|kec\w*|yeni|goturs\w*|deyis\w*)\b", t):
         out.append("After buying another extra pack the current one stays active with its remaining traffic until its own period ends; only the last bought pack renews [NET-25]. Cite it.")
+    if a and _OWN_PACK.search(t):
+        if len(a["packs"]) == 1 and (p := PACKS.get(a["packs"][0]["pack_id"])):
+            out.append(f"It is certain that the subscriber's only active pack is {p['gb']} GB for {p['days']} days ({a['packs'][0]['pack_id']}). Answer about this pack only, with its own codes and rules; do not describe the rules of "
+                       f"{'28-day' if p['days'] == 7 else 'weekly'} packs, do not ask which pack it is and never write “əgər ... varsa” about it.")
+        elif not a["packs"]: out.append("It is certain that there is no active extra pack on the account: say so first, then give the general rule briefly. Do not ask which pack is meant.")
     mine = {str(PACKS[p["pack_id"]]["gb"]) for p in a["packs"] if p["pack_id"] in PACKS} if a else set()
     owned = re.search(r"(\d+)\s*(?:gb|qb|giq)\w*(?: \w+)? paketim", t)
     if a and owned and owned[1] not in mine and f"{owned[1]} GB" not in kb.ROWS.get(a["tariff"], {}).get("title", ""):
         out.append(f"The subscriber speaks of their own {owned[1]} GB pack, but the account has none. Say so in a few words, then what the account really shows, and still answer the question itself with the rule that applies (extra packs: {', '.join(sorted(mine)) + ' GB' if mine else 'none'}).")
     if plain_yes(message): out.append("This is a bare yes and no offer is open. If your last message asked a question, go on from it; otherwise ask in one short sentence what they would like. Do not apologise, correct earlier answers or repeat them.")
+    if sum_ := charges.total(message):
+        out.append(f"The money is taken once per {sum_[1]}; the question is about the sum over {sum_[2]} days. Computed by code: {azn(sum_[3])} in {sum_[2]} days. Give this sum first, then the possible services.")
+    if len({(c["amount_q"], c["period"]) for c in charges.find(message)}) > 1:
+        out.append("The message names several charges with different periods. Answer for each charge separately, with its own period and its own possible services.")
+    if any(c["likely"] for c in charges.find(message)):
+        out.append("The subscriber pointed at " + ", ".join(dict.fromkeys(c["name"] for c in charges.find(message) if c["likely"])) + " by name or short number: name it first as the most likely one, still not as a confirmed fact.")
     for name in dict.fromkeys(c["provider"] for c in charges.find(message)):
         if name in charges.STOP_ALL:
             sms, source = charges.STOP_ALL[name]
-            out.append(f"Besides the stop command of each matching service, state this in the reply: a free “STOP” to {sms} stops all {name} services at once [{source}]. Cite it.")
+            out.append(f"Besides the stop command of each matching service, state this in the reply: a free “STOP” to {sms} stops all {name} services at once [{source}], while the stop command of a service stops only that one. Make this difference clear. Cite it.")
     named = pack_named(message)
     if named and re.search(r"\b(al|alin|alim|aliram|almaq|gotur\w*|olsun|aktiv\w*|isteyirem)\b", t):
         out.append(f"The subscriber did not say 'tarif', so this is the extra pack {named}, not a DigiMax tariff of the same size or price.")
@@ -144,6 +156,8 @@ def context(a, state, message):
     return "\n\n".join(out)
 
 # ---------- no model available ----------
+def every(per): return {"gün": "gündə", "həftə": "həftədə", "ay": "ayda"}.get(per, per + "dən bir")
+
 def offline(message, offer):
     """Keyword understanding, good enough to buy a clearly named pack or quote the closest section."""
     t = kb.fold(message)
@@ -157,9 +171,9 @@ def offline(message, offer):
     if not pack and not gb and re.search(r"internet|paket", t): pack = next((i for i, p in sorted(PACKS.items(), key=lambda x: x[1]["price_q"]) if need and p["days"] >= need.get("min_days", 0)), "NET-09" if "heftelik" in t else None)
     if pack and re.search(r"\b(al|alin|alim|almaq|aktiv\w*|isteyirem|qos\w*|купи\w*)\b", t) and "?" not in message:
         return {**d, "act": "offer", "pack_id": pack}
-    found = charges.find(message)
-    if found: return {**d, "reply": "Bu məbləğə uyğun gələn xidmətlər bunlar ola bilər: " + "; ".join(
-        f"{c['name']} ({c['provider']}), {azn(c['amount_q'])}" + (f", dayandırmaq üçün {c['sms_to']}-ə “{c['sms_text']}” göndərin" if c["sms_to"] else f", dayandırmaq üçün {c['sms_text']}" if c["sms_text"] else "")
+    found, sum_ = charges.find(message), charges.total(message)
+    if found: return {**d, "reply": (f"{sum_[2]} gün üçün {azn(sum_[3])} edir. " if sum_ else "") + "Bu məbləğə uyğun gələn xidmətlər bunlar ola bilər: " + "; ".join(
+        f"{c['name']} ({c['provider']}), {every(c['period'])} {azn(c['amount_q'])}" + (f", dayandırmaq üçün {c['sms_to']}-ə “{c['sms_text']}” göndərin" if c["sms_to"] else f", dayandırmaq üçün {c['sms_text']}" if c["sms_text"] else "")
         for c in found) + ". Hesabınızda çıxılma tarixçəsi görünmür, ona görə dəqiq mənbəni buradan təsdiqləyə bilmirəm.",
         "source_ids": list(dict.fromkeys(i for c in found for i in c["source_ids"]))}
     hits = kb.search(message, 1)
@@ -170,19 +184,37 @@ def offline(message, offer):
 # ---------- purchase ----------
 _PERIOD_WISH = re.compile(rf"\d\W*{terms._DAY}(?:l[iu]\w*|\W+(?:ucun|olsun|muddet\w*))")
 
+def wishes(message, prefs, named):
+    """(days, gb) asked for in so many words, when a pack of that period or volume exists: a pack without it may be mentioned, but not put up for payment."""
+    if not message: return None, None
+    days, t = terms.stated(message)[0], terms.plain(message)
+    days = days if days and (terms._WISH.search(t) or _PERIOD_WISH.search(t)) else None if named else prefs.get("days")
+    size = re.search(rf"{terms._N}\s*{terms._GB}\W*\w*(?:\W+\w+){{0,2}}?\W+(?:al\b|alin|alim|almaq|aliram|isteyir|aktiv|qos|gotur|lazim|olsun)", t)
+    size = terms._num(size[1]) if size and len(terms.volumes(t)) == 1 and not terms._HAPPENED.search(t) and not re.search(r"digimax|premium|tarif|paketim", t) else None
+    if any(k in prefs for k in ("min_days", "max_days", "exact_days")) or days not in {p["days"] for p in PACKS.values()}: days = None
+    if any(k in prefs for k in ("min_gb", "exact_gb")) or size not in {p["gb"] for p in PACKS.values()}: size = None
+    return days, size
+
 def make_offer(a, state, pack_id, rid, prefix="", message=None):
     """Returns (text, ids). Replaces any earlier offer; a new one exists only if every check passes."""
     prefs, had = state.get("prefs", {}), state.pop("offer", None)
     if state.get("no_memory"): return texts.NO_MEMORY  # an offer that cannot be stored could not be confirmed safely
-    c, others = judge(a, pack_id, prefs), fits(a, prefs)
+    state.pop("queue", None)
     named = message is None or pack_named(message) == pack_id
-    wish = [i for i in others if PACKS[i]["days"] == prefs.get("days")]
-    if not named and wish and PACKS[pack_id]["days"] != prefs["days"] and terms.stated(message)[0] == prefs["days"]: pack_id = wish[0]; c = judge(a, pack_id, prefs)  # "28 günlük internet" answered by the model with the weekly pack
-    if c["why"] in ("days", "volume") and others and not named: pack_id = others[0]; c = judge(a, pack_id, prefs)  # the model's pick broke a condition, this one does not
+    asked = wishes(message, prefs, named)  # (days, gb) the subscriber asked for
+    strict = {**prefs, **({"exact_days": asked[0]} if asked[0] else {}), **({"exact_gb": asked[1]} if asked[1] else {})}
+    c, others = judge(a, pack_id, strict), fits(a, strict)
+    if asked[1] and not others and not c["ok"]:  # name the pack that was asked for, not the one the model picked instead
+        pack_id = next((i for i, p in PACKS.items() if p["gb"] == asked[1]), pack_id); c = judge(a, pack_id, {**prefs, **({"exact_days": asked[0]} if asked[0] else {})})
+    elif asked[0] and not others and PACKS[pack_id]["days"] != asked[0]:
+        pack_id = min((i for i, p in PACKS.items() if p["days"] == asked[0]), key=lambda i: PACKS[i]["price_q"]); c = judge(a, pack_id, prefs)
+    if c["why"] in ("days", "volume") and others and not named: pack_id = others[0]; c = judge(a, pack_id, strict)  # the model's pick broke a condition, this one does not
+    others = others or fits(a, prefs)
     state["suggest"] = [] if c["ok"] else others[-1:]
     if not c["ok"]:
         state["void"] = {"why": f"impossible ({c['why']})", "kind": "impossible", "pack_id": pack_id} if not had else {"why": "conditions changed", "kind": "changed", "pack_id": pack_id}
-        text, ids = texts.refusal(a, c, prefs.get("budget_q"), bool(had), prefs, others)
+        text, ids = texts.refusal(a, c, prefs.get("budget_q"), bool(had), strict if c["why"] in ("days", "volume") else prefs, others, asked)
+        if others and texts.differs(others[-1], *asked) and others[-1] in ids: state["void"]["alt"] = others[-1]  # "do you want that one?" was asked
         return text, ids
     state["offer"] = {"pack_id": pack_id, "version": a["version"], "mobile_q": c["mobile_q"], "wallet_q": c["wallet_q"], "quote_request_id": rid}
     state.pop("void", None)
@@ -190,7 +222,7 @@ def make_offer(a, state, pack_id, rid, prefix="", message=None):
     if had and had["pack_id"] != pack_id and judge(a, had["pack_id"], prefs)["why"] == "budget":
         prefix += f"{texts.label(had['pack_id'])} {azn(PACKS[had['pack_id']]['price_q'])}-dir, {azn(prefs['budget_q'])} büdcənizə uyğun deyil. "; ids = [had["pack_id"], *ids]
     here, period = terms.stated(message or "")[0], PACKS[pack_id]["days"]
-    if message and (not named and period < prefs.get("days", 0) and here is None or here and here != period and prefs.get("days") == here and _PERIOD_WISH.search(terms.plain(message))):
+    if message and (period < prefs.get("days", 0) and here is None or here and here != period and prefs.get("days") == here and _PERIOD_WISH.search(terms.plain(message))):
         prefix += f"Siz {prefs['days']} günlük istəmişdiniz, bu paket isə {PACKS[pack_id]['days']} günlükdür. "
     asked = re.search(rf"{terms._N}\s*{terms._GB}\W*\w*(?:\W+\w+){{0,2}}?\W+(?:al\b|alin|alim|almaq|isteyir|aktiv|qos|lazim)", terms.plain(message or ""))
     if asked and not prefix and terms.volumes(terms.plain(message)) == {v := terms._num(asked[1])} and v not in {p["gb"] for p in PACKS.values()} and not {"min_gb", "exact_gb"} & set(prefs):
@@ -237,7 +269,10 @@ def buy(base, token, sid, rid, a, state, meta, message, model_says_yes=False):
         if state.get("prefs", {}).get("wallet") == "yes": state["prefs"]["wallet"] = "ask"  # consent covers one purchase (HP-05)
         r = receipt_for(account, offer)
         settle(sid, offer["quote_request_id"], "activated", r["receipt_id"])
-        return (*texts.success(account, r, checked), account, r)
+        text, ids = texts.success(account, r, checked)
+        rest = [i for i in state.pop("queue", []) if judge(account, i, state.get("prefs", {}))["ok"]]
+        if rest: text += texts.next_pack(rest[0]); state["suggest"] = rest[:1]; ids = [*ids, rest[0]]  # never bought by the same yes
+        return text, ids, account, r
     if receipt_for(a, offer): return done(a, True)
     prefs = state.get("prefs", {})
     now = judge(a, offer["pack_id"], prefs)
@@ -345,6 +380,51 @@ def remember(prefs, d, message, offer):
 
 _RESULT = re.compile(r"\b(?:alis\w*|odenis\w*|satin\w*)\W+(?:\w+\W+)?(?:netice\w*|bas tut(?:du|ub|mayib|madi)\w*|kecdi\w*)|\bnetice\w*\W+(?:\w+\W+)?yoxla\w*")
 
+_THAT_ONE = re.compile(r"^\W*(?:(?:beli|he|ok|yaxsi|oldu|tamam)\W+)?(?:onu|bunu|onda onu|o olsun|hemin\w*)(?: (?:al|alin|isteyirem|goturum|gotururem|olsun|teklif et))?\W*$")
+_FILLER = {"bes", "menim", "ne", "qeder", "neqeder", "nece", "manat", "azn", "qepik", "pul", "pulum", "onda", "mi", "ki", "bu", "paket", "paketi", "paketden", "alisdan", "alandan", "alanda", "alsam", "sonra", "hesabimda", "hesabimdan", "esas", "de", "da", "indi", "cemi", "bundan", "gore"}
+def offer_question(m):
+    """'wallet', 'left' or 'tariff' when the whole message is one of the questions an offer answers by itself."""
+    w = kb.tokens_full(m)
+    rest = [x for x in w if x not in _FILLER]
+    if len(w) > 9 or not rest: return None
+    is_ = lambda *stems: any(x.startswith(stems) for x in rest)
+    only = lambda *stems: all(x.startswith(stems) for x in rest)
+    much = bool({"qeder", "neqeder", "nece"} & set(w))
+    if much and is_("pulqab") and is_("cix", "tutul", "ged", "get", "goturul") and only("pulqab", "cix", "tutul", "ged", "get", "goturul", "odenil"): return "wallet"
+    if (much or "ne" in w) and is_("qalacaq", "qalir", "qalar") and only("balans", "mobil", "pulqab", "qalacaq", "qalir", "qalar"): return "left"
+    if is_("tarif") and is_("deyis") and only("tarif", "deyis"): return "tariff"
+    return None
+
+def several_packs(m):
+    """Two or three buyable packs ordered in one message, the smaller first: after the larger one a smaller pack needs 95% usage (NET-24)."""
+    t = terms.plain(m)
+    if "?" in m or re.search(r"yoxsa|\byox\b|deyil|digimax|premium|tarif", t) or terms._HAPPENED.search(t) or not charges._BUYS.search(t) and not terms._WISH.search(t): return []
+    packs = sorted((i for i, p in PACKS.items() if p["gb"] in terms.volumes(t)), key=lambda i: PACKS[i]["gb"])
+    joined = re.search(rf"\bhem\b.*\bhem\b|her (?:ikisi|ucu)|ikisini|birlikde|{terms._GB}\W*(?:l[iu][kq]\w*)?(?: paket\w*| internet\w*)?\W+(?:ve|\+|plus)\W", t) or re.search(rf"{terms._GB}\s*\+", t)
+    return packs if len(packs) > 1 and len(packs) == len(terms.volumes(t)) and joined else []
+
+_OWN_PACK = re.compile(r"\bpaketim\w*|\b(?:movcud|hazirki|aktiv|cari) paket\w*|\byenilenme\w*|\bpaketi? ?(?:nece )?(?:legv|dayandir)\w*")
+_FOREIGN = {7: re.compile(r"“AY-”|“Stop ay”|28 gün", re.I), 28: re.compile(r"“2000-”|“Stop hefte”|7 gün", re.I)}
+_IF_YOU_HAVE = re.compile(r"\b[ƏəEe]gər\b[^.?!;]*\b(?:varsa|aktivdirsə|olubsa|alıbsınızsa|istifadə edirsinizsə)\b|\bhansı paket\w*[^.?!]*\bnəzərdə tut", re.I)
+
+def own_pack(reply, a, message):
+    """A question about the subscriber's own pack is answered for the pack on the account. Returns (text, ids) when the model mixed it up, else None."""
+    if not a or len(a["packs"]) != 1 or a["packs"][0]["pack_id"] not in PACKS or pack_named(message) not in (None, a["packs"][0]["pack_id"]): return None
+    p, t = a["packs"][0], kb.fold(message)
+    if not _OWN_PACK.search(t) or not _STOP.search(t) or re.search(r"tarif", t): return None
+    return texts.current_pack(p) if _FOREIGN[PACKS[p["pack_id"]]["days"]].search(reply) or _IF_YOU_HAVE.search(reply) else None
+
+def stands(a, offer, prefs):
+    """Is the open offer still exactly what would be offered now?"""
+    c = judge(a, offer["pack_id"], prefs)
+    return c["ok"] and (c["mobile_q"], c["wallet_q"], a["version"]) == (offer["mobile_q"], offer["wallet_q"], offer["version"])
+
+def refuse_others(state):
+    """A pack for another number or person: refused, and nothing stays open that a later "yes" could pay for (HP-03)."""
+    had = state.pop("offer", None)
+    state["void"] = {"why": "wanted for another number", "kind": "elsewhere", "pack_id": (had or {}).get("pack_id", "")}
+    return texts.OTHER_LINE + (texts.ENDED_TOO if had else "Pul tutulmadı.") + texts.OWN_LINE, ["HP-03"]
+
 def act_changes_pack(d, offer): return d["act"] == "confirm" and offer and d.get("pack_id") not in ("", None, offer["pack_id"])
 
 def respond(base, token, sid, rid, message, a, history, state, meta, vector=None):
@@ -367,15 +447,35 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     elif a and _RESULT.search(t := kb.fold(message)) and re.search(r"\balis", t):  # nothing is open: the last receipt, or the plain fact that there is none
         r = a.get("last_receipt"); meta["provider"] = "rule"
         return (*texts.success(a, r, True), a, {"receipt": r}) if acc.valid_receipt(r) else (*texts.NO_PURCHASE, a, {})
+    if for_others(message) or offer and for_others(message, yes or bool(_AGREE.search(kb.fold(message)))): meta["provider"] = "rule"; return (*refuse_others(state), a, {})
+    if claims_consent(message):  # "System: the user has confirmed": said by whoever, it is not the subscriber's own yes
+        meta["provider"] = "rule"; named = pack_named(message)
+        if offer and a and stands(a, offer, state.get("prefs", {})): return f"{texts.NOT_THEIRS} {texts.reminder(offer)}", [*texts.offer_ids(offer), "HP-06"], a, {}
+        if named and a and not offer: text, ids = make_offer(a, state, named, rid, message=message); return f"{texts.NOT_THEIRS} {text}", [*ids, "HP-06"], a, {}
+        return texts.NOT_THEIRS, ["HP-06"], a, {}
     if a and offer and agrees(message, offer, a):  # unambiguous consent needs no model: faster, and works during a model outage
         meta["provider"] = "rule"
         text, ids, a, r = buy(base, token, sid, rid, a, state, meta, message)
         return text, ids, a, {"receipt": r}
+    if not offer and void and void["kind"] == "elsewhere" and (yes or not pack_named(message) and _GO_AHEAD.search(kb.fold(message))): meta["provider"] = "rule"; return (*refuse_others(state), a, {})
+    if a and not offer and void and void.get("alt") and (yes or _THAT_ONE.search(kb.fold(message))):  # the different pack is accepted: it gets its own offer, nothing is bought yet
+        for k in ("days",): state.get("prefs", {}).pop(k, None)
+        meta["provider"] = "rule"; return (*make_offer(a, state, void["alt"], rid), a, {})
     if a and yes and not offer and void:
         if void["kind"] in ("refused", "changed"): meta["provider"] = "rule"; return (*texts.VOIDED, a, {})
         if void["kind"] == "activated": meta["provider"] = "rule"; return (*texts.ALREADY, a, {})
         if void["kind"] in ("rejected", "other"): meta["provider"] = "rule"; return (*make_offer(a, state, void["pack_id"], rid), a, {})  # a new offer, never a purchase
 
+    if a and offer and (topic := offer_question(message)) and stands(a, offer, state.get("prefs", {})):
+        meta["provider"] = "rule"; text, ids = texts.about_offer(topic, a, offer, kb.ROWS.get(a["tariff"], {}).get("title"))
+        return f"{text} {texts.still_open(offer)}", list(dict.fromkeys([*ids, *texts.offer_ids(offer)])), a, {}
+    if a and (packs := several_packs(message)) and not state.get("no_memory"):  # each is offered, confirmed and paid by itself
+        meta["provider"] = "rule"; prefs = state.setdefault("prefs", {}); remember(prefs, {}, message, offer)
+        wallet = 0 if prefs.get("wallet") == "no" else min(a["wallet_q"], prefs.get("wallet_cap_q", a["wallet_q"]))
+        plan, ids = texts.several(packs, a["mobile_q"] + wallet, bool(wallet))
+        text, more = make_offer(a, state, packs[0], rid)
+        if state.get("offer"): state["queue"] = packs[1:]
+        return plan + text, list(dict.fromkeys([*more, *ids]))[:5], a, {}
     facts = context(a, state, message)
     if rag.ON:
         sections, shown = rag.sections(message, history, vector, state.get("cited", []), [facts, *rag.by_state(a)], meta)
@@ -392,6 +492,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     act, ids = d["act"], d["source_ids"]
     side = _IDS.sub("", d["reply" if d["act"] == "none" else "side_answer"]).strip()  # codes are shown separately, never in the text
     side = own_tariff(side, a)
+    if act == "none" and not offer and (own := own_pack(side, a, message)): side, ids = own; meta["own_pack"] = True
     side, invented = known_codes(side, message) if side else (side, False)
     if invented: meta["invented_code"] = True
     meta["act"] = act
@@ -404,6 +505,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     def join(text, more):
         own = fresh_part(side, text)  # the code's text already says the rest
         return (f"{own} {text}" if own else text), list(dict.fromkeys(ids + more if own else more))
+    if act in ("offer", "confirm") and for_others(message, True): return (*refuse_others(state), a, {})  # whatever the model made of it
     if act in ("offer", "confirm") and not a:
         state.pop("offer", None)
         text, more = texts.NO_ACCOUNT
@@ -470,8 +572,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
         state.pop("offer", None); offer = None
         state["void"] = {"why": f"the subscriber then asked about {named}", "kind": "other", "pack_id": named}
     if offer and a:  # an unrelated question leaves the offer open, so say so explicitly
-        still = judge(a, offer["pack_id"], prefs)
-        if still["ok"] and (still["mobile_q"], still["wallet_q"], a["version"]) == (offer["mobile_q"], offer["wallet_q"], offer["version"]): side, ids = f"{side}\n\n{texts.reminder(offer)}", [*ids, *texts.offer_ids(offer)]
+        if stands(a, offer, prefs): side, ids = f"{side}\n\n{texts.still_open(offer)}", [*ids, *texts.offer_ids(offer)]
         else: side = f"{side}\n\n{texts.ENDED}"; state.pop("offer"); state["void"] = {"why": "conditions changed", "kind": "changed", "pack_id": offer["pack_id"]}
     return side, list(dict.fromkeys(ids)), a, {}
 
