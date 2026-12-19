@@ -5,11 +5,11 @@ only while it is small; "auto" starts searching once the base is longer than KB_
 """
 import os, re
 import httpx
-from . import db, kb, llm
+from . import charges, db, kb, llm
 
 MODE, FULL_MAX = os.getenv("KB_MODE", "hybrid"), int(os.getenv("KB_FULL_MAX", "60000"))
 ON = MODE == "hybrid" or (MODE == "auto" and sum(len(r["text"]) for r in kb.ROWS.values()) > FULL_MAX)
-EMBED_MODEL, DIMS, K = "text-embedding-3-large", 1024, int(os.getenv("KB_TOP_K", "20"))
+EMBED_MODEL, DIMS, K = "text-embedding-3-large", 1024, int(os.getenv("KB_TOP_K", "30"))
 EMBED_S = float(os.getenv("KB_EMBED_S", "1.2"))
 
 # Needed for nearly every turn, so they live in the cached prompt: policy, the buyable packs, the support channel.
@@ -39,6 +39,22 @@ def by_state(a):
     """Sections that matter because of the account, whatever words the subscriber used."""
     return [a["tariff"], *(("LINE-03", "LINE-04") if a["line_status"] != "active" else ()), *(("ROAM-01",) if not a.get("roaming_active") else ())] if a else []
 
+def siblings(found, topics=2):
+    """The rest of the topics the best hits belong to: a section often needs its neighbour (price here, exception there)."""
+    score = {}
+    for n, i in enumerate(found):
+        if i in kb.ROWS and kb.ROWS[i]["scope"] != "policy": score[kb.ROWS[i]["topic"]] = score.get(kb.ROWS[i]["topic"], 0) + 1 / (n + 5)
+    best = sorted(score, key=score.get, reverse=True)[:topics]
+    return [i for t in best for i in [i for i, r in kb.ROWS.items() if r["topic"] == t][:10]]
+
+def by_price(message):
+    """'the 30 manat tariff': sections that state exactly this price."""
+    out = []
+    for q in charges.amounts(message)[:2]:
+        price = re.compile(rf"(?<![\d,.]){q // 100}{f',{q % 100:02d}' if q % 100 else ''} AZN")
+        out += [i for i, r in kb.ROWS.items() if price.search(r["text"])][:8]
+    return out
+
 ORDER = {i: n for n, i in enumerate(kb.ROWS)}
 
 def sections(message, history, vector, cited, also, meta):
@@ -56,6 +72,10 @@ def sections(message, history, vector, cited, also, meta):
         near.sort(key=lambda i: min(abs(ORDER[i] - ORDER[c]) for c in cited[:3] if c in ORDER and kb.ROWS[c]["topic"] == kb.ROWS[i]["topic"]))
         found += near[:10] + list(cited)
     found += [i for t in also for i in _ID.findall(t)]                                                # sections the code refers to
+    parts = [p for p in re.split(r"[;?\n:]|, | və | ve ", message) if len(kb.tokens(p)) > 1]
+    if len(parts) > 1: found += [r["source_id"] for p in parts[:6] for _, r in kb.search(p, 3)]  # several questions in one message
+    found += siblings(found[:K]) + by_price(message)
+    if any(i.startswith("DM-") for i in found): found.append("DM-07")  # where a DigiMax keyword is sent
     ids = [i for i in dict.fromkeys(found) if i in kb.ROWS and i not in ALWAYS]
     meta["sections"] = len(ids)
     return "KNOWLEDGE BASE sections found for this message" + kb.render(ids=ids), {*ids, *ALWAYS}

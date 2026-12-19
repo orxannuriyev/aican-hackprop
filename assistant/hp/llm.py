@@ -3,7 +3,7 @@
 Plain HTTP on purpose: importing the vendor SDKs takes 2.5 s (anthropic) and 1 s (openai),
 which would spend the whole 3 s answer budget on a cold start.
 """
-import json, os, time
+import json, os, re, time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import httpx
 from . import kb
@@ -29,6 +29,11 @@ ORDER = [p.strip() for p in os.getenv("LLM_ORDER", "openai,anthropic").split(","
 HEDGE_S = float(os.getenv("LLM_HEDGE_S", "2.5"))    # start the second provider if the first is this slow
 TOTAL_S = float(os.getenv("LLM_TOTAL_S", "9"))      # then answer without a model
 MAX_TOKENS = 900
+THINK = os.getenv("LLM_THINK_EFFORT", "low")        # reasoning effort for messages that need arithmetic or a comparison; "none" switches it off
+THINK_ALL = os.getenv("LLM_THINK_ALL", "0") == "1"
+_HARD = re.compile(r"ucuz|serfeli|ferqi?\b|topla|\bcemi|hesabla|muqayise|\bcatar|\byeter|en (?:cox|az|boyuk|kicik)|(?:nece|ne qeder) (?:ed|olar|cix)|basa gel|(?:gunde|ayda|hefte\w*) (?:texminen )?\d|nece (?:gb|mb|deqiqe|manat|gun)|\bdefe|mutleq|variant|sert|дешевл|выгодн|cheap")
+
+def hard(message): return THINK != "none" and (THINK_ALL or bool(_HARD.search(kb.fold(message))))
 
 _http = httpx.Client(timeout=httpx.Timeout(TOTAL_S, connect=3),
                      limits=httpx.Limits(max_keepalive_connections=20, keepalive_expiry=240))
@@ -68,7 +73,7 @@ def _openai(system, history, message, context, model, schema, max_tokens=MAX_TOK
     for t in history: items += [{"role": "user", "content": t["u"]}, {"role": "assistant", "content": t["a"]}]
     items.append({"role": "user", "content": message})
     if context: items.append({"role": "developer", "content": context})
-    body = {"model": model, "input": items, "max_output_tokens": max_tokens, "reasoning": {"effort": "none"},
+    body = {"model": model, "input": items, "max_output_tokens": max_tokens + (1600 if schema and hard(message) else 0), "reasoning": {"effort": THINK if schema and hard(message) else "none"},
             "store": False, "prompt_cache_options": {"mode": "explicit"}}
     if schema: body["text"] = {"format": {"type": "json_schema", "name": "turn", "strict": True, "schema": schema}}
     d = _post("https://api.openai.com/v1/responses", {"Authorization": "Bearer " + os.environ.get("OPENAI_API_KEY", "")}, body)
@@ -101,6 +106,7 @@ def decide(history, message, context, system=SYSTEM):
     Returns (decision or None, meta). None means no model answered in time.
     """
     start, pending, errors = time.monotonic(), {}, {}
+    hedge = HEDGE_S + (1.5 if hard(message) else 0)
     queue = [*ORDER, ORDER[0]]  # the last entry is one retry, used only if everything before it failed
     def launch():
         p = queue.pop(0)
@@ -110,7 +116,7 @@ def decide(history, message, context, system=SYSTEM):
         spent = time.monotonic() - start
         if spent >= TOTAL_S: break
         may_hedge = len(queue) > 1
-        done, _ = wait(pending, timeout=max(HEDGE_S - spent, 0) if may_hedge else TOTAL_S - spent, return_when=FIRST_COMPLETED)
+        done, _ = wait(pending, timeout=max(hedge - spent, 0) if may_hedge else TOTAL_S - spent, return_when=FIRST_COMPLETED)
         for f in done:
             p = pending.pop(f)
             try: d, meta = f.result()
