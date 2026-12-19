@@ -65,14 +65,13 @@
     <div class="log" id="log" role="log" aria-live="polite" tabindex="0"></div>
     <div class="next" id="next"></div>
     <form class="composer" id="form">
-      <button type="button" id="open-quick" aria-label="Sürətli əməliyyatlar" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M13.500 2.500 5 13.500h6l-1 8 8.500-11h-6z" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></svg></button>
+      <button type="button" id="open-quick" aria-label="Sürətli əməliyyatlar" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M13.500 2.500 5 13.500h6l-1 8 8.500-11h-6z" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></svg><span>Əməliyyatlar</span></button>
       <label class="sr" for="text">Mesajınız</label>
       <textarea id="text" rows="1" maxlength="2000" placeholder="Sualınızı yazın" enterkeyhint="send" autocomplete="off"></textarea>
       <button type="button" id="mic" aria-label="Səslə yaz" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <button id="send" aria-label="Göndər"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </form>
   </main>
-  <aside class="side" aria-labelledby="side-title"><h2 id="side-title">Sürətli əməliyyatlar</h2><div class="quick"></div></aside>
 </div>
 
 <dialog id="quick" class="sheet" aria-labelledby="quick-title">
@@ -119,7 +118,7 @@
     <div class="row"><button value="cancel" formnovalidate class="quiet">Bağla</button><button value="go" class="solid">Mənbəyini tap</button></div>
   </form>
 </dialog>
-<script src="/assets/i18n.js?v=1"></script>
+<script src="/assets/i18n.js?v=2"></script>
 <script src="/assets/app.js?v=15"></script>
 </body>
 </html>

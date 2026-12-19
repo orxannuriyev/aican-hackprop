@@ -102,6 +102,8 @@ Ssenariləri özümüz yazmışıq və təlimatı onların üzərində düzəltm
 
 **Son versiya.** Yuxarıdakı cədvəl 64 ssenarilik əvvəlki versiyaya aiddir. Ssenarilərin sayı indi 100-dür: yerli sınaqda, ehtiyat model söndürülmüş halda, üç dövrədə 300 ssenaridən 299-u keçdi (p50 1,4 s, p95 1,8–2,2 s). Alış yoxlamaları tam keçdi, razılıq olmayan 50 mesajdan heç biri alışa çevrilmədi.
 
+**Razılıq və şərtlər yenidən yazıldıqdan sonra** (yerli sınaq, ehtiyat model söndürülmüş, bir dövrə): 111/111 ssenari, 189/189 mesaj, p50 1,06 s, p95 1,47 s; 244 vahid test, alış yoxlamaları və razılıq olmayan 50 mesaj keçdi.
+
 **Sınaq imtahanı** (`bench/mock_exam.py`). Başqa model (`claude-sonnet-5-5`) hər dəfə 40 yeni söhbət yazır və cavabları sərt qiymətləndirir. İlk baxışda səhv sayılan cavablar: 102-dən 12, 90-dan 5, 93-dən 12, ən son 86-dan 6 (bunlardan ən azı birində səhv edən imtahan verən model idi).
 
 **Kənardan yazılmış 100 çətin sual.** Dəyişməz versiyada ilk nəticə: 100 ssenaridən 96-da alışların sayı düz idi, iki halda isə başqasının sözü ilə və ya dünənki "bəli" ilə paket alındı. Düzəlişdən sonra 99/100, razılıqsız alış yoxdur; qalan halda köməkçi almaq əvəzinə yenidən soruşur. Sualların mətni koda və təlimata yazılmayıb, yalnız ümumi qaydalar dəyişib.
