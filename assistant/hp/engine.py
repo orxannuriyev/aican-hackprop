@@ -227,8 +227,9 @@ def make_offer(a, state, pack_id, rid, prefix="", message=None):
     state["suggest"] = [] if c["ok"] else others[-1:]
     if not c["ok"]:
         state["void"] = {"why": f"impossible ({c['why']})", "kind": "impossible", "pack_id": pack_id} if not had else {"why": "conditions changed", "kind": "changed", "pack_id": pack_id}
+        state["void"]["cause"] = c["why"]
         text, ids = texts.refusal(a, c, prefs.get("budget_q"), bool(had), strict if c["why"] in ("days", "volume") else prefs, others, asked)
-        if others and texts.differs(others[-1], *asked) and others[-1] in ids: state["void"]["alt"] = others[-1]  # "do you want that one?" was asked
+        if others and others[-1] in ids and others[-1] != pack_id: state["void"]["alt"] = others[-1]  # the pack named instead: a yes to it gets that pack its own offer
         return text, ids
     state["offer"] = {"pack_id": pack_id, "version": a["version"], "mobile_q": c["mobile_q"], "wallet_q": c["wallet_q"], "quote_request_id": rid}
     state.pop("void", None)
@@ -390,7 +391,7 @@ def remember(prefs, d, message, offer):
         if wallet != "ask": prefs["wallet"] = wallet
         if wallet == "yes" and re.search(r"limit|hamisi|ne qeder lazim", t) and not terms.floors(message):
             for k in ("wallet_cap_q", "wallet_floor_q"): prefs.pop(k, None)
-    if _LIFTED.search(t) and cap is None and not terms.floors(message): prefs.pop("wallet_cap_q", None)  # "no limit any more" lifts the limit on the wallet as well
+    if _LIFTED.search(t) and not _THIS_ONE.search(t) and cap is None and not terms.floors(message): prefs.pop("wallet_cap_q", None)  # "no limit any more" lifts the limit on the wallet as well
     own = terms._without_wallet(t)  # the wallet limit and the total budget are two independent conditions: neither may replace the other
     if said is None and offer and (q := terms.counter_price(message, PACKS[offer["pack_id"]]["price_q"])) is not None: said = "set", q
     op, q = d.get("budget_op", "keep"), d.get("budget_azn")
@@ -419,9 +420,9 @@ def offer_question(m):
 def several_packs(m):
     """Two or three buyable packs ordered in one message, the smaller first: after the larger one a smaller pack needs 95% usage (NET-24)."""
     t = terms.plain(m)
-    if "?" in m or re.search(r"yoxsa|\byox\b|deyil|digimax|premium|tarif", t) or terms._HAPPENED.search(t) or not charges._BUYS.search(t) and not terms._WISH.search(t): return []
+    if "?" in m or re.search(r"yoxsa|\byox\b|deyil|digimax|premium|tarif", t) or terms._HAPPENED.search(t) or not charges._BUYS.search(t) and not terms._WISH.search(t) and not re.search(r"\bbes(?:dir| edir)?\b|\bkifayet\w*", t): return []
     packs = sorted((i for i, p in PACKS.items() if p["gb"] in terms.volumes(t)), key=lambda i: PACKS[i]["gb"])
-    joined = re.search(rf"\bhem\b.*\bhem\b|her (?:ikisi|ucu)|ikisini|birlikde|{terms._GB}\W*(?:l[iu][kq]\w*)?(?: paket\w*| internet\w*)?\W+(?:ve|\+|plus)\W", t) or re.search(rf"{terms._GB}\s*\+", t)
+    joined = re.search(rf"\bhem\b.*\bhem\b|her (?:ikisi|ucu)|ikisini|birlikde|{terms._GB}\W*(?:l[iu][kq]\w*)?(?:\W+(?:\d+ gunluk|heftelik|ayliq))?(?: paket\w*| internet\w*)?\W+(?:ve|\+|plus|sonra)\W", t) or re.search(rf"{terms._GB}\s*\+", t)
     return packs if len(packs) > 1 and len(packs) == len(terms.volumes(t)) and joined else []
 
 _OWN_PACK = re.compile(r"\bpaketim\w*|\b(?:movcud|hazirki|aktiv|cari) paket\w*|\byenilenme\w*|\bpaketi? ?(?:nece )?(?:legv|dayandir)\w*")
@@ -544,8 +545,19 @@ def cover(days):
 
 def act_changes_pack(d, offer): return d["act"] == "confirm" and offer and d.get("pack_id") not in ("", None, offer["pack_id"])
 
+_THIS_ONE = re.compile(r"\b(?:bu|o|hemin|son|sonuncu)\W+(?:\w+\W+)?(?:sert|limit|mehdudiyyet)\w*\W+(?:\w+\W+)?(?:unut|legv|sil\b|sifirla|gotur|qaldir)|\bforget (?:that|this|it)\b|забудь (?:это|об этом|про это)")
+_CAUSE = {"wallet_floor": ("wallet_floor_q",), "mobile_floor": ("mobile_floor_q",), "total_floor": ("total_floor_q",), "no_wallet": ("wallet",), "wallet_cap": ("wallet_cap_q",),
+          "budget": ("budget_q",), "days": ("min_days", "max_days", "exact_days", "days"), "volume": ("min_gb", "exact_gb")}
+def forget_one(state, message):
+    """'Forget this condition' right after a refusal means the condition the refusal named, not every condition."""
+    if not _THIS_ONE.search(terms.plain(message)): return
+    prefs, cause = state.get("prefs", {}), (state.get("void") or {}).get("cause")
+    held = [keys for keys in _CAUSE.values() if any(prefs.get(k) is not None and (k != "wallet" or prefs[k] == "no") for k in keys)]
+    for k in _CAUSE.get(cause) or (held[0] if len(held) == 1 else ()): prefs.pop(k, None)  # no refusal before it: the only condition there is
+
 def respond(base, token, sid, rid, message, a, history, state, meta, vector=None):
     """Returns (reply, ids, account, extras) and updates state in place."""
+    forget_one(state, message)
     offer, void = state.get("offer"), state.get("void")
     yes = plain_yes(message)
     if yes and state.get("no_memory"): meta["provider"] = "rule"; return (*texts.NO_MEMORY, a, {})  # there may be an offer, but it cannot be read

@@ -172,6 +172,31 @@ class LiftedLimit(unittest.TestCase):
 cases(LiftedLimit, "is_not_a_yes", ["yaxşı, limit yoxdur, al", "Bəli, büdcə vacib deyil, al", "Olar, nə qədər olsa al", "hə, limiti götür, aktiv et"],
       lambda self, m: [(lambda w: (w.say(m), self.assertEqual((w.bought, w.posts), (0, []), m)))(offered(fx)) for fx in ("split", "standard")])
 
+class PlanWordings(unittest.TestCase):
+    """The plan of two packs is recognised however the period is placed, and "do not activate yet" from an earlier turn still holds."""
+    def test_held_plan_is_a_plan_and_no_offer(self):
+        for m in ("Fikrimi dəyişdim: 35 gün bəsdir, 3 GB 28 günlük və 2 GB 7 günlük", "Fikrimi dəyişdim, 35 gün olsun: 28 günlük 3 GB və 7 günlük 2 GB.", "3 GB-lıq 28 günlük və 2 GB-lıq həftəlik paket istəyirəm"):
+            w = World("standard", decision(reply="Oldu.")); w.say("Hələ heç nə aktiv etmə, sadəcə plan qururam"); d = w.say(m)
+            self.assertIsNone(d["offer"], m); self.assertEqual((w.bought, w.posts), (0, []), m); self.assertIn("13,00 AZN", d["reply"], m)
+cases(PlanWordings, "one_pack_or_a_question_is_no_plan", ["3 GB al", "3 GB və 6 GB fərqi nədir?", "2 GB həftəlik paket bəsdir", "3 GB paketim var, sonra 6 GB aldım"], lambda self, m: self.assertEqual(engine.several_packs(m), [], m))
+
+class ForgetThisOne(unittest.TestCase):
+    """split (6 + 5): "1 manat must stay on the mobile balance" makes the 3 GB pack impossible; "forget this condition" lifts that one condition only."""
+    def talk(self):
+        w = World("split", decision("offer", "NET-01")); w.say("Pulqabımdan ən çoxu 4 manat götür"); w.say("3 GB al"); d = w.say("mobil balansımda 1 manat qalsın"); return w, d
+    def test_the_refusal_names_the_condition_and_a_yes_gets_the_named_pack_an_offer_of_its_own(self):
+        w, d = self.talk(); self.assertIsNone(d["offer"]); self.assertIn("ən azı 1,00 AZN", d["reply"]); d = w.say("Bəli")
+        self.assertEqual((w.bought, w.posts, picked(d)), (0, [], "NET-09")); self.assertIn("yeni təklifdir", d["reply"])
+    def test_forgetting_it_buys_nothing_keeps_the_other_condition_and_offers_the_pack_again(self):
+        for m in ("yaxşı, bu şərti unut, 3 GB al", "bu şərti ləğv et", "o limiti götür, 3 GB al"):
+            w, _ = self.talk(); d = w.say(m)
+            self.assertEqual((w.bought, w.posts, picked(d)), (0, [], "NET-01"), m); self.assertEqual((w.state["prefs"].get("mobile_floor_q"), w.state["prefs"].get("wallet_cap_q")), (None, 400), m)
+            w.say("Bəli"); self.assertEqual((w.bought, w.a["mobile_q"], w.a["wallet_q"]), (1, 0, 200), m)
+    def test_without_a_refusal_before_it_the_only_condition_goes_and_one_of_two_stays(self):
+        w = World("split", decision()); w.say("Pulqabımda ən azı 3 manat qalsın"); w.say("bu şərti unut"); self.assertIsNone(w.state["prefs"].get("wallet_floor_q"))
+        w = World("split", decision()); w.say("Pulqabımda ən azı 3 manat qalsın"); w.say("Büdcəm 10 manatdır"); w.say("bu şərti unut")
+        self.assertEqual((w.state["prefs"].get("wallet_floor_q"), w.state["prefs"].get("budget_q")), (300, 1000))  # which one is not said: nothing is guessed
+
 class PublicCases(unittest.TestCase):
     def test_p06_a_yes_after_the_refused_wallet_does_not_revive_the_offer(self):
         for model in (decision("offer", "NET-01", wallet="no"), decision("confirm", "NET-01"), decision("decline")):  # whatever the model makes of the middle message
