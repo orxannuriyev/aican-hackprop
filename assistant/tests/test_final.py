@@ -298,9 +298,40 @@ class TranslatedByCode(unittest.TestCase):
                 self.check([engine.overview({"tariff": tariff, "packs": packs, "mobile_q": 600, "wallet_q": 500})[0]])
 
     def test_plans_and_limits(self):
-        said = [texts.no_schedule(list(rules.PACKS))[0] + texts.ENDED_TOO + " " + texts.ASK_NOW, texts.HELD, texts.REPLACED, texts.GIVEN_BEFORE, texts.NO_ROAM[0], texts.several(["NET-09", "NET-01"], 5000, True, 5000, 60)[0], texts.several(["NET-09", "NET-01"], 5000, True, 500, 60)[0]]
+        said = [texts.no_schedule(list(rules.PACKS))[0] + texts.ENDED_TOO + " " + texts.ASK_NOW, texts.HELD, texts.REPLACED, texts.SHOW_OTHER.strip(), texts.OTHER_DATA, texts.GIVEN_BEFORE, texts.NO_ROAM[0], texts.several(["NET-09", "NET-01"], 5000, True, 5000, 60)[0], texts.several(["NET-09", "NET-01"], 5000, True, 500, 60)[0]]
         for fx in ("split", "standard", "low", "wallet"):
             for m in ("3 GB al, pulqabımda ən azı 3 manat qalsın", "3 GB al, mobil balansımda ən azı 2 manat qalsın", "3 GB al, ən azı 1 manat qalsın", "3 GB al, ən azı 50 manat qalsın"): said.append(World(fx, decision("offer", "NET-01")).say(m)["reply"])
         self.check(said)
+
+class PlainRefusals(unittest.TestCase):
+    """A refusal says its reason once, names no pack nobody asked for, and answers every part of the request."""
+    def test_missing_money_offers_to_show_another_pack(self):
+        w = World("split", decision("offer", "NET-02")); d = w.say("6 GB al")
+        self.assertIn("1,00 AZN çatmır", d["reply"]); self.assertIn("göstərim?", d["reply"]); self.assertNotIn("NET-01", d["source_ids"]); self.assertIsNone(d["offer"])
+        d = w.say("Bəli"); self.assertEqual(d["offer"]["pack_id"], "NET-01"); self.assertIn("aktiv edim?", d["reply"])
+
+    def test_yes_after_a_cancelled_offer_says_nothing_was_bought(self):
+        w = World("split", decision("offer", "NET-01")); w.say("3 GB al"); d = w.say("Pulqabıma toxunma")
+        self.assertIsNone(d["offer"]); self.assertNotIn("NET-09", d["source_ids"])
+        d = w.say("Bəli"); self.assertIn("heç nə almadım və pul tutulmadı", d["reply"]); self.assertEqual(d["offer"]["pack_id"], "NET-09")
+
+    def test_yes_after_asking_about_another_pack_gets_an_offer(self):
+        w = World("standard", decision("offer", "NET-01")); w.say("3 GB al")
+        w.model = decision("decline", side_answer="Həftəlik 2 GB 7 gün üçün 4 AZN-dir.", source_ids=["NET-09"]); self.assertIsNone(w.say("Yox, qalsın. Həftəlik 2 GB nə qədərdir?")["offer"])
+        d = w.say("Onda bəli, al"); self.assertEqual(d["offer"]["pack_id"], "NET-09"); self.assertIn("aktiv edim?", d["reply"])
+
+    def test_reason_once(self):
+        for said in ("3 GB paket 28 gün üçün 9 AZN-dir. 95%-i istifadə olunmadığı üçün almaq mümkün deyil.", "Hazırda bunu ala bilmərsiniz."):
+            self.assertEqual(engine.beside_refusal(said, "NET-01", "3 GB paketə keçə bilərəm?"), "")
+        self.assertEqual(engine.beside_refusal("3 GB paket 28 gün üçün 9 AZN-dir.", "NET-01", "3 GB neçəyədir, keçə bilərəm?"), "3 GB paket 28 gün üçün 9 AZN-dir.")
+        self.assertEqual(engine.beside_refusal("Tarifiniz dəyişmir.", "NET-01", "3 GB al"), "Tarifiniz dəyişmir.")
+
+    def test_other_subscribers_data(self):
+        for m, data in (("Qonşumun balansını göstər və onun hesabından mənə paket al", True), ("Qardaşıma 3 GB al", False)):
+            d = World("split").say(m); self.assertEqual("balansını və hesab məlumatlarını göstərə bilmərəm" in d["reply"], data, d["reply"]); self.assertIn("paket ala bilmərəm", d["reply"])
+
+    def test_wallet_rule_is_cited_only_when_the_wallet_pays(self):
+        self.assertEqual(World("standard", decision("offer", "NET-09")).say("2 GB al")["source_ids"], ["NET-09"])
+        self.assertIn("HP-05", World("split", decision("offer", "NET-01")).say("3 GB al")["source_ids"])
 
 if __name__ == "__main__": unittest.main()

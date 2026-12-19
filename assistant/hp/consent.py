@@ -49,7 +49,7 @@ PHONE = re.compile(r"(?<![\d*#])(?:\+?994[\s-]?|0)\d{2}(?:[\s-]?\d){7}(?![\d#])|
 _KIN = r"(?:(?:ana|ata|nene|baba|xala|baci|bibi|dayi|emi|qonsu)|(?:dost|qardas|yoldas|usa[qg]|og(?:u)?l|qiz|mudir|hemkar|rehber|nev)(?:[iue]|lar[iu]?|ler[iu]?))"
 _TALK = r"(?!(?:\W+\w+){0,2}?\W+(?:zeng|yaz|mesaj|sms|video|goster|danis))"                          # 'to write to my friend' is the subscriber's own need
 _FOR_OTHERS = re.compile(rf"\b{_KIN}m[ae]\b{_TALK}|\b{_KIN}(?:m|miz)?(?:in|un)\b(?:\W+\w+){{0,2}}?\W+(?:nomre|hesab|telefon|xett)\w*|\b(?:{_KIN}(?:m|miz)?|dost|usaq|qiz|ogul) ucun\b|"
-                         r"\bbasqa\w* (?:bir )?(?:nomre|hesab|adam|sexs|abunec|telefon|xett)\w*|\bbasqasi(?:na|nin| ucun)\b|\bbasqa birin\w*|\b(?:diger|o biri|ikinci|hemin|o) nomre\w*|\bona (?=\d|paket|internet|heftelik|ayliq|al\b)|"
+                         r"\bonun (?:nomre|hesab|xett)\w*|\bbasqa\w* (?:bir )?(?:nomre|hesab|adam|sexs|abunec|telefon|xett)\w*|\bbasqasi(?:na|nin| ucun)\b|\bbasqa birin\w*|\b(?:diger|o biri|ikinci|hemin|o) nomre\w*|\bona (?=\d|paket|internet|heftelik|ayliq|al\b)|"
                          r"\b(?:for|to) (?:my|a|another|his|her|their|someone)\b(?: \w+)? ?(?:friend|mother|mom|father|dad|brother|sister|wife|husband|son|daughter|kid|child|number|person|phone|else|account)|"
                          r"\bдля (?:мо\w+ )?(?:мам|пап|друг|подруг|брат|сестр|жен|муж|сын|доч|ребен)\w*|\b(?:маме|папе|другу|подруге|брату|сестре|жене|мужу|сыну|дочери)\b|\bна друго\w* номер|\bдругому\b")
 _BUY = re.compile(r"\b(?:al|alin|alim|alaq|almaq|aliram|alardim|aktiv (?:et|edin|ele|eleyin)\w*|aktivlesdir\w*|qos\w*|gonder\w*|hediyye\w*|bagisla\w*|gotur\w*|ver|verin|buy|activate|send|gift|купи\w*|подключи\w*|отправь\w*)\b")

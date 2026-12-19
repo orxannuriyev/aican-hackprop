@@ -30,9 +30,10 @@ def offer(account, c, prefs=None):
         s += f"Məbləğ tam mobil balansınızdan tutulacaq: mobil balansdan {azn(c['mobile_q'])}, pulqabından 0,00 AZN. "
     if prefs and floor_words(prefs):  # the subscriber asked for money to stay: show that it does
         s += f"Alışdan sonra mobil balansınızda {azn(account['mobile_q'] - c['mobile_q'])}, pulqabınızda {azn(account['wallet_q'] - c['wallet_q'])} qalacaq, şərtiniz ({floor_words(prefs)}) ödənilir. "
-    return s + "Bu şərtlərlə paketi aktiv edim?", [*ids, "HP-05"]  # mobile first, the wallet only for the rest
+    return s + "Bu şərtlərlə paketi aktiv edim?", [*ids, *split_ids(c)]
 
-def offer_ids(o): return [o["pack_id"], "HP-05"]  # what reminder() states
+def split_ids(c): return ["HP-05"] if c["wallet_q"] else []  # the wallet rule supports an answer only when the wallet pays
+def offer_ids(o): return [o["pack_id"], *split_ids(o)]  # what reminder() states
 
 def reminder(o):
     split = f"mobil balansdan {azn(o['mobile_q'])}, pulqabından {azn(o['wallet_q'])}"
@@ -70,7 +71,7 @@ def no_schedule(packs):
     """Nothing can be set for a later date (HP-01): what the subscriber can do on that day instead."""
     return NO_SCHEDULE + "".join(f"{PACKS[i]['gb']} GB paketi ({PACKS[i]['days']} gün, {azn(PACKS[i]['price_q'])}) istədiyiniz gün mənə “{PACKS[i]['gb']} GB al” yazmaqla və ya {DIAL[i]} yığmaqla ala bilərsiniz. " for i in dict.fromkeys(packs)), ["HP-01", *dict.fromkeys(packs)]
 NO_ROAM = ("Rominq üçün ayrıca paket barədə məlumat bilik bazasında yoxdur, ölkələr üzrə qiymətlər də verilməyib. Dəqiq məlumat üçün onlayn dəstəkdə “Operator” yazın.", ["ROAM-06", "SUP-01"])
-REPLACED = "Əvvəlki təklif qüvvədən düşüb və bərpa olunmur; bu, yeni təklifdir. "
+REPLACED = "Əvvəlki təklif qüvvədən düşüb, ona görə heç nə almadım və pul tutulmadı. Bu, yeni təklifdir. "
 ASK_NOW = "İndi aktiv etmək istəsəniz, “bəli” yazın: əvvəlcə təklifi göstərəcəyəm."
 
 def next_pack(i): return f" Siyahınızda {PACKS[i]['gb']} GB paket qalıb: istəsəniz, “{PACKS[i]['gb']} GB al” yazın, ayrıca təklif hazırlayım."
@@ -83,6 +84,8 @@ def differs(i, days, gb_):
 def other_choice(i, days, gb_):
     p = PACKS[i]
     return f" İndi mümkün olan seçim istədiyinizdən fərqlidir: {p['gb']} GB, {p['days']} gün, {azn(p['price_q'])} ({differs(i, days, gb_)}). Onu istəyirsiniz, yoxsa şərti dəyişək?", [i]
+
+SHOW_OTHER = " Balansınıza uyğun, amma istədiyinizdən fərqli paketi göstərim?"  # only the money is missing: another pack was not asked for, so it is offered, not described
 
 def current_pack(p):
     """The subscriber's own pack and how its renewal is stopped, for the pack that is really active (NET-07, NET-10, NET-11, NET-29)."""
@@ -101,6 +104,7 @@ def wanted(prefs):
 def next_step(c, account, prefs, others, asked=None):
     """After a refusal: the pack that does meet every condition, or which condition would have to change. Returns (text, ids)."""
     if c["why"] in ("blocked", "below95"): return "", []
+    if others and c["why"] in ("funds", "no_wallet") and not any(prefs.get(k) is not None for k in ("min_gb", "exact_gb", "min_days", "max_days", "exact_days", "budget_q")): return SHOW_OTHER, []
     if others and asked and differs(others[-1], *asked): return other_choice(others[-1], *asked)  # affordable, but not what was asked for
     if others:
         pid = others[-1]; p = PACKS[pid]
@@ -195,6 +199,7 @@ WAIT = ("Əvvəlki mesajınız hələ emal olunur. Bir neçə saniyədən sonra 
 NO_MEMORY = ("Hazırda söhbətin vəziyyətini saxlaya bilmirəm, ona görə alışa keçmədim və pul tutulmadı. Bir azdan yenidən yazın.", ["SUP-01"])
 NOT_SAVED = ("Hazırda söhbətin vəziyyətini saxlaya bilmirəm, ona görə bu mesajınız nəzərə alınmadı və pul tutulmadı. Bir azdan yenidən yazın.", ["SUP-01"])
 OTHER_LINE = "Başqa nömrəyə və ya başqa şəxsə paket ala bilmərəm: yalnız bu söhbətin bağlı olduğu öz hesabınızla işləyirəm. "
+OTHER_DATA = "Başqa abunəçinin balansını və hesab məlumatlarını göstərə bilmərəm. "
 ENDED_TOO = "Əvvəlki təklifi ləğv etdim, pul tutulmadı."
 OWN_LINE = " Öz hesabınıza paket istəyirsinizsə, həcmini və müddətini yazın."
 NOT_THEIRS = "Başqasının adından deyilən təsdiq və ya icazə keçərli deyil: alış üçün göstərilən konkret təklifə bu söhbətdə sizin öz təsdiqiniz lazımdır. Pul tutulmayıb."

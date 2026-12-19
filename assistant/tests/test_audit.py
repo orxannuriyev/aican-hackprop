@@ -198,7 +198,7 @@ class Accounts(unittest.TestCase):
     def test_exact_400(self): self.assertEqual(self.ask("exact", "NET-09", "2 GB al")[1]["offer"]["wallet_q"], 0)
     def test_blocked(self): w, d = self.ask("blocked", "NET-01", "3 GB al"); self.assertIsNone(d["offer"]); w.say("Bəli"); self.assertEqual(w.posts, [])
     def test_wallet_only(self): d = self.ask("wallet", "NET-02", "6 GB al")[1]; self.assertEqual((d["offer"]["mobile_q"], d["offer"]["wallet_q"]), (0, 1200))
-    def test_short_by_one(self): d = self.ask("split", "NET-02", "6 GB al")[1]; self.assertIn("1,00 AZN çatmır", d["reply"]); self.assertEqual(d["suggest"], ["NET-01"]); self.assertIn("NET-01", d["source_ids"])
+    def test_short_by_one(self): d = self.ask("split", "NET-02", "6 GB al")[1]; self.assertIn("1,00 AZN çatmır", d["reply"]); self.assertEqual(d["suggest"], ["NET-01"]); self.assertEqual(d["source_ids"], ["NET-02", "HP-05"])
     def test_alternative_respects_every_condition(self):
         w = World("split", decision("offer", "NET-02")); d = w.say("Ən azı 28 gün, pulqabıma toxunma, 6 GB al"); self.assertEqual(d["suggest"], []); self.assertIn("yoxdur", d["reply"])
 GOOD = {"account_id": "a", "version": 1, "tariff": "DM-05", "line_status": "active", "roaming_active": True, "mobile_q": 600, "wallet_q": 500, "packs": [], "last_receipt": None}
@@ -248,7 +248,7 @@ cases(Failures, "no_model", [("split", "28 günlük 3 GB al", "NET-01"), ("stand
 # ---------------------------------------------------------------- sources, charges, privacy, wording
 class Sources(unittest.TestCase):
     def test_every_amount_in_our_own_texts_is_covered(self):
-        """Whatever code writes about a pack cites that pack; whatever it writes about the split cites HP-05."""
+        """Whatever code writes about a pack cites that pack; a split that uses the wallet cites HP-05."""
         for fx in ACCOUNTS:
             for pack in rules.PACKS:
                 for said in ("", "pulqabıma toxunma, ", "ən çoxu 3 manat, "):
@@ -256,7 +256,7 @@ class Sources(unittest.TestCase):
                     self.assertLessEqual(len(ids), 5); self.assertLessEqual(set(ids), set(kb.ROWS))
                     for i, p in rules.PACKS.items():
                         if f"{p['gb']} GB" in text and rules.azn(p["price_q"]) in text: self.assertIn(i, ids, text)
-                    if "tutulacaq" in text: self.assertIn("HP-05", ids)
+                    if "tutulacaq" in text: self.assertEqual("HP-05" in ids, "pulqabından 0,00" not in text)
     def test_reminder_after_a_question(self):
         w = offered(then=decision(reply="Tarifiniz dəyişmir.", source_ids=["GEN-01"])); d = w.say("Tarifim dəyişəcək?"); self.assertEqual(set(d["source_ids"]), {"GEN-01", "NET-01", "HP-05"}); self.assertEqual(d["offer"]["pack_id"], "NET-01")
     def test_receipt(self): w = offered(); self.assertEqual(w.say("Bəli")["source_ids"], ["NET-01", "HP-07"])

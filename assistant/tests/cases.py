@@ -125,6 +125,6 @@ C = [
  ("charge-weekly-one", "standard", [T("Hər həftə balansımdan 1 manat çıxılır", no=[r"kinon|digimax gunluk|6606"], buys=0)]),
  ("charge-28-days", "standard", [T("Hər 28 gündən bir 9 manat çıxılır, nədir bu?", has=[r"3 gb", r"ay-|\*100\*00#"], src=[["NET-01"], ["NET-07"]], buys=0)]),
  ("not-my-pack", "weekly", [T("3 GB paketimin nə qədəri qalıb?", has=[r"2 gb", r"58|42"], buys=0)]),
- ("funds-alternative", "split", [T("28 günlük 6 GB al", has=[r"1,00 azn catmir", r"3 gb"], src=[["NET-02"], ["NET-01"]], buys=0), T("Onu al", offer="NET-01", buys=0)]),
+ ("funds-alternative", "split", [T("28 günlük 6 GB al", has=[r"1,00 azn catmir", r"gosterim"], src=[["NET-02"]], buys=0), T("Onu al", offer="NET-01", buys=0)]),
  ("reminder-sources", "split", [T("28 günlük 3 GB al", offer="NET-01", buys=0), T("Balansımda nə qədər var?", has=[r"aktiv edim"], src=[["NET-01"], ["HP-05"]], buys=0)]),
 ]

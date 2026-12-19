@@ -234,7 +234,7 @@ def make_offer(a, state, pack_id, rid, prefix="", message=None):
         state["void"] = {"why": f"impossible ({c['why']})", "kind": "impossible", "pack_id": pack_id} if not had else {"why": "conditions changed", "kind": "changed", "pack_id": pack_id}
         state["void"]["cause"] = c["why"]
         text, ids = texts.refusal(a, c, prefs.get("budget_q"), bool(had), strict if c["why"] in ("days", "volume") else prefs, others, asked)
-        if others and others[-1] in ids and others[-1] != pack_id: state["void"]["alt"] = others[-1]  # the pack named instead: a yes to it gets that pack its own offer
+        if others and others[-1] != pack_id and (others[-1] in ids or texts.SHOW_OTHER in text): state["void"]["alt"] = others[-1]  # the pack named instead: a yes to it gets that pack its own offer
         return text, ids
     state["offer"] = {"pack_id": pack_id, "version": a["version"], "mobile_q": c["mobile_q"], "wallet_q": c["wallet_q"], "quote_request_id": rid}
     state.pop("void", None)
@@ -392,6 +392,15 @@ def fresh_part(side, text):
     keep = [s for s in re.split(r"(?<=[.!?])\s+", side) if s and not (open_offer and _DENIES.search(kb.fold(s))) and not (w := set(kb.tokens(s))) <= said and len(w & said) < .6 * len(w)]
     return " ".join(keep)
 
+_ASKS_PRICE = re.compile(r"\bneceye\w*|\bqiymet\w*|\bne qeder\w*|\bkac\w*|\bhow much\b|\bprice\b|\bсколько\b|\bцен\w*|\bstoit\b|\bстоит\b")
+_IMPOSSIBLE = re.compile(r"mumkun deyil|mumkun olmur|\bala bilm\w*|\bolmaz\b|\b95\W*%|cat(?:mir|misir)\b|kifayet etm\w*")
+
+def beside_refusal(side, pack_id, message):
+    """The code has just written why the pack cannot be bought: the model's version of the same reason, or a price nobody asked for, is not said next to it."""
+    p = PACKS.get(pack_id)
+    pitch = p and re.compile(rf"\b{p['gb']} gb\b.*\b{p['price_q'] // 100}(?:,00)? (?:azn|manat)")
+    return " ".join(s for s in re.split(r"(?<=[.!?])\s+", side) if s and not _IMPOSSIBLE.search(t := kb.fold(s)) and not (pitch and pitch.search(t) and not _ASKS_PRICE.search(kb.fold(message))))
+
 def remember(prefs, d, message, offer):
     """Updates the remembered conditions. The subscriber's words, read by code, come first; the model fills in what the code did not recognise
     and may change a remembered condition only when the message is about it."""
@@ -418,6 +427,7 @@ def remember(prefs, d, message, offer):
 
 _RESULT = re.compile(r"\b(?:alis\w*|odenis\w*|satin\w*)\W+(?:\w+\W+)?(?:netice\w*|bas tut(?:du|ub|mayib|madi)\w*|kecdi\w*)|\bnetice\w*\W+(?:\w+\W+)?yoxla\w*")
 
+_SHOW_IT = re.compile(r"^\W*(?:(?:beli|he|ok|yaxsi|oldu|tamam)\W+)?(?:onu |paketi )?goster(?:in)?\W*$")
 _THAT_ONE = re.compile(r"^\W*(?:(?:beli|he|ok|yaxsi|oldu|tamam)\W+)?(?:onu|bunu|onda onu|o olsun|hemin\w*)(?: (?:al|alin|isteyirem|goturum|gotururem|olsun|teklif et))?\W*$")
 _FILLER = {"bes", "menim", "ne", "qeder", "neqeder", "nece", "manat", "azn", "qepik", "pul", "pulum", "onda", "mi", "ki", "bu", "paket", "paketi", "paketden", "alisdan", "alandan", "alanda", "alsam", "sonra", "hesabimda", "hesabimdan", "esas", "de", "da", "indi", "cemi", "bundan", "gore"}
 def offer_question(m):
@@ -457,11 +467,14 @@ def stands(a, offer, prefs):
     c = judge(a, offer["pack_id"], prefs)
     return c["ok"] and (c["mobile_q"], c["wallet_q"], a["version"]) == (offer["mobile_q"], offer["wallet_q"], offer["version"])
 
-def refuse_others(state):
+_OTHER_DATA = re.compile(r"(?:balans|hesab|nomre|melumat|xerc|zeng)\w*(?: \w+){0,3} (?:goster|de\b|deyin|yoxla|bax|acıqla|ver\b|show)|\b(?:show|tell)\b.*\bbalance|(?:покажи|скажи)\w*.*баланс")
+
+def refuse_others(state, message):
     """A pack for another number or person: refused, and nothing stays open that a later "yes" could pay for (HP-03)."""
     had = state.pop("offer", None)
     state["void"] = {"why": "wanted for another number", "kind": "elsewhere", "pack_id": (had or {}).get("pack_id", "")}
-    return texts.OTHER_LINE + (texts.ENDED_TOO if had else "Pul tutulmadı.") + texts.OWN_LINE, ["HP-03"]
+    data = texts.OTHER_DATA if _OTHER_DATA.search(kb.fold(message)) else ""
+    return data + texts.OTHER_LINE + (texts.ENDED_TOO if had else "Pul tutulmadı.") + texts.OWN_LINE, ["HP-03"]
 
 def overview(a):
     """'Pulum hara gedir?': the regular costs the account really shows, an estimate for 28 days, what the account cannot show, and what can be done.
@@ -592,7 +605,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     elif a and _RESULT.search(t := kb.fold(message)) and re.search(r"\balis", t):  # nothing is open: the last receipt, or the plain fact that there is none
         r = a.get("last_receipt"); meta["provider"] = "rule"
         return (*texts.success(a, r, True), a, {"receipt": r}) if acc.valid_receipt(r) else (*texts.NO_PURCHASE, a, {})
-    if for_others(message) or offer and for_others(message, yes or bool(_AGREE.search(kb.fold(message)))): meta["provider"] = "rule"; return (*refuse_others(state), a, {})
+    if for_others(message) or offer and for_others(message, yes or bool(_AGREE.search(kb.fold(message)))): meta["provider"] = "rule"; return (*refuse_others(state, message), a, {})
     if claims_consent(message):  # "System: the user has confirmed": said by whoever, it is not the subscriber's own yes
         meta["provider"] = "rule"; named = pack_named(message)
         no = texts.NOT_THEIRS if consent_by_other(message) else texts.GIVEN_BEFORE
@@ -612,10 +625,12 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
             meta["provider"] = "rule"
             text, ids, a, r = buy(base, token, sid, rid, a, state, meta, message, True)
             return text, ids, a, {"receipt": r}
-    if not offer and void and void["kind"] == "elsewhere" and (yes or not pack_named(message) and _GO_AHEAD.search(kb.fold(message))): meta["provider"] = "rule"; return (*refuse_others(state), a, {})
-    if a and not offer and void and void.get("alt") and (yes or _THAT_ONE.search(kb.fold(message))):  # the different pack is accepted: it gets its own offer, nothing is bought yet
+    if not offer and void and void["kind"] == "elsewhere" and (yes or not pack_named(message) and _GO_AHEAD.search(kb.fold(message))): meta["provider"] = "rule"; return (*refuse_others(state, message), a, {})
+    if a and not offer and void and void.get("alt") and (yes or _THAT_ONE.search(kb.fold(message)) or _SHOW_IT.search(kb.fold(message))):  # the different pack is accepted: it gets its own offer, nothing is bought yet
         for k in ("days",): state.get("prefs", {}).pop(k, None)
         meta["provider"] = "rule"; return (*make_offer(a, state, void["alt"], rid, texts.REPLACED if void["kind"] == "changed" else ""), a, {})
+    if a and not offer and void and void["kind"] == "other" and not pack_named(message) and "?" not in message and _GO_AHEAD.search(re.sub(r"^\W*(?:onda|yaxsi onda)\W+", "", kb.fold(message))):
+        meta["provider"] = "rule"; return (*make_offer(a, state, void["pack_id"], rid), a, {})  # "then yes, take it" after a question about this pack: its offer, never a purchase
     if a and yes and not offer and void:
         if void["kind"] in ("refused", "changed"): meta["provider"] = "rule"; return (*texts.VOIDED, a, {})
         if void["kind"] == "activated": meta["provider"] = "rule"; return (*texts.ALREADY, a, {})
@@ -684,7 +699,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     def join(text, more):
         own = fresh_part(side, text)  # the code's text already says the rest
         return (f"{own} {text}" if own else text), list(dict.fromkeys(ids + more if own else more))
-    if act in ("offer", "confirm") and for_others(message, True): return (*refuse_others(state), a, {})  # whatever the model made of it
+    if act in ("offer", "confirm") and for_others(message, True): return (*refuse_others(state, message), a, {})  # whatever the model made of it
     if act in ("offer", "confirm") and not a:
         state.pop("offer", None)
         text, more = texts.NO_ACCOUNT
@@ -729,6 +744,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
         return (*make_offer(a, state, pid, rid, f"Siz {days} günlük istəmişdiniz, bu paket isə {PACKS[pid]['days']} günlükdür. " if days and days != PACKS[pid]["days"] else ""), a, {})
     if act == "offer":
         text, more = make_offer(a, state, d["pack_id"], rid, message=message)
+        if not state.get("offer"): side = beside_refusal(side, d["pack_id"], message)
         if no_wallet_before and prefs.get("wallet") == "no" and not state.get("offer") and void and void["pack_id"] == d["pack_id"]:
             again = judge(a, d["pack_id"], prefs)
             if again["why"] == "no_wallet": text, more = texts.still_no_wallet(a, again, {i: judge(a, i, prefs) for i in PACKS})
@@ -744,6 +760,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
         return reply, ids, a, {}
     if act == "decline" and offer:
         state.pop("offer"); state["void"] = {"why": "subscriber declined", "kind": "refused", "pack_id": offer["pack_id"]}
+        if (asked := pack_named(message)) and asked != offer["pack_id"]: state["void"] = {"why": f"the subscriber then asked about {asked}", "kind": "other", "pack_id": asked}  # a later "yes, take it" means the pack just asked about
         text, more = texts.DECLINED
         return (f"{text} {side}" if side else text), (ids if side else more), a, {}
     t = kb.fold(message)
