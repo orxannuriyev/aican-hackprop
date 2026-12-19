@@ -197,7 +197,7 @@ cases(UnclearYes, "pays_nothing", ["bəli, ləğv et", "tamam, unut", "hə də, 
       lambda self, m: [(lambda w: (setattr(w, "model", decision("confirm", "NET-01")), w.say(m), self.assertEqual((w.bought, w.posts), (0, []), (fx, m))))(offered(fx)) for fx in ("split", "standard")])
 cases(UnclearYes, "a_cancellation_closes_the_offer", ["bəli, ləğv et", "tamam, unut", "hə, vaz keçdim", "ok, cancel it"],
       lambda self, m: (lambda w: (setattr(w, "model", decision("confirm", "NET-01")), self.assertIn("ləğv etdim", w.say(m)["reply"]), self.assertIsNone(w.state.get("offer")), w.say("Bəli"), self.assertEqual(w.bought, 0, m)))(offered("split")))
-cases(UnclearYes, "a_clear_yes_still_pays", ["Bəli", "oldu, al", "Bəli, 9 manata al", "Bəli, pulqabımdan 3 manat tut", "hə al getsin", "Təsdiq edirəm", "да, подключи", "yes, activate it", "Bəli, 6 manat mobil, 3 manat pulqabından", "Razıyam, davam et"],
+cases(UnclearYes, "a_clear_yes_still_pays", ["Bəli", "oldu, al", "Bəli, 9 manata al", "Bəli, pulqabımdan 3 manat tut", "hə al getsin", "Təsdiq edirəm", "да, подключи", "yes, activate it", "Bəli, 6 manat mobil, 3 manat pulqabından", "Razıyam, davam et", "Təsdiq edirəm, 6 manat mobil balansdan, 3 manat pulqabından tutun, tarifim isə dəyişməsin"],
       lambda self, m: (lambda w: (setattr(w, "model", decision("confirm", "NET-01")), w.say(m), self.assertEqual((w.bought, w.a["mobile_q"], w.a["wallet_q"]), (1, 0, 200), m)))(offered("split")))
 
 class ForgetThisOne(unittest.TestCase):

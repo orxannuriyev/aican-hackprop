@@ -127,7 +127,7 @@ def _wrong_amount(t, offer, a, limits_kept=False):
     return False
 
 # Everything a yes may consist of. A word outside it ('ləğv et', 'unut', 'görək', 'nə olsun') makes the message unclear: it is asked again, never paid.
-_KNOWN = re.compile(r"(?:" + "|".join(sorted(_YES | _FILL)) + r"|beli+|he+|hee+|de|da|ki|ve|ya|getsin|teki|yalniz|amma|olan\w*|day\w*|на|дн\w+|но|без|onda|ele|cox|lap|indi|derhal|tez|mutleq|elbette|tebii|buyur\w*|zehmet|xahis|"
+_KNOWN = re.compile(r"(?:" + "|".join(sorted(_YES | _FILL)) + r"|beli+|he+|hee+|de|da|ki|ve|ya|getsin|teki|yalniz|amma|olan\w*|day\w*|на|дн\w+|но|без|onda|ele|ise|hem|cox|lap|indi|derhal|tez|mutleq|elbette|tebii|buyur\w*|zehmet|xahis|"
                     r"tesdiq\w*|razi\w*|qebul\w*|aktiv\w*|akdiv\w*|al|alin|alaq|alim|aliram|alsin|gotur\w*|qos|qosun|qosulsun|tut|tutun|tutulsun|odeyirem|odeyim|odenis\w*|"
                     r"et|edin|edek|edirem|edim|ele|eleyin|elesin|olsun|olar|oldu|yaxsi|kimi|ile|ucun|uzre|esasinda|"
                     r"bu|o|onu|bunu|hemin\w*|ele|bele|teklif\w*|paket\w*|internet\w*|elave|sert\w*|bolgu\w*|qiymet\w*|mebleg\w*|muddet\w*|hecm\w*|"
