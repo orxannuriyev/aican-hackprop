@@ -156,7 +156,7 @@ def context(a, state, message):
     else: out.append("Account: could NOT be read right now. Do not state any account data. Purchases are impossible at the moment.")
     out.append(f"Remembered: wallet={prefs.get('wallet', 'ask')}, budget_azn={budget / 100 if budget is not None else 'null'}" + "".join(f", {k}={prefs[k]}" for k in ("min_gb", "min_days", "max_days", "exact_gb", "exact_days", "wallet_cap_q", *terms.FLOORS) if prefs.get(k)))
     if offer: out.append(f"PENDING OFFER: {offer['pack_id']} {PACKS[offer['pack_id']]['gb']} GB, {azn(offer['mobile_q'])} mobile + {azn(offer['wallet_q'])} wallet, waiting for yes/no")
-    else: out.append("PENDING OFFER: none" + (f" (last one ended: {void['why']}; a bare yes does not revive it)" if void else ""))
+    else: out.append("PENDING OFFER: none" + (f" (last one ended: {void['why']}; a bare yes does not revive it" + (f"; the subscriber turned {void['pack_id']} down: do not name or offer it again unless they ask for it, packs cheaper than it: {', '.join(f"{i} ({q['gb']} GB, {q['days']} days, {azn(q['price_q'])})" for i, q in PACKS.items() if q['price_q'] < PACKS[void['pack_id']]['price_q']) or 'none'}; every other pack costs more, never call those cheaper" if void["kind"] == "refused" and void.get("pack_id") in PACKS else "") + ")" if void else ""))
     out.append("All 28-day extra packs, for choosing by volume or budget (only NET-01 and NET-02 can be bought here): " + "; ".join(f"{gb} GB {azn(q)} [{i}]" for i, gb, q in MONTHLY))
     found = charges.find(message)
     if found:
