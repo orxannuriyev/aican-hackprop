@@ -171,6 +171,13 @@ class LiftedLimit(unittest.TestCase):
 cases(LiftedLimit, "is_not_a_yes", ["yaxşı, limit yoxdur, al", "Bəli, büdcə vacib deyil, al", "Olar, nə qədər olsa al", "hə, limiti götür, aktiv et"],
       lambda self, m: [(lambda w: (w.say(m), self.assertEqual((w.bought, w.posts), (0, []), m)))(offered(fx)) for fx in ("split", "standard")])
 
+class PublicCases(unittest.TestCase):
+    def test_p06_a_yes_after_the_refused_wallet_does_not_revive_the_offer(self):
+        w = offered("split"); w.say("Pulqabımdan istifadə etmə."); d = w.say("Bəli.")
+        self.assertEqual((w.bought, w.a["mobile_q"], w.a["wallet_q"]), (0, 600, 500)); self.assertIn("Əvvəlki təklif qüvvədən düşüb", d["reply"]); self.assertEqual(picked(d), "NET-09")
+    def test_p01_the_tariff_is_named_with_its_price_and_period(self):
+        w = World("standard", decision(reply="9 AZN.")); w.say("Tarifimi dəyişmədən 28 günə ən azı 3 GB internet istəyirəm. Ən ucuzu hansıdır?"); self.assertIn("8,00 AZN for 14 days [DM-03]", w.seen[-1][1])
+
 class Guards(unittest.TestCase):
     def test_roaming_wish_is_not_answered_with_a_domestic_pack(self):
         d = World("standard", decision("offer", "NET-09", side_answer="Rominq xəttiniz aktiv deyil.")).say("Xaricdəyəm internet işləmir, rominq paketi al")

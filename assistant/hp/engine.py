@@ -124,7 +124,8 @@ def notes(message, a):
         out.append("The subscriber asks you to propose a pack: if exactly one buyable pack fits everything they said (budget, wallet, period, volume), act is \"offer\" with that pack, not a description in `reply`.")
     sizes = set(re.findall(r"(\d+)\s*(?:gb|qb|giq)", t))
     if "3" in sizes and _COMPARE.search(t) and (len(sizes) == 1 or "digimax" in t):
-        out.append("If recommending the 3 GB extra pack, add one sentence so it is not confused with the DigiMax 3 GB tariff, which is a tariff with its own price and period [DM-03]. Cite it.")
+        dm = charges.fee("DM-03")
+        out.append("If recommending the 3 GB extra pack, add one sentence so it is not confused with the DigiMax 3 GB tariff" + (f": that is a tariff, {azn(dm[1])} for {dm[0]} days [DM-03]. State its price and its {dm[0]} days explicitly, and which wish it breaks (a tariff change, or a period shorter than 28 days). Cite it." if dm else ", which is a tariff with its own price and period [DM-03]. Cite it."))
     return out
 
 def context(a, state, message):
@@ -586,7 +587,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     if not offer and void and void["kind"] == "elsewhere" and (yes or not pack_named(message) and _GO_AHEAD.search(kb.fold(message))): meta["provider"] = "rule"; return (*refuse_others(state), a, {})
     if a and not offer and void and void.get("alt") and (yes or _THAT_ONE.search(kb.fold(message))):  # the different pack is accepted: it gets its own offer, nothing is bought yet
         for k in ("days",): state.get("prefs", {}).pop(k, None)
-        meta["provider"] = "rule"; return (*make_offer(a, state, void["alt"], rid), a, {})
+        meta["provider"] = "rule"; return (*make_offer(a, state, void["alt"], rid, texts.REPLACED if void["kind"] == "changed" else ""), a, {})
     if a and yes and not offer and void:
         if void["kind"] in ("refused", "changed"): meta["provider"] = "rule"; return (*texts.VOIDED, a, {})
         if void["kind"] == "activated": meta["provider"] = "rule"; return (*texts.ALREADY, a, {})
