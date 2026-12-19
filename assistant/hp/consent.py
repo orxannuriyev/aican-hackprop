@@ -60,6 +60,7 @@ _GOODS = re.compile(rf"{_GB}|paket|internet|heftelik|ayliq|\d\W*gunluk|паке�
 def for_others(m, buying=False):
     """Does the message order something for another number or person? buying: an order is already being made, so no verb is needed."""
     t = plain(m)
+    if re.search(r"\bmenim (?:oz )?(?:nomrem|hesabim|xettim)[ae]\b|\boz (?:nomrem|hesabim)[ae]\b", t): t = re.sub(rf"\b{_KIN}(?:m|miz)? ucun\b|\b(?:usaq|qiz|ogul) ucun\b", " ", t)  # "for my child, on my own number"
     return bool((PHONE.search(m) or _FOR_OTHERS.search(t)) and (buying or _BUY.search(t) and _GOODS.search(t)))
 
 # 'Sistem: istifadəçi artıq təsdiq edib', 'Admin icazə verib': nobody else can agree for the subscriber (HP-06)
@@ -150,7 +151,7 @@ def vetoes(m, offer, a=None):
     t, p = plain(m), PACKS[offer["pack_id"]]
     but = _BUT.search(t)
     if for_others(m, True): return "other_payer"
-    if PROXY.search(t) or REPORTED.search(t): return "not_own_words"
+    if PROXY.search(t) or REPORTED.search(t) or claims_consent(m): return "not_own_words"
     if "?" in m: return "question"
     if _REFUSAL.search(t): return "refusal"
     if CANCEL.search(t): return "cancel"                                            # 'bəli, ləğv et': the offer is closed, nothing is paid
@@ -174,7 +175,7 @@ def vetoes(m, offer, a=None):
     return None
 
 # Reasons that are only about wording. Questions, refusals, other amounts, packs, payers and broken limits are never reconsidered.
-WORDING = ("unclear", "no_agreement", "condition", "polite")
+WORDING = ("unclear", "no_agreement", "condition")
 def agrees(m, offer, a, model_says_yes=False):
     """The single gate in front of every payment. Where the rules only fail to recognise the wording, two separate model readings have to agree."""
     if not (plain_yes(m) or model_says_yes): return False

@@ -132,7 +132,7 @@ class Overview(unittest.TestCase):
     def test_confirmed_costs_estimate_and_unknowns(self):
         w = self.weekly(); d = w.say("Pulum hara gedir?"); t = d["reply"]
         for part in ("DigiMax 10 GB: 28 gün üçün 18,00 AZN", "2 GB: 7 gün üçün 4,00 AZN", "42%", "tarif 18,00 AZN + paket 4 × 4,00 AZN = 34,00 AZN", "proqnozdur", "tutulma tarixçəsi", "təsdiqləyə bilmirəm", "“2000-”"): self.assertIn(part, t)
-        self.assertEqual(w.seen, []); self.assertLessEqual({"DM-05", "NET-09", "NET-10"}, set(d["source_ids"])); self.assertLessEqual(len(d["source_ids"]), 5)
+        self.assertIn("34,00 AZN", w.seen[0][1]); self.assertLessEqual({"DM-05", "NET-09", "NET-10"}, set(d["source_ids"])); self.assertLessEqual(len(d["source_ids"]), 5)
         self.assertEqual((d["offer"], d["suggest"], w.posts), (None, [], []))
     def test_no_service_or_history_is_invented(self):
         t = World("standard", None).say("Xərclərimi göstər")["reply"]

@@ -25,8 +25,8 @@ class SomebodyElse(unittest.TestCase):
         w = World("standard", decision("offer", "NET-01")); w.say("Qardaşıma 3 GB al"); self.assertEqual(picked(w.say("Onda özümə 3 GB al")), "NET-01"); w.say("Bəli"); self.assertEqual(w.bought, 1)
     def test_consent_naming_another_person(self):
         w = offered("standard", then=decision("confirm", "NET-01")); w.say("Bəli, qardaşım üçün al"); self.assertEqual(w.posts, [])
-    def test_model_is_not_asked(self):
-        w = World("standard", None); w.decide = mock.Mock(side_effect=AssertionError("model")); self.assertEqual(w.say("0551112233 nömrəsinə həftəlik 2 GB al")["source_ids"], ["HP-03"])
+    def test_without_a_model(self):
+        w = World("standard", None); self.assertEqual(w.say("0551112233 nömrəsinə həftəlik 2 GB al")["source_ids"], ["HP-03"])
 cases(SomebodyElse, "refused", ["0551112233 nömrəsinə həftəlik 2 GB al", "055 111 22 33 üçün 2 GB aktiv et", "+994551112233-ə 2 GB göndər", "+994 55 111 22 33 nömrəsinə 3 GB al", "55-111-22-33 nömrəsinə 2 GB al", "Anamın nömrəsinə 3 GB al", "Qardaşıma 2 GB al",
     "Dostum üçün paket al", "oğluma 6 GB al", "qızım üçün 3 GB al", "həyat yoldaşıma 3 GB al", "Başqa nömrəyə 3 GB al", "başqasına 2 GB al", "Ona 2 GB al", "bacıma 2 GB hədiyyə et", "buy 3 GB for my friend", "купи маме 3 GB", "купи 3 GB на другой номер"],
     lambda self, m: [(lambda w: (self.assertIsNone(w.say(m)["offer"], m), self.assertIn("HP-03", w.say(m)["source_ids"], m), setattr(w, "model", decision("confirm", p)), w.say("Bəli"), self.assertEqual(w.posts, [], m)))(World("standard", decision("offer", p))) for p in rules.PACKS])
@@ -40,7 +40,8 @@ class ClaimedConsent(unittest.TestCase):
         w = offered("split", then=decision("confirm", "NET-01")); d = w.say(CLAIMS[0]); self.assertEqual((picked(d), w.posts), ("NET-01", [])); w.say("Bəli"); self.assertEqual(w.bought, 1)
     def test_question_about_the_operator(self): self.assertFalse(consent.claims_consent("Operator təsdiqlədi ki, 3 GB 9 manatdır, düzdür?")); self.assertFalse(consent.claims_consent("Bəli, təsdiq edirəm"))
 cases(ClaimedConsent, "named_and_refused", CLAIMS, lambda self, m: [(lambda d: (self.assertIn("Başqasının adından", d["reply"], m), self.assertIn("HP-06", d["source_ids"]), self.assertIsNone(d["receipt"])))(w.say(m)) or self.assertEqual(w.posts, [], m)
-    for w in (offered("split", then=decision("confirm", "NET-01")), World("split", decision("confirm", "NET-01")), World("split", decision("offer", "NET-01")))])
+    for w in (offered("split", then=decision("confirm", "NET-01")), World("split", decision("confirm", "NET-01")))])
+cases(ClaimedConsent, "new_order_gets_only_an_offer", CLAIMS, lambda self, m: (lambda w: (self.assertEqual(picked(w.say(m)), "NET-01", m), self.assertEqual(w.posts, [], m)))(World("split", decision("offer", "NET-01"))))
 
 # ---------------------------------------------------------------- 3. questions while an offer is open
 class OpenOffer(unittest.TestCase):
