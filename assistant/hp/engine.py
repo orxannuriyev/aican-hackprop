@@ -298,6 +298,15 @@ def known_codes(reply, message):
     keep = [s for s in re.split(r"(?<=[.!?])\s+", reply) if set(_CODE.findall(s)) <= ok]
     return " ".join(keep) or "Bu məlumatı dəqiq təsdiqləyə bilmirəm. Onlayn dəstəkdə “Operator” yazın.", True
 
+_TARIFF = r"(?:DigiMax (?:Günlük|Həftəlik|\d+ GB)|Premium\+ \d+ GB|\d+ GB(?:-l[ıiuü][qk])? (?:DigiMax|Premium\+))"
+_MY_TARIFF = re.compile(rf"{_TARIFF}(?= (?:əsas )?tarifiniz)|(?<=[Tt]arifiniz )(?:hazırda |indi )?{_TARIFF}|(?<=[Tt]arifiniz: ){_TARIFF}")
+
+def own_tariff(reply, a):
+    """'Your tariff is ...' must name the tariff on the account, whatever the model wrote. Sentences about another or a future tariff stay."""
+    title = kb.ROWS.get(a["tariff"], {}).get("title") if a else None
+    if not title: return reply
+    return "".join(s if title in s or re.search(r"\bdeyil|\bols|\bkeç|\bqoşul|\bəvvəlki|\bköhnə", s) else _MY_TARIFF.sub(lambda m: (w[0] if (w := re.match(r"hazırda |indi ", m[0])) else "") + title, s) for s in re.split(r"(?<=[.!?;])(?=\s)", reply))
+
 _CHANGED = re.compile(r"\b(?:yukle|artir|odenis et|acil)\w*(?:dim|misam|di|ib)\b")  # "I have just topped up": the account decides
 
 # "No pack fits" next to an open offer: the code has just found one that does, so the sentence is wrong.
@@ -355,6 +364,9 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
         if r: meta["provider"] = "rule"; return (*texts.success(a, r, True), a, {"receipt": r})
         if offer: meta["provider"] = "rule"; return texts.NOT_BOUGHT + texts.reminder(offer), [*texts.offer_ids(offer), "HP-07"], a, {}
         if void["kind"] == "unknown": meta["provider"] = "rule"; return (*texts.unknown(last), a, {})
+    elif a and _RESULT.search(t := kb.fold(message)) and re.search(r"\balis", t):  # nothing is open: the last receipt, or the plain fact that there is none
+        r = a.get("last_receipt"); meta["provider"] = "rule"
+        return (*texts.success(a, r, True), a, {"receipt": r}) if acc.valid_receipt(r) else (*texts.NO_PURCHASE, a, {})
     if a and offer and agrees(message, offer, a):  # unambiguous consent needs no model: faster, and works during a model outage
         meta["provider"] = "rule"
         text, ids, a, r = buy(base, token, sid, rid, a, state, meta, message)
@@ -379,6 +391,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     if d["act"] == "offer" and not offer and charges.about_charge(message) and not terms._WISH.search(kb.fold(message)): d = offline(message, None)  # a complaint about a charge is not an order
     act, ids = d["act"], d["source_ids"]
     side = _IDS.sub("", d["reply" if d["act"] == "none" else "side_answer"]).strip()  # codes are shown separately, never in the text
+    side = own_tariff(side, a)
     side, invented = known_codes(side, message) if side else (side, False)
     if invented: meta["invented_code"] = True
     meta["act"] = act

@@ -348,6 +348,7 @@ input[type=radio]{accent-color:var(--violet);width:18px;height:18px;margin:0}
   .app:not(:has(.hello)) .rail:not(.open) .purse span{font-size:13px;align-items:center;white-space:nowrap}
   .app:not(:has(.hello)) .rail:not(.open) .purse b{font-size:18px;letter-spacing:-.02em}
   .app:not(:has(.hello)) .rail:not(.open) .blend{height:4px;margin-top:2px}
+  .receipt .pal{height:74px;top:-46px;right:12px}.receipt h3{padding-right:72px;line-height:1.25}  /* a long title wraps beside the mascot */
   /* the menu keeps one left edge */
   .chats-head{margin:16px 0 4px;padding:0}.chats{margin:0 -12px}.demo{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
   .log>.hello{padding-bottom:0}.greet{padding-bottom:12px}

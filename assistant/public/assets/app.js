@@ -6,7 +6,9 @@ const PACKS = { "NET-09": { gb: 2, days: 7, price: 400 }, "NET-01": { gb: 3, day
 const TARIFFS = { "DM-01": "DigiMax Günlük", "DM-02": "DigiMax Həftəlik", "DM-03": "DigiMax 3 GB", "DM-04": "DigiMax 5 GB", "DM-05": "DigiMax 10 GB", "DM-06": "DigiMax 25 GB", "PP-01": "Premium+ 60 GB", "PP-02": "Premium+ 100 GB" };
 const STARTERS = [["3 GB al, 28 gün", "28 günlük 3 GB internet al"], ["Yenilənməsin, qalığım itməsin", "Paket yenilənməsin, amma qalan internetimi itirmək istəmirəm"], ["Xaricdəyəm, şəbəkə yoxdur", "Xaricdəyəm, şəbəkə yoxdur"], ["Pulum hara gedir?", null]];
 const still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
-const swap = f => { if (!document.startViewTransition || still()) return f(); const t = document.startViewTransition(f); t.ready.catch(() => {}); t.finished.catch(() => {}); };  // a newer transition may skip this one
+let todo = null;                                  // a screen change waiting for its animation; whatever happens next must find it done
+const settle = () => { const f = todo; todo = null; if (f) f(); };
+const swap = f => { settle(); if (!document.startViewTransition || still() || document.hidden) return f(); todo = f; const t = document.startViewTransition(settle); t.ready.catch(() => {}); t.finished.catch(() => {}); };  // a newer transition may skip this one
 const simka = cls => { const n = $("simka").content.firstElementChild.cloneNode(true); n.classList.add(cls); return n; };
 const mood = m => { document.body.dataset.mood = ""; void document.body.offsetWidth; document.body.dataset.mood = m; };
 const log = $("log"), text = $("text"), ASK = text.placeholder;
@@ -242,6 +244,7 @@ async function call(payload) {
 const setBusy = b => { busy = b; document.body.toggleAttribute("data-busy", b); };
 async function send(message, quote) {
   message = message.trim(); if (!message || busy) return;
+  settle();
   setBusy(true); rest(); $("send").disabled = true; const mine = run, pending = !!session && (!!quote || !!(card && !card.classList.contains("closed")) || message === "Alışın nəticəsini yoxla");
   const hello = log.querySelector(".hello"); if (hello) hello.remove();
   closeMenu(); $("next").replaceChildren(); mood("think");

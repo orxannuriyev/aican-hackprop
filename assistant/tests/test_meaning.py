@@ -139,6 +139,18 @@ class LostAnswer(unittest.TestCase):
     def test_when_the_yes_never_arrived(self): w = offered(); d = w.say(self.ASK); self.assertIn("alış olmayıb", d["reply"]); self.assertEqual((w.posts, d["offer"]["pack_id"]), ([], "NET-01"))
     def test_while_still_unknown(self): w = offered(fault="lost_unpaid"); w.say("Bəli"); self.assertIn("təsdiqləyə bilmirəm", w.say(self.ASK)["reply"]); self.assertEqual(len(w.posts), 1)
 
+    def test_after_a_refusal(self):
+        w = offered(then=decision("decline")); w.say("Yox, istəmirəm"); w.model = decision(reply="6 GB DigiMax tarifiniz aktivdir."); d = w.say(self.ASK); self.assertIn("tamamlanmış alış yoxdur", d["reply"]); self.assertEqual((w.posts, d["offer"]), ([], None))
+    def test_after_a_purchase_and_a_later_refusal(self):
+        w = offered("standard", "NET-09"); w.say("Bəli"); w.model = decision("offer", "NET-09"); w.say("bir dənə də 2 GB al"); w.model = decision("decline"); w.say("Yox"); d = w.say(self.ASK); self.assertEqual(d["receipt"]["receipt_id"], "p1"); self.assertEqual(w.bought, 1)
+    def test_topup_question_is_not_taken_for_a_purchase(self): self.assertEqual(World("split", decision(reply="Ödəniş 30 dəqiqəyədək görünür.")).say("Balans artırdım, ödəniş keçdi?")["reply"], "Ödəniş 30 dəqiqəyədək görünür.")
+
+class OwnTariff(unittest.TestCase):
+    """The account has DigiMax 10 GB."""
+cases(OwnTariff, "named_from_the_account", [("Aktiv paket yoxdur; 6 GB DigiMax tarifiniz aktivdir.", "Aktiv paket yoxdur; DigiMax 10 GB tarifiniz aktivdir."), ("Tarifiniz DigiMax 25 GB-dır.", "Tarifiniz DigiMax 10 GB-dır."), ("Tarifiniz hazırda Premium+ 60 GB-dır.", "Tarifiniz hazırda DigiMax 10 GB-dır."),
+    ("DigiMax 10 GB tarifiniz dəyişmir.", None), ("DigiMax 25 GB tarifiniz deyil.", None), ("DigiMax 25 GB 30 AZN-dir.", None), ("DigiMax 25 GB tarifinizə keçsəniz, 30 AZN tutulacaq.", None), ("3 GB paket tarifinizi dəyişmir.", None)],
+    lambda self, said, want: self.assertEqual(World("split", decision(reply=said)).say("Tarifim nədir?")["reply"], want or said))
+
 class Page(unittest.TestCase):
     """The charge dialog and its words, read from the files the browser gets."""
     html, js, words = ((PUBLIC / p).read_text(encoding="utf-8") for p in ("index.html", "assets/app.js", "assets/i18n.js"))

@@ -122,6 +122,7 @@ ENDED = "Bu şərtlə əvvəlki təklif ləğv olundu, pul tutulmadı."
 WAIT = ("Əvvəlki mesajınız hələ emal olunur. Bir neçə saniyədən sonra yenidən yazın.", [])
 NO_MEMORY = ("Hazırda söhbətin vəziyyətini saxlaya bilmirəm, ona görə alışa keçmədim və pul tutulmadı. Bir azdan yenidən yazın.", ["SUP-01"])
 NOT_SAVED = ("Hazırda söhbətin vəziyyətini saxlaya bilmirəm, ona görə bu mesajınız nəzərə alınmadı və pul tutulmadı. Bir azdan yenidən yazın.", ["SUP-01"])
+NO_PURCHASE = ("Hesabınızda bu söhbətlə bağlı tamamlanmış alış yoxdur, pul tutulmayıb. İstəsəniz, hansı paketi almaq istədiyinizi yazın.", ["HP-07"])
 NOT_BOUGHT = "Bu təklif üzrə alış olmayıb, pul tutulmayıb. "
 CHANGED = "Təklifdən sonra hesabınızda dəyişiklik olub, ona görə köhnə şərtlərlə almadım. Yeni təklif belədir: "
 EXPLICIT = "Səhv başa düşməmək üçün dəqiqləşdirim. "
