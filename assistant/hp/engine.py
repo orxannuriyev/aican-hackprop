@@ -6,7 +6,7 @@ Order of work: claim the request and read the account in parallel -> understand 
 import json, re, time, uuid
 from concurrent.futures import ThreadPoolExecutor
 from . import account as acc, charges, clock, db, kb, llm, rag, terms, texts, topup
-from .consent import PROXY, WORDING, REPORTED, _AGREE, _BUY, _LIFTED, _QUANTITY, agrees, claims_consent, for_others, given_before, limit_only, limited_yes, plain_yes, vetoes
+from .consent import PROXY, WORDING, REPORTED, _AGREE, _BUY, _LIFTED, _QUANTITY, agrees, claims_consent, for_family, for_others, given_before, limit_only, limited_yes, plain_yes, vetoes
 from .log import log
 from .rules import PACKS, azn, check, fits, judge, options
 
@@ -431,6 +431,14 @@ def remember(prefs, d, message, offer, about_wallet=False):
         if float(q) in {float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", _QUANTITY.sub(" ", own))} and round(q * 100) != cap: said = "set", round(q * 100)
     if said is None and op == "clear" and re.search(r"budce|limit|ferqi yox|ne qeder olsa|baha|vacib dey|qiymet", own): said = "clear", None
     if said: prefs.pop("budget_q", None) if said[0] == "clear" else prefs.update(budget_q=said[1])
+    if d.get("act") == "offer" and d.get("pack_id") in PACKS:  # "then 3 GB is fine too": naming the chosen pack's own volume or period gives up the older limit against it (an offer takes no money)
+        p, (days, gb), new = PACKS[d["pack_id"]], terms.stated(message), terms.minimums(message)
+        if gb == p["gb"]:
+            for k in ("min_gb", "exact_gb"):
+                if k not in new and prefs.get(k, gb) != gb and (k != "min_gb" or prefs[k] > gb): prefs.pop(k)
+        if days == p["days"]:
+            for k, bad in (("min_days", prefs.get("min_days", 0) > days), ("max_days", prefs.get("max_days", days) < days), ("exact_days", prefs.get("exact_days", days) != days)):
+                if bad and k not in new: prefs.pop(k)
 
 _RESULT = re.compile(r"\b(?:alis\w*|odenis\w*|satin\w*)\W+(?:\w+\W+)?(?:netice\w*|bas tut(?:du|ub|mayib|madi)\w*|kecdi\w*)|\bnetice\w*\W+(?:\w+\W+)?yoxla\w*")
 
@@ -722,6 +730,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     if act in ("offer", "confirm") and not a:
         state.pop("offer", None)
         text, more = texts.NO_ACCOUNT
+        if d["pack_id"] in PACKS: p = PACKS[d["pack_id"]]; text, more = f"{texts.label(d['pack_id'])} {p['days']} gün üçün {azn(p['price_q'])}-dir və avtomatik yenilənir. {text}", [d["pack_id"], *more]  # true without the account as well
         return (*join(text, more), a, {})
     if act == "offer" and offer and a and d["pack_id"] == offer["pack_id"] and prefs.get("wallet") != "no" and terms.wallet_cap(message) is None and _GO_AHEAD.search(kb.fold(message)) and agrees(message, offer, a, True):
         act = "confirm"  # "fine, let it be so, take the rest from the wallet" accepts the offer on the table
@@ -765,6 +774,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     if act == "offer":
         text, more = make_offer(a, state, d["pack_id"], rid, claimed, message=message)
         if claimed: more = [*more, "HP-06"]
+        if state.get("offer") and for_family(message): text = f"Paket yalnız bu hesabın öz nömrəsində aktiv olunur. {text}"
         if not state.get("offer"): side = beside_refusal(side, d["pack_id"], message)
         if no_wallet_before and prefs.get("wallet") == "no" and not state.get("offer") and void and void["pack_id"] == d["pack_id"]:
             again = judge(a, d["pack_id"], prefs)

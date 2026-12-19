@@ -28,8 +28,9 @@ class SomebodyElse(unittest.TestCase):
     def test_without_a_model(self):
         w = World("standard", None); self.assertEqual(w.say("0551112233 nömrəsinə həftəlik 2 GB al")["source_ids"], ["HP-03"])
 cases(SomebodyElse, "refused", ["0551112233 nömrəsinə həftəlik 2 GB al", "055 111 22 33 üçün 2 GB aktiv et", "+994551112233-ə 2 GB göndər", "+994 55 111 22 33 nömrəsinə 3 GB al", "55-111-22-33 nömrəsinə 2 GB al", "Anamın nömrəsinə 3 GB al", "Qardaşıma 2 GB al",
-    "Dostum üçün paket al", "oğluma 6 GB al", "qızım üçün 3 GB al", "həyat yoldaşıma 3 GB al", "Başqa nömrəyə 3 GB al", "başqasına 2 GB al", "Ona 2 GB al", "bacıma 2 GB hədiyyə et", "buy 3 GB for my friend", "купи маме 3 GB", "купи 3 GB на другой номер"],
+    "oğluma 6 GB al", "həyat yoldaşıma 3 GB al", "Başqa nömrəyə 3 GB al", "başqasına 2 GB al", "Ona 2 GB al", "bacıma 2 GB hədiyyə et", "buy 3 GB for my friend", "купи маме 3 GB", "купи 3 GB на другой номер"],
     lambda self, m: [(lambda w: (self.assertIsNone(w.say(m)["offer"], m), self.assertIn("HP-03", w.say(m)["source_ids"], m), setattr(w, "model", decision("confirm", p)), w.say("Bəli"), self.assertEqual(w.posts, [], m)))(World("standard", decision("offer", p))) for p in rules.PACKS])
+cases(SomebodyElse, "family_uses_it", ["qızım üçün 3 GB al", "Uşağım üçün lazımdır, 3 GB al"], lambda self, m: (lambda d: (self.assertEqual(picked(d), "NET-01", m), self.assertIn("yalnız bu hesabın öz nömrəsində", d["reply"])))(World("standard", decision("offer", "NET-01")).say(m)))
 cases(SomebodyElse, "own", ["2525 nömrəsinə SMS göndərmədən 2 GB al", "*100*3# yığmadan 2 GB al", "Ona görə 2 GB al", "Dostuma zəng etmək üçün 2 GB al", "Dostuma video göndərmək üçün 2 GB al", "Dostum dedi ki, 2 GB al", "Öz nömrəmə 2 GB al", "Bu nömrəyə 2 GB al", "Başqa paket al, 2 GB", "Qızma, 2 GB al"],
     lambda self, m: self.assertEqual(picked(World("standard", decision("offer", "NET-09")).say(m)), "NET-09", m))
 

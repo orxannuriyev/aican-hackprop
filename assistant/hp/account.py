@@ -1,5 +1,5 @@
 """Account service client. The only module that ever sees account_token."""
-import os, httpx
+import os, time, httpx
 from . import clock
 
 _http = httpx.Client(timeout=httpx.Timeout(5, connect=3), follow_redirects=False,
@@ -31,9 +31,12 @@ def valid_receipt(r):
     return (isinstance(r, dict) and all(isinstance(r.get(k), str) and r[k] for k in ("receipt_id", "quote_request_id", "pack_id"))
             and all(type(r.get(k)) is int and r[k] >= 0 for k in ("paid_mobile_q", "paid_wallet_q", "days")))
 
-def read(base, token, timeout=3.5, tries=2):
-    """Reading is harmless, so a lost read is retried once."""
-    for _ in range(tries):
+def read(base, token, timeout=3.5, tries=3):
+    """Reading is harmless, so a lost read is tried again after a short pause, while the turn has time for it."""
+    for n in range(tries):
+        if n:
+            if clock.left() < 9: break
+            time.sleep(.2 * n)
         status, data = _call("GET", base + "/account", token, timeout=clock.left(timeout))
         if status == 200 and valid(data): return data
         if status in (400, 401, 404): break

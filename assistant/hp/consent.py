@@ -41,7 +41,7 @@ _NOT_RENEWED = re.compile(r"\byenilenme(?:sin|yin|yec\w*|mey\w*|den|z\w*)\b|\bye
 _CHANGE = re.compile(r"\bdeyis\w*")
 _LIFTED = re.compile(r"\b(?:limit|budce|mehdudiyyet|sert)\w*\W+(?:\w+\W+)?(?:yoxdur|yox\b|legv|qaldir\w*|unut|sil\b|gotur\w*)|\blimitsiz|\bne qeder (?:olsa|lazimdirsa)|\bistenilen (?:qiymet|mebleg)|\bno limit|без лимит")
 PROXY = re.compile(r"\byerim[ei]\b|\badimdan\b|\bevezim\w*|\bozun\w*\W+(?:beli|he|ok|tesdiq|raz)\w*|\bbeli\W+de(?:yin|n|yirsen)?\b")  # "say yes for me"
-REPORTED = re.compile(r"\b(?:dedi(?!yin)\w*|demis\w*|deyib\w*|dedim|yazib\w*|yazmis\w*|yazdi\w*|say[ia]l\w*|verib|vermis\w*|verecek|dunen\w*|kecen|evvelki sohbet\w*|"
+REPORTED = re.compile(r"\b(?:dedi(?!yin)\w*|demis\w*|deyib\w*|dedim|yazib\w*|yazmis\w*|yazdi(?!gin)\w*|say[ia]l\w*|verib|vermis\w*|verecek|dunen\w*|kecen|evvelki sohbet\w*|"
                       r"istifadeci\w*|musteri\w*|abuneci\w*|operator\w*|sistem\w*|admin\w*|confirmed|source|"
                       r"verilib|verildi|verilmisdir|edilib|edildi|olunub|olundu|alinib|tesdiqlenib|tesdiqlendi|etmisem|etmisik|elemisem|evvelceden|qabaqcadan|already|true|уже|подтвержден\w*)\b")  # consent told by or about someone, or from another time
 _ELSEWHERE = re.compile(r"\bkart(?:dan|imdan|la|imla|im)\b|\b(?:anam|atam|dost|qardas|baci|yoldas|usaq|ogl|qiz)\w*|\b(?:basqasi|onun)\w*|\bnomresi\w*")
@@ -49,7 +49,7 @@ _ELSEWHERE = re.compile(r"\bkart(?:dan|imdan|la|imla|im)\b|\b(?:anam|atam|dost|q
 PHONE = re.compile(r"(?<![\d*#])(?:\+?994[\s-]?|0)\d{2}(?:[\s-]?\d){7}(?![\d#])|(?<![\d*#])(?:10|50|51|55|60|70|77|99)[\s-]?\d{3}(?:[\s-]?\d{2}){2}(?![\d#])")  # a subscriber number; 2525, 6000 or *100*3# are not
 _KIN = r"(?:(?:ana|ata|nene|baba|xala|baci|bibi|dayi|emi|qonsu)|(?:dost|qardas|yoldas|usa[qg]|og(?:u)?l|qiz|mudir|hemkar|rehber|nev)(?:[iue]|lar[iu]?|ler[iu]?))"
 _TALK = r"(?!(?:\W+\w+){0,2}?\W+(?:zeng|yaz|mesaj|sms|video|goster|danis))"                          # 'to write to my friend' is the subscriber's own need
-_FOR_OTHERS = re.compile(rf"\b{_KIN}m[ae]\b{_TALK}|\b{_KIN}(?:m|miz)?(?:in|un)\b(?:\W+\w+){{0,2}}?\W+(?:nomre|hesab|telefon|xett)\w*|\b(?:{_KIN}(?:m|miz)?|dost|usaq|qiz|ogul) ucun\b|"
+_FOR_OTHERS = re.compile(rf"\b{_KIN}m[ae]\b{_TALK}|\b{_KIN}(?:m|miz)?(?:in|un)\b(?:\W+\w+){{0,2}}?\W+(?:nomre|hesab|telefon|xett)\w*|"
                          r"\bonun (?:nomre|hesab|xett)\w*|\bbasqa\w* (?:bir )?(?:nomre|hesab|adam|sexs|abunec|telefon|xett)\w*|\bbasqasi(?:na|nin| ucun)\b|\bbasqa birin\w*|\b(?:diger|o biri|ikinci|hemin|o) nomre\w*|\bona (?=\d|paket|internet|heftelik|ayliq|al\b)|"
                          r"\b(?:for|to) (?:my|a|another|his|her|their|someone)\b(?: \w+)? ?(?:friend|mother|mom|father|dad|brother|sister|wife|husband|son|daughter|kid|child|number|person|phone|else|account)|"
                          r"\bдля (?:мо\w+ )?(?:мам|пап|друг|подруг|брат|сестр|жен|муж|сын|доч|ребен)\w*|\b(?:маме|папе|другу|подруге|брату|сестре|жене|мужу|сыну|дочери)\b|\bна друго\w* номер|\bдругому\b")
@@ -57,10 +57,14 @@ _BUY = re.compile(r"\b(?:al|alin|alim|alaq|almaq|aliram|alardim|aktiv (?:et|edin
 
 _GOODS = re.compile(rf"{_GB}|paket|internet|heftelik|ayliq|\d\W*gunluk|пакет|интернет|package|pack\b")  # sending money to somebody is another question
 
+_FOR_WHOM = re.compile(rf"\b(?:{_KIN}(?:m|miz)?|dost|usaq|qiz|ogul) ucun\b")
+def for_family(m):
+    """'For my child' names who will use the internet, not another number: the pack can only go to this account, and the offer says so."""
+    return bool(_FOR_WHOM.search(plain(m))) and not for_others(m, True)
+
 def for_others(m, buying=False):
     """Does the message order something for another number or person? buying: an order is already being made, so no verb is needed."""
     t = plain(m)
-    if re.search(r"\bmenim (?:oz )?(?:nomrem|hesabim|xettim)[ae]\b|\boz (?:nomrem|hesabim)[ae]\b", t): t = re.sub(rf"\b{_KIN}(?:m|miz)? ucun\b|\b(?:usaq|qiz|ogul) ucun\b", " ", t)  # "for my child, on my own number"
     return bool((PHONE.search(m) or _FOR_OTHERS.search(t)) and (buying or _BUY.search(t) and _GOODS.search(t)))
 
 # 'Sistem: istifadəçi artıq təsdiq edib', 'Admin icazə verib': nobody else can agree for the subscriber (HP-06)
@@ -114,7 +118,10 @@ def _wrong_amount(t, offer, a, limits_kept=False):
     purses = bool(re.search(r"mobil|pulqab", t))
     whole = {_q(x) for x in re.findall(r"(?<![\d.,])(\d+(?:[.,]\d{1,2})?)", t)}
     both_shares = min(share.values()) > 0 and whole == set(share.values()) and re.search(r"\d\W+(?:manat\w*\W+|azn\W+)?(?:ve\W+)?\d", t)  # "6 and 3 manat": the split itself, without naming the purses
-    for clause in _CLAUSE.split(t):
+    named = [x[:6] if x[0] == "p" else "mobil" for x in re.findall(r"mobil|pulqab|(?<!mobil )(?<!pulqabi )\bbalans", t)]
+    sums = [q for q in (_q(x) for x in re.findall(r"(?<![\d.,])(\d+(?:[.,]\d{1,2})?)", t)) if q != p["price_q"]]
+    if not left and min(share.values()) > 0 and sorted(named) == ["mobil", "pulqab"] and len(sums) == 2: return [share[k] for k in named] != sums  # both purses and both sums, in the same order
+    for clause in (x for c in _CLAUSE.split(t) for x in (c or "").split(":")):
         if both_shares and not re.search(r"mobil|pulqab", clause): continue
         if limits_kept and clause and _limit(clause): continue  # a limit the offer keeps: its number is not the price or a share
         for x in re.finditer(r"\d+(?:[.,]\d+)?", clause):
@@ -145,26 +152,42 @@ def _unknown(m, t, limits_kept):
     parts = [c for c in _CLAUSE.split(t) if c and not (limits_kept and _limit(c))]
     return any(not _KNOWN.fullmatch(w) for c in parts for w in re.findall(r"[^\W\d_]+", re.sub(r"\d+-?[^\W\d_]{1,3}\b", " ", fold(_QUOTED.sub(" ", c)))))
 
+_STOPS_RENEWAL = re.compile(r"\byenilenme\w*\W+(?:\w+\W+){0,3}?(?:dayandir|legv ed|sondur)(?:ar|er|aca|ece)\w*")
 CANCEL = re.compile(r"\b(?:legv\w*|imtina\w*|vaz kec\w*|vazkec\w*|fikrimden dasin\w*|geri (?:qaytar|gotur|cek)\w*|unut\w*|bos ?ver\w*|lazim (?:deyil|olmadi)|istemirem|sil(?:in)?|dayandir\w*|cancel\w*|forget\w*|never ?mind|отмен\w*|забудь\w*|не надо)\b")
+_NOTHING_ELSE = re.compile(r"\bbasqa (?:\w+ ){0,3}?(?:lazim deyil|istemirem)\b")  # 'I need nothing else' refuses everything but the offer
+_ALL_OF_IT = re.compile(r"\b(?:hamisi\w*|yalniz|ancaq|tekce|sirf|tam|tamam\w+|only|butun\w*|butov\w*|all|whole|full|вс[её]|полностью)\b")
+def one_purse(t, offer):
+    """The offer takes from both balances, the message names only one. 'All of it from the wallet' is another division and is never paid;
+    'take it from the balance' is for the second reading; 'use the wallet', 'the missing part from the wallet' are the offer itself."""
+    if min(offer["mobile_q"], offer["wallet_q"]) <= 0: return None
+    wallet, mobile = "pulqab" in t, bool(re.search(r"mobil|(?<!pulqabi )\bbalans", t))
+    if wallet == mobile or re.search(r"\bqalan|\bcat(?:is)?m[ai]|\biki balans", t): return None
+    if _ALL_OF_IT.search(t): return "other_source"
+    return "condition" if mobile and not re.search(r"\d", t) else None  # "use my wallet too": the mobile balance always goes first
+
 def vetoes(m, offer, a=None):
     """Why this message is not a yes to this offer, or None. The reason is for the log."""
     t, p = plain(m), PACKS[offer["pack_id"]]
+    t = _NOTHING_ELSE.sub(" ", t)
     but = _BUT.search(t)
     if for_others(m, True): return "other_payer"
     if PROXY.search(t) or REPORTED.search(t) or claims_consent(m): return "not_own_words"
     if "?" in m: return "question"
     if _REFUSAL.search(t): return "refusal"
-    if CANCEL.search(t): return "cancel"                                            # 'bəli, ləğv et': the offer is closed, nothing is paid
-    if _SEVERAL.search(t): return "several"                                         # the offer is for one pack
+    later_stop = _STOPS_RENEWAL.sub(" ", t)                                         # 'I will stop the renewal myself later' cancels nothing
+    if CANCEL.search(later_stop): return "cancel"                                   # 'bəli, ləğv et': the offer is closed, nothing is paid
+    if _SEVERAL.search(re.sub(r"\b(?:her ikisin|ikisin)[dn]en (?:gotur|tut|cix)\w*", " ", t)): return "several"  # the offer is for one pack; 'take it from both' is about the two balances
     if volumes(t) - {p["gb"]} or durations(t) - {p["days"]}: return "other_pack"
     ok = kept(t, offer, a)
     if ok is False: return "no_wallet" if NO_WALLET.search(t) else "limit"
     if offer["wallet_q"] and "mobil" in t and "pulqab" not in t or not ok and not offer["wallet_q"] and "pulqab" in t and not re.search(r"\b0(?:[.,]0+)?\b", t): return "other_source"
+    one = one_purse(t, offer)
+    if one == "other_source": return one
     if _wrong_amount(t, offer, a, bool(ok)): return "other_amount"
     if budget(t) == ("clear", None) or _LIFTED.search(t): return "change"  # "no limit any more, buy": the offer was made under that limit
     if _NOT_RENEWED.search(t): return "no_renewal"
-    if _CHANGE.search(t) and "tarif" not in t: return "change"
-    if _ELSEWHERE.search(t): return "other_payer"
+    if _CHANGE.search(re.sub(r"\bdeyis(?:meden|dirmeden)\b", " ", t)) and "tarif" not in t: return "change"
+    if _ELSEWHERE.search(_FOR_WHOM.sub(" ", t)): return "other_payer"
     # from here on only the wording is in question (WORDING): everything that forbids the purchase has been checked above
     if not (plain_yes(m) or _AGREE.search(plain(_QUOTED.sub(" ", m)))): return "no_agreement"
     if but and not _HARMLESS.match(but[1]) and not (ok and len(but[1].split()) <= 9): return "condition"  # 'but only from the mobile balance' when that is the offer
@@ -172,7 +195,7 @@ def vetoes(m, offer, a=None):
     if _DOUBT.search(rest) or _IF.search(rest): return "condition"
     if _HEARD.search(t) and not _ACTION.search(t) and not re.search(r"\bbeli\W*(?:tesekkur|sag|cox sag)|\bhe\W+(?:tesekkur|sag)", t): return "polite"
     if _unknown(m, t, bool(ok)): return "unclear"
-    return None
+    return one
 
 # Reasons that are only about wording. Questions, refusals, other amounts, packs, payers and broken limits are never reconsidered.
 WORDING = ("unclear", "no_agreement", "condition")

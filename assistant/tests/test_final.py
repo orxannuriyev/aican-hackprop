@@ -200,7 +200,10 @@ cases(UnclearYes, "a_cancellation_closes_the_offer", ["bəli, ləğv et", "tamam
 cases(UnclearYes, "a_clear_yes_still_pays", ["Bəli", "oldu, al", "Bəli, 9 manata al", "Bəli, pulqabımdan 3 manat tut", "hə al getsin", "Təsdiq edirəm", "да, подключи", "yes, activate it", "Bəli, 6 manat mobil, 3 manat pulqabından", "Razıyam, davam et", "Təsdiq edirəm, 6 manat mobil balansdan, 3 manat pulqabından tutun, tarifim isə dəyişməsin"],
       lambda self, m: (lambda w: (setattr(w, "model", decision("confirm", "NET-01")), w.say(m), self.assertEqual((w.bought, w.a["mobile_q"], w.a["wallet_q"]), (1, 0, 200), m)))(offered("split")))
 
-cases(UnclearYes, "a_natural_yes_still_pays", ["Hə, istəyirəm", "Bəli, mən bu paketi istəyirəm", "Bəli, şərtlərlə tanış oldum, razıyam", "Bəli, anladım, təsdiq edirəm", "Bəli, hər şey aydındır, aktiv et", "Bəli, hər iki balansdan tutulmasına razıyam",
+cases(UnclearYes, "another_division_never_pays", ["Bəli, hamısını balansdan tut", "Bəli, hamısını pulqabından tut", "Bəli, tam məbləği pulqabından tut", "Bəli, yalnız pulqabından tut", "Bəli, 3 manat balansdan, 6 manat pulqabından tut"],
+      lambda self, m: (lambda w: (setattr(w, "model", decision("confirm", "NET-01")), w.say(m), self.assertEqual(w.bought, 0, m)))(offered("split")))
+
+cases(UnclearYes, "a_natural_yes_still_pays", ["Bəli təsdiq edirəm 6 manat balansdan 3 manat pulqabından", "Hə, istəyirəm", "Bəli, mən bu paketi istəyirəm", "Bəli, şərtlərlə tanış oldum, razıyam", "Bəli, anladım, təsdiq edirəm", "Bəli, hər şey aydındır, aktiv et", "Bəli, hər iki balansdan tutulmasına razıyam",
                                                "Pulqabından istifadəyə razıyam, aktiv edin", "Bəli, pulqabından 3 AZN istifadə etməyə icazə verirəm", "Bəli, 28 günlük 3 GB paketi 9 AZN-ə aktiv edin", "Bəli, göstərdiyiniz şərtlərlə təsdiqləyirəm",
                                                "Bəli, çatışmayan hissəni pulqabından götürün", "Hə, problem yoxdur, aktiv et", "Bəli, mənə uyğundur, aktivləşdirin", "Да, подтверждаю покупку", "Bəli, sifariş edirəm", "Bəli, cəmi 9 AZN tutulsun", "Bəli, hazıram"],
       lambda self, m: (lambda w: (setattr(w, "model", decision("confirm", "NET-01")), w.say(m), self.assertEqual((w.bought, w.a["mobile_q"], w.a["wallet_q"]), (1, 0, 200), m)))(offered("split")))

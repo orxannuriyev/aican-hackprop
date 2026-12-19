@@ -32,7 +32,7 @@ def volumes(t):
 def durations(t):
     """Every period in plain() text, in days: '4 həftə' -> 28, 'həftəlik' -> 7, 'aylıq' -> 28."""
     return ({int(n) * _DAYS[u] for n, u in re.findall(rf"(?<![\d.,])(\d+)\W*{_DAY}", t)}
-            | {_DAYS[u] for u in re.findall(r"(?<!\d )(?<!\d)(?<!\d-)\b(hefte|ay|il)(?:lik|liq)", t)} | ({1} if re.search(r"(?<!\d )(?<!\d)(?<!\d-)\bgunluk", t) else set()))
+            | {_DAYS[u] for u in re.findall(r"(?<!\d )(?<!\d)(?<!\d-)\b(hefte|ay|il)li[kqgy]", t)} | ({1} if re.search(r"(?<!\d )(?<!\d)(?<!\d-)\bgunluk", t) else set()))
 
 # 'in 7 days', 'a week ago', 'tomorrow' name a moment, not the period of a pack
 _MOMENT = re.compile(rf"(?<![\d.,])\d+\W*{_DAY}\w*\W+(?:sonra\w*|evvel\w*|qabaq\w*)|\b(?:sabah|birisi gun)\w*|\bgelen (?:hefte|ay)\w*|через \d+ \w+")
