@@ -334,4 +334,33 @@ class PlainRefusals(unittest.TestCase):
         self.assertEqual(World("standard", decision("offer", "NET-09")).say("2 GB al")["source_ids"], ["NET-09"])
         self.assertIn("HP-05", World("split", decision("offer", "NET-01")).say("3 GB al")["source_ids"])
 
+class ModelSentences(unittest.TestCase):
+    def test_new_facts_next_to_an_offer_stay(self):
+        offer = World("standard", decision("offer", "NET-02")).say("6 GB al")["reply"]
+        stop = "Paket alındıqdan sonra 2525-ə “AY-” göndərərək avtomatik yenilənməni dayandıra bilərsiniz."
+        self.assertEqual(engine.fresh_part(stop, offer), stop)
+        self.assertEqual(engine.fresh_part("6 GB paketi 28 gün üçün avtomatik yenilənir.", offer), "")
+
+class Claims(unittest.TestCase):
+    def test_only_a_finished_purchase_is_a_claim(self):
+        self.assertTrue(engine._CLAIMS.search("Paket alındı.")); self.assertTrue(engine._CLAIMS.search("Paketiniz aktivləşdirildi"))
+        self.assertFalse(engine._CLAIMS.search("Paket alındıqdan sonra yenilənməni dayandıra bilərsiniz."))
+
+class SecondReading(unittest.TestCase):
+    """A yes in unusual words is paid only when both model readings agree; whatever the rules forbid is never given to the model to reconsider."""
+    def talk(self, message, buy):
+        w = World("split", decision("offer", "NET-01")); w.say("3 GB al"); w.model = decision("confirm", "NET-01")
+        with mock.patch.object(engine.llm, "consents", side_effect=lambda m, o, wait=True: buy and wait) as second: d = w.say(message)
+        return w, d, second
+    def test_both_agree(self):
+        w, d, _ = self.talk("işə sal getsin", True); self.assertEqual(w.bought, 1); self.assertIn("aktivləşdirildi", d["reply"])
+    def test_second_says_no(self):
+        w, d, _ = self.talk("işə sal getsin", False); self.assertEqual(w.bought, 0); self.assertIn("Aktiv edim?", d["reply"])
+    def test_rules_are_final(self):
+        for m in ("Bəli?", "yox, alma", "bəli, ləğv et", "bəli, 6 GB al", "bəli, 5 manata al", "bəli, qardaşıma al", "hə, amma pulqabıma toxunma", "iki dənə al"):
+            self.assertEqual(self.talk(m, True)[0].bought, 0, m)
+    def test_no_key_or_failure_is_a_no(self):
+        with mock.patch.dict("os.environ", {"OPENAI_API_KEY": ""}): self.assertFalse(engine.llm.consents("qoş", "təklif"))
+        with mock.patch.dict("os.environ", {"OPENAI_API_KEY": "x"}), mock.patch.dict(engine.llm.CALLS, {"openai": mock.Mock(side_effect=OSError)}): self.assertFalse(engine.llm.consents("qoşun", "təklif"))
+
 if __name__ == "__main__": unittest.main()

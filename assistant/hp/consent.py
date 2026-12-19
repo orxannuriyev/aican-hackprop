@@ -4,6 +4,7 @@ Every payment passes through agrees(). The model may only suggest that a message
 A refused yes costs one more question, a wrongly accepted one costs money, so anything unclear is asked again.
 """
 import re
+from . import llm, texts
 from .kb import fold
 from .rules import PACKS, check
 from .terms import NO_WALLET, _AMOUNT, _CLAUSE, _DAY, _GB, _q, budget, durations, floors, plain, volumes, wallet_cap
@@ -97,7 +98,7 @@ def limited_yes(m):
     return "?" not in m and bool(_LEADS.match(t)) and _limit(t)
 
 def limit_only(m):
-    """A short message that only puts a limit on the money ('Pulqabımdan istifadə etmə.'): the offer is calculated again by the rules."""
+    """A short message that only puts a limit on the money: the offer is calculated again by the rules."""
     t = plain(m)
     return "?" not in m and len(t.split()) <= 9 and _limit(t)
 
@@ -150,7 +151,6 @@ def vetoes(m, offer, a=None):
     but = _BUT.search(t)
     if for_others(m, True): return "other_payer"
     if PROXY.search(t) or REPORTED.search(t): return "not_own_words"
-    if not (plain_yes(m) or _AGREE.search(plain(_QUOTED.sub(" ", m)))): return "no_agreement"
     if "?" in m: return "question"
     if _REFUSAL.search(t): return "refusal"
     if CANCEL.search(t): return "cancel"                                            # 'bəli, ləğv et': the offer is closed, nothing is paid
@@ -160,17 +160,24 @@ def vetoes(m, offer, a=None):
     if ok is False: return "no_wallet" if NO_WALLET.search(t) else "limit"
     if offer["wallet_q"] and "mobil" in t and "pulqab" not in t or not ok and not offer["wallet_q"] and "pulqab" in t and not re.search(r"\b0(?:[.,]0+)?\b", t): return "other_source"
     if _wrong_amount(t, offer, a, bool(ok)): return "other_amount"
-    if but and not _HARMLESS.match(but[1]) and not (ok and len(but[1].split()) <= 9): return "condition"  # 'but only from the mobile balance' when that is the offer
-    rest = NO_WALLET.sub(" ", t) if ok else t  # "don't use the wallet" is the limit itself, not a doubt about the purchase
-    if _DOUBT.search(rest) or _IF.search(rest): return "condition"
     if budget(t) == ("clear", None) or _LIFTED.search(t): return "change"  # "no limit any more, buy": the offer was made under that limit
     if _NOT_RENEWED.search(t): return "no_renewal"
     if _CHANGE.search(t) and "tarif" not in t: return "change"
     if _ELSEWHERE.search(t): return "other_payer"
+    # from here on only the wording is in question (WORDING): everything that forbids the purchase has been checked above
+    if not (plain_yes(m) or _AGREE.search(plain(_QUOTED.sub(" ", m)))): return "no_agreement"
+    if but and not _HARMLESS.match(but[1]) and not (ok and len(but[1].split()) <= 9): return "condition"  # 'but only from the mobile balance' when that is the offer
+    rest = NO_WALLET.sub(" ", t) if ok else t  # "don't use the wallet" is the limit itself, not a doubt about the purchase
+    if _DOUBT.search(rest) or _IF.search(rest): return "condition"
     if _HEARD.search(t) and not _ACTION.search(t) and not re.search(r"\bbeli\W*(?:tesekkur|sag|cox sag)|\bhe\W+(?:tesekkur|sag)", t): return "polite"
     if _unknown(m, t, bool(ok)): return "unclear"
     return None
 
+# Reasons that are only about wording. Questions, refusals, other amounts, packs, payers and broken limits are never reconsidered.
+WORDING = ("unclear", "no_agreement", "condition", "polite")
 def agrees(m, offer, a, model_says_yes=False):
-    """The single gate in front of every payment."""
-    return (plain_yes(m) or model_says_yes) and vetoes(m, offer, a) is None
+    """The single gate in front of every payment. Where the rules only fail to recognise the wording, two separate model readings have to agree."""
+    if not (plain_yes(m) or model_says_yes): return False
+    why = vetoes(m, offer, a)
+    if why in WORDING and model_says_yes: return llm.consents(m, texts.reminder(offer))
+    return why is None

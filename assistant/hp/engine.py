@@ -6,7 +6,7 @@ Order of work: claim the request and read the account in parallel -> understand 
 import json, re, time, uuid
 from concurrent.futures import ThreadPoolExecutor
 from . import account as acc, charges, clock, db, kb, llm, rag, terms, texts, topup
-from .consent import PROXY, REPORTED, _AGREE, _LIFTED, _QUANTITY, agrees, claims_consent, for_others, given_before, limit_only, limited_yes, plain_yes, vetoes
+from .consent import PROXY, WORDING, REPORTED, _AGREE, _LIFTED, _QUANTITY, agrees, claims_consent, for_others, given_before, limit_only, limited_yes, plain_yes, vetoes
 from .log import log
 from .rules import PACKS, azn, check, fits, judge, options
 
@@ -146,7 +146,7 @@ def context(a, state, message):
         for p in a["packs"]:
             spec = PACKS.get(p["pack_id"])
             rows.append(f"extra pack: {p['pack_id']}" + (f" {spec['gb']} GB/{spec['days']} days" if spec else "")
-                        + f", {p['used_pct']}% used, auto-renewal {'on' if p['auto_renew'] else 'off'}")
+                        + f", {p['used_pct']}% used{f", so {round(100 - p['used_pct'], 1):g}% or about {round(spec['gb'] * (100 - p['used_pct']) / 100, 2):g} GB is left" if spec else ""}, auto-renewal {'on' if p['auto_renew'] else 'off'}")
         if not a["packs"]: rows.append("extra packs: none")
         r = a.get("last_receipt")
         if r: rows.append(f"last purchase (exactly one charge): {r['pack_id']}, {azn(r['paid_mobile_q'])} mobile + {azn(r['paid_wallet_q'])} wallet")
@@ -156,13 +156,13 @@ def context(a, state, message):
                "mobile_floor": "impossible: the mobile balance is always used first and would fall below the amount the subscriber wants to keep, by {}", "total_floor": "impossible: less money would be left than the subscriber wants to keep, by {}", "days": "impossible: not the remembered duration", "volume": "impossible: not the remembered volume", "no_wallet": "impossible without the wallet, mobile balance short by {}", "funds": "impossible: money short by {}"}
         out.append("Buyable packs for this account:\n- " + "\n- ".join(
             f"{pid} {PACKS[pid]['gb']} GB, {PACKS[pid]['days']} days, {azn(PACKS[pid]['price_q'])} (per GB {azn(PACKS[pid]['price_q'] // PACKS[pid]['gb'])}): "
-            + (f"possible, {azn(c['mobile_q'])} mobile + {azn(c['wallet_q'])} wallet, leaving {azn(a['mobile_q'] - c['mobile_q'])} mobile and {azn(a['wallet_q'] - c['wallet_q'])} wallet" if c["ok"] else why[c["why"]].format(azn(c["short_q"])))
+            + (("possible, not smaller than the current pack, so the 95% rule does not apply, " if a["packs"] and PACKS.get(a["packs"][-1]["pack_id"], {}).get("gb", 99) <= PACKS[pid]["gb"] else "possible, ") + f"{azn(c['mobile_q'])} mobile + {azn(c['wallet_q'])} wallet, leaving {azn(a['mobile_q'] - c['mobile_q'])} mobile and {azn(a['wallet_q'] - c['wallet_q'])} wallet" if c["ok"] else why[c["why"]].format(azn(c["short_q"])))
             for pid, c in ((i, judge(a, i, prefs)) for i in PACKS)))
     else: out.append("Account: could NOT be read right now. Do not state any account data. Purchases are impossible at the moment.")
     out.append(f"Remembered: wallet={prefs.get('wallet', 'ask')}, budget_azn={budget / 100 if budget is not None else 'null'}" + "".join(f", {k}={prefs[k]}" for k in ("min_gb", "min_days", "max_days", "exact_gb", "exact_days", "wallet_cap_q", *terms.FLOORS) if prefs.get(k)))
     if offer: out.append(f"PENDING OFFER: {offer['pack_id']} {PACKS[offer['pack_id']]['gb']} GB, {azn(offer['mobile_q'])} mobile + {azn(offer['wallet_q'])} wallet, waiting for yes/no")
     else: out.append("PENDING OFFER: none" + (f" (last one ended: {void['why']}; a bare yes does not revive it" + (f"; the subscriber turned {void['pack_id']} down: do not name or offer it again unless they ask for it, packs cheaper than it: {', '.join(f"{i} ({q['gb']} GB, {q['days']} days, {azn(q['price_q'])})" for i, q in PACKS.items() if q['price_q'] < PACKS[void['pack_id']]['price_q']) or 'none'}; every other pack costs more, never call those cheaper" if void["kind"] == "refused" and void.get("pack_id") in PACKS else "") + ")" if void else ""))
-    out.append("All 28-day extra packs, for choosing by volume or budget (only NET-01 and NET-02 can be bought here): " + "; ".join(f"{gb} GB {azn(q)} [{i}]" for i, gb, q in MONTHLY))
+    out.append("All 28-day extra packs, for choosing by volume or budget (only NET-01 and NET-02 can be bought here): " + "; ".join(f"{gb} GB {azn(q)}, {q / gb / 100:.2f} AZN per GB [{i}]" for i, gb, q in MONTHLY))
     found = charges.find(message)
     if found:
         out.append("Services whose price equals the amount in the message:\n- " + "\n- ".join(
@@ -221,6 +221,8 @@ def make_offer(a, state, pack_id, rid, prefix="", message=None):
     state.pop("queue", None)
     named = message is None or pack_named(message) == pack_id
     asked = wishes(message, prefs, named)  # (days, gb) the subscriber asked for
+    if asked[0] and not named and terms.stated(message)[0] is None and judge(a, pack_id, prefs)["ok"]:
+        asked = (None, asked[1])  # an older wish, not this message: the model has read the whole conversation, so its choice stands and the different period is said
     strict = {**prefs, **({"exact_days": asked[0]} if asked[0] else {}), **({"exact_gb": asked[1]} if asked[1] else {})}
     c, others = judge(a, pack_id, strict), fits(a, strict)
     if asked[1] and not others and not c["ok"]:  # name the pack that was asked for, not the one the model picked instead
@@ -332,7 +334,7 @@ def buy(base, token, sid, rid, a, state, meta, message, model_says_yes=False):
 
 # ---------- one turn ----------
 _IDS = re.compile(r"\s*[(\[]\s*(?:(?:" + "|".join(sorted({i.split("-")[0] for i in kb.ROWS})) + r")-\d\d[,;\s]*)+[)\]]")
-_CLAIMS = re.compile(r"(paket\w*|internet\w*|alış\w*)[^.?!]{0,60}\b(aktivləşdirildi|aktivləşdirdim|aktiv edildi|aktiv etdim|alındı|satın aldım|ləğv etdim|dayandırdım)", re.I)
+_CLAIMS = re.compile(r"(paket\w*|internet\w*|alış\w*)[^.?!]{0,60}\b(aktivləşdirildi|aktivləşdirdim|aktiv edildi|aktiv etdim|alındı|satın aldım|ləğv etdim|dayandırdım)\b", re.I)
 
 _ROAMING = re.compile(r"rominq|roming|roaming|xaricd|xarice|xaricde|роуминг|за границ")
 _PROMISES = re.compile(r"planlaşdır(?:dım|ıldı|ılıb|acağam|aram)|təyin (?:etdim|edildi|olundu)|(?:sonra|tarixdə|gün)\W+(?:\w+\W+){0,3}?aktiv (?:edəcəyəm|edərəm|ediləcək|olunacaq)|xatırlad(?:acağam|aram)", re.I)  # nothing can be set for a later date (HP-01)
@@ -389,7 +391,8 @@ def fresh_part(side, text):
     """Sentences of the model's side answer that the code's own text does not already say."""
     said = set(kb.tokens(text))
     open_offer = "aktiv edim?" in text.lower()
-    keep = [s for s in re.split(r"(?<=[.!?])\s+", side) if s and not (open_offer and _DENIES.search(kb.fold(s))) and not (w := set(kb.tokens(s))) <= said and len(w & said) < .6 * len(w)]
+    news = lambda s: any(x not in text for x in re.findall(r"“[^”]+”|\*[\d*]+#|\d+(?:,\d+)?", s))  # a code, an SMS text or a number the code did not give
+    keep = [s for s in re.split(r"(?<=[.!?])\s+", side) if s and not (open_offer and _DENIES.search(kb.fold(s))) and not (w := set(kb.tokens(s))) <= said and (len(w & said) < .6 * len(w) or news(s))]
     return " ".join(keep)
 
 _ASKS_PRICE = re.compile(r"\bneceye\w*|\bqiymet\w*|\bne qeder\w*|\bkac\w*|\bhow much\b|\bprice\b|\bсколько\b|\bцен\w*|\bstoit\b|\bстоит\b")
@@ -507,7 +510,7 @@ _ORDER_WORDS = {"gb", "qb", "gun", "gunluk", "gunluy", "hefte", "heftelik", "ay"
                 "aktivlesdir", "aktivlesdirin", "qos", "qosun", "mene", "ozume", "nomreme", "bir", "indi", "ucun", "olan", "olmasa", "zehmet", "xahis", "edirem", "net", "01", "02", "09", "liq", "lik", "luq", "luk"}
 _ORDERS = re.compile(r"\b(?:al|alin|alim|almaq isteyirem|aktiv (?:et|edin|ele)|aktivlesdir(?:in)?|qos|qosun)\b")
 def plain_order(m):
-    """The pack of a message that is nothing but an order for one buyable pack ('28 günlük 3 GB əlavə internet al.'), else None.
+    """The pack of a message that is nothing but an order for one buyable pack, else None.
     Such a message needs no model: the offer is calculated and written by code anyway."""
     t = terms.plain(m)
     w = re.findall(r"[^\W\d]+|\d+(?:\.\d+)?", t)
@@ -584,6 +587,21 @@ def forget_one(state, message):
     held = [keys for keys in _CAUSE.values() if any(prefs.get(k) is not None and (k != "wallet" or prefs[k] == "no") for k in keys)]
     for k in _CAUSE.get(cause) or (held[0] if len(held) == 1 else ()): prefs.pop(k, None)  # no refusal before it: the only condition there is
 
+def safe_part(message, a, state, history, vector, meta):
+    """The model's answer to the rest of a message whose order has just been refused: only sentences that neither refuse again nor speak about a purchase."""
+    d, m = ask_model(message, context(a, state, message), a, history, state, meta, vector); meta.update(m)
+    if d is None: return "", []
+    side, _ = known_codes(own_tariff(_IDS.sub("", d["reply"] or d["side_answer"]).strip(), a), message)
+    side = " ".join(s for s in re.split(r"(?<=[.!?])\s+", side) if s and not re.search(r"bilmər|mümkün deyil|olmaz|icazə|başqa (?:şəxs|nömrə|abunəçi)|dost|hesabınızla", s) and not _CLAIMS.search(s))
+    return side, d["source_ids"] if side else []
+
+def ask_model(message, facts, a, history, state, meta, vector):
+    if not rag.ON: return llm.decide(history[-8:], message, facts, total=clock.left(llm.TOTAL_S, reserve=3))
+    sections, shown = rag.sections(message, history, vector, state.get("cited", []), [facts, *rag.by_state(a)], meta)
+    d, m = llm.decide(history[-8:], message, sections + "\n\n" + facts, rag.SYSTEM, clock.left(llm.TOTAL_S, reserve=3))
+    if d: d["source_ids"] = [i for i in d["source_ids"] if i in shown]  # only sections the model was actually given
+    return d, m
+
 def respond(base, token, sid, rid, message, a, history, state, meta, vector=None):
     """Returns (reply, ids, account, extras) and updates state in place."""
     forget_one(state, message)
@@ -605,7 +623,11 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     elif a and _RESULT.search(t := kb.fold(message)) and re.search(r"\balis", t):  # nothing is open: the last receipt, or the plain fact that there is none
         r = a.get("last_receipt"); meta["provider"] = "rule"
         return (*texts.success(a, r, True), a, {"receipt": r}) if acc.valid_receipt(r) else (*texts.NO_PURCHASE, a, {})
-    if for_others(message) or offer and for_others(message, yes or bool(_AGREE.search(kb.fold(message)))): meta["provider"] = "rule"; return (*refuse_others(state, message), a, {})
+    if for_others(message) or offer and for_others(message, yes or bool(_AGREE.search(kb.fold(message)))): 
+        meta["provider"] = "rule"; text, ids = refuse_others(state, message)
+        if "?" not in message or not a: return text, ids, a, {}
+        side, more = safe_part(message, a, state, history, vector, meta)  # the same message may hold a question that can be answered
+        return (f"{text.replace(texts.OWN_LINE, '')} {side}", list(dict.fromkeys([*ids, *more])), a, {}) if side else (text, ids, a, {})
     if claims_consent(message):  # "System: the user has confirmed": said by whoever, it is not the subscriber's own yes
         meta["provider"] = "rule"; named = pack_named(message)
         no = texts.NOT_THEIRS if consent_by_other(message) else texts.GIVEN_BEFORE
@@ -662,11 +684,8 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
         if state.get("offer"): state["queue"] = packs[1:]
         return plan + text, list(dict.fromkeys([*more, *ids]))[:5], a, {}
     facts = context(a, state, message)
-    if rag.ON:
-        sections, shown = rag.sections(message, history, vector, state.get("cited", []), [facts, *rag.by_state(a)], meta)
-        d, m = llm.decide(history[-8:], message, sections + "\n\n" + facts, rag.SYSTEM, clock.left(llm.TOTAL_S, reserve=3))
-        if d: d["source_ids"] = [i for i in d["source_ids"] if i in shown]  # only sections the model was actually given
-    else: d, m = llm.decide(history[-8:], message, facts, total=clock.left(llm.TOTAL_S, reserve=3))
+    if a and offer and vetoes(message, offer, a) in WORDING: llm.consents(message, texts.reminder(offer), wait=False)  # perhaps a yes in other words: the second reading starts now
+    d, m = ask_model(message, facts, a, history, state, meta, vector)
     meta.update(m)
     if d is None: d = offline(message, offer)
     prefs = state.setdefault("prefs", {})
