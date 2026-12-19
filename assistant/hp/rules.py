@@ -9,7 +9,7 @@ def check(account, pack_id, budget_q=None, wallet="ask", cap_q=None, need=None):
 
     wallet: 'ask' (undecided), 'yes' or 'no' (the subscriber forbade using HackProp Wallet).
     cap_q: the most the subscriber allows to be taken from the wallet.
-    need: hard limits on the pack itself: min_gb, min_days, max_days.
+    need: hard limits on the pack itself: min_gb, min_days, max_days, exact_gb, exact_days.
     """
     p, price = PACKS[pack_id], PACKS[pack_id]["price_q"]
     mobile = min(account["mobile_q"], price)
@@ -17,8 +17,8 @@ def check(account, pack_id, budget_q=None, wallet="ask", cap_q=None, need=None):
     last = account["packs"][-1] if account["packs"] else None
     need = need or {}
     if account["line_status"] != "active": out["why"] = "blocked"
-    elif p["days"] < need.get("min_days", 0) or p["days"] > need.get("max_days", 10**6): out["why"] = "days"
-    elif p["gb"] < need.get("min_gb", 0): out["why"] = "volume"
+    elif p["days"] < need.get("min_days", 0) or p["days"] > need.get("max_days", 10**6) or p["days"] != need.get("exact_days", p["days"]): out["why"] = "days"
+    elif p["gb"] < need.get("min_gb", 0) or p["gb"] != need.get("exact_gb", p["gb"]): out["why"] = "volume"
     elif last and PACKS.get(last["pack_id"], {"gb": 0})["gb"] > p["gb"] and last["used_pct"] < 95: out["why"] = "below95"
     elif budget_q is not None and price > budget_q: out.update(why="budget", short_q=price - budget_q)
     elif out["wallet_q"] and wallet == "no": out.update(why="no_wallet", short_q=out["wallet_q"])

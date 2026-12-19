@@ -4,7 +4,7 @@ The account service has no transaction history, so these are candidates, never a
 tests/test_core.py checks every amount and stop command against the cited section.
 """
 import re
-from .kb import fold
+from .kb import ROWS, fold, plain
 
 # name, provider, period, amount (qəpik), SMS number, SMS text or USSD, source
 SERVICES = [
@@ -49,30 +49,45 @@ STOP_ALL = {"BG Mobile": ("4027", "VAS-02"), "Intellic": ("4011", "VAS-05"), "Be
 STOP_SOURCE = {"KIN-01": "KIN-04", "YAN-02": "YAN-06", "NET-12": "NET-14", "NET-13": "NET-14", "NET-09": "NET-10", "NET-01": "NET-07", "NET-02": "NET-07", "DM-01": "GEN-02"}
 
 _CHARGE = re.compile(r"tutul|tutur|tutub|cixil|cixir|cixib|cixar|yox olur|gedir|kesil|silin|azal|itir|odenis|abune|хара|спис|снима|uje|hara")
-_PERIOD = re.compile(r"her gun|hergun|gunluk|gunde|her ay|ayliq|ayda|her hefte|heftelik|hefted|28 gun|каждый|davamli|daim|tekrar|yene")
+_PERIOD = re.compile(r"\d+ (?:gun|hefte|ay)\w*(?: de)? bir|gun ?asiri|her gun|hergun|gunluk|gunde|her ay|ayliq|ayda|her hefte|heftelik|hefted|28 gun|каждый|davamli|daim|tekrar|yene")
 
 def amounts(text):
     """Money amounts in qəpik found in free text: '0,35 AZN', '35 qəpik', '1 manat 18 qəpik'."""
     t, out = fold(text), []
     for a, b in re.findall(r"(\d+)\s*(?:azn|manat|man)\s*(\d{1,2})\s*(?:qepik|qep)", t): out.append(int(a) * 100 + int(b))
     if not out:
-        for a, b in re.findall(r"(?<![\d*#])(\d{1,3})[.,](\d{1,2})(?![\d#])", t): out.append(int(a) * 100 + int(b.ljust(2, "0")))
+        for a, b in re.findall(r"(?<![\d*#])(\d{1,3})[.,](\d{1,2})(?![\d#]|\s*(?:gb|qb|mb|giq))", t): out.append(int(a) * 100 + int(b.ljust(2, "0")))
         for a in re.findall(r"(\d{1,3})\s*(?:qepik|qep|qəpik|коп)", t): out.append(int(a))
         for a in re.findall(r"(?<![\d.,])(\d{1,3})\s*(?:azn|manat|ман)", t): out.append(int(a) * 100)
     return list(dict.fromkeys(out))
 
+_MONTHLY_DAYS = {src: f"{m[1]} gün" for _, _, per, _, _, _, src in SERVICES if per == "ay" and (m := re.search(r"hər (\d+) gündən bir", ROWS[src]["text"]))}  # 'monthly' services whose section gives the exact interval
+
 def period(text):
-    """How often the charge is taken, if the message says so. '28 gün' and 'ay' are different periods."""
-    t = fold(text)
-    if re.search(r"28 gun|iyirmi sekkiz gun", t): return "28 gün"
-    if re.search(r"her heft|heftelik|hefted[ae]|hefte\w* bir|кажд\w* недел|every week|weekly", t): return "həftə"
-    if re.search(r"her ay|ayliq|\bayda|ayd?an bir|кажд\w* месяц|every month|monthly", t): return "ay"
-    if re.search(r"her gun|hergun|gunluk|gunde|gunasiri|кажд\w* день|every day|daily", t): return "gün"
-    return None
+    """How often the charge is taken, if the message says so: 'gün', 'həftə', 'ay' or 'N gün'. 28 days, 30 days and a month are three different periods."""
+    t = re.sub(r"\b(?:son|kecen|axirinci|последн\w*|last) \d+[ -]?\w+", " ", plain(text))  # 'in the last 30 days' is not how often
+    n, unit = r"(\d+)[ -]?(gun|hefte|дн|ден|недел|day|week)\w*", {"gun": 1, "дн": 1, "ден": 1, "day": 1, "hefte": 7, "недел": 7, "week": 7}
+    def every(m): days = int(m[1]) * unit[m[2]]; return {1: "gün", 7: "həftə"}.get(days, f"{days} gün")
+    if m := re.search(rf"(?:\bher|кажд\w*|every|раз в) {n}", t) or re.search(rf"{n}(?: de)? (?:bir|один|раз)\b", t): return every(m)
+    if re.search(r"gun ?asiri|через день|every other day", t): return "2 gün"
+    if m := re.search(r"\b(\d+) ay(?:dan|da)(?: de)? bir", t): return "ay" if m[1] == "1" else f"{m[1]} ay"
+    if re.search(r"her heft|hefted[ae]|hefte\w* bir|кажд\w* недел|every week|weekly", t): return "həftə"
+    if re.search(r"her ay|\bayda\b|ayd?an bir|кажд\w* месяц|every month|monthly", t): return "ay"
+    if re.search(r"her gun|hergun|(?<!\d )gunde\b|кажд\w* день|every day|daily", t): return "gün"
+    if m := re.search(n, t): return every(m)
+    return "həftə" if "heftelik" in t else "ay" if "ayliq" in t else "gün" if re.search(r"gunluk|gundelik", t) else None
 
 def about_charge(text):
     t = fold(text)
     return bool(_CHARGE.search(t) and (_PERIOD.search(t) or amounts(text)))
+
+_TROUBLE = re.compile(r"\b(?:legv|dayandir|yenilenme|imtina|sondur|sikayet|narazi|aldat|geri qaytar|qaytarin|pulum\w* (?:qaytar|hara|niye)|xeberim olmadan|cancel|stop|unsubscribe|complain|refund|отключ|отмен|жалоб|верните)\w*")
+_BUYS = re.compile(r"\b(?:al|alin|alim|alaq|almaq|aliram|gotur\w*|gotururem|aktiv (?:et|edin|ele|eleyin)|aktivlesdir\w*|qos|qosun|qosul\w*|buy|купи\w*|подключи\w*)\b")
+
+def about_trouble(text):
+    """An unexpected charge, a cancellation or a complaint, and no wish to buy: such a message must not be answered with a pack to buy."""
+    t = fold(text)
+    return not _BUYS.search(t) and bool(_TROUBLE.search(t) or about_charge(text) or amounts(text) and re.search(r"\bged\w*|getdi|cixdi|tutdu|azal", t))
 
 def find(text):
     """Candidates whose price equals an amount named in the message."""
@@ -80,6 +95,7 @@ def find(text):
     want = set(amounts(text))
     every = period(text)
     hits = [s for s in SERVICES if s[3] in want and (every is None or s[2] == every)]
+    if not hits: hits = [(*s[:2], every, *s[3:]) for s in SERVICES if s[3] in want and s[2] == "ay" and _MONTHLY_DAYS.get(s[6]) == every]
     if not hits and every == "ay": hits = [s for s in SERVICES if s[3] in want and s[2] == "28 gün"]  # "every month" is how people say 28 days; the period is shown as it is
     return [{"name": n, "provider": v, "period": per, "amount_q": q, "sms_to": to, "sms_text": txt,
              "source_ids": list(dict.fromkeys([src, STOP_SOURCE.get(src, src)]))} for n, v, per, q, to, txt, src in hits]

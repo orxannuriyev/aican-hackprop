@@ -84,7 +84,7 @@ function candidates(list) {
   const n = el("div", "found"); n.append(el("p", "maybe", "Ehtimal olunan xidmətlər"));
   for (const c of list) {
     const row = el("div", "cand"), d = el("div");
-    d.append(el("b", "", c.name), el("span", "", `${c.provider}, ${c.period === "gün" ? "gündə" : c.period === "ay" ? "ayda" : c.period === "28 gün" ? "28 gündən bir" : "həftədə"} ${azn(c.amount_q)} ₼`)); row.append(d);
+    d.append(el("b", "", c.name), el("span", "", `${c.provider}, ${c.period === "gün" ? "gündə" : c.period === "ay" ? "ayda" : c.period === "həftə" ? "həftədə" : c.period + "dən bir"} ${azn(c.amount_q)} ₼`)); row.append(d);
     if (c.sms_to) { const a = el("a", "", `${c.sms_to}-ə “${c.sms_text}”`); a.href = `sms:${c.sms_to}?&body=${encodeURIComponent(c.sms_text)}`; a.title = "SMS-i hazırla"; row.append(a); }
     else if (c.sms_text) { const a = el("a", "", c.sms_text); a.href = "tel:" + c.sms_text.replace("#", "%23"); row.append(a); }
     n.append(row);
@@ -242,7 +242,7 @@ async function call(payload) {
 const setBusy = b => { busy = b; document.body.toggleAttribute("data-busy", b); };
 async function send(message, quote) {
   message = message.trim(); if (!message || busy) return;
-  setBusy(true); rest(); $("send").disabled = true; const mine = run;
+  setBusy(true); rest(); $("send").disabled = true; const mine = run, pending = !!session && (!!quote || !!(card && !card.classList.contains("closed")) || message === "Alışın nəticəsini yoxla");
   const hello = log.querySelector(".hello"); if (hello) hello.remove();
   closeMenu(); $("next").replaceChildren(); mood("think");
   const me = el("div", "me new"); me.append(el("p", "", message));
@@ -256,7 +256,10 @@ async function send(message, quote) {
     const answer = render(d, account, Date.now()); answer.classList.add("new"); wait.replaceWith(answer); showAccount(d.account); remember(message, d); followUps(d); watch(d);
     mood(d.receipt ? "yes" : "idle"); if (d.receipt) setTimeout(() => { const pal = answer.querySelector(".pal"); if (pal) burst(pal); }, 350);
     if (d.total_ms != null) $("tech").textContent = `Cavab ${(d.total_ms / 1000).toFixed(2).replace(".", ",")} saniyəyə hazır oldu (${{ anthropic: "Claude", openai: "OpenAI", rule: "qayda, modelsiz", none: "ehtiyat rejimi" }[d.provider] || "yaddaş"}).`;
-  } catch { if (mine === run) { mood("idle"); wait.className = "bot"; wait.removeAttribute("aria-label"); wait.replaceChildren(prose("Bağlantı kəsildi, cavab gəlmədi. İnterneti yoxlayıb yenidən göndərin. Eyni alış iki dəfə ödənilmir.")); text.value = message; } }
+  } catch { if (mine === run) { mood("idle"); wait.className = "bot"; wait.removeAttribute("aria-label"); if (pending) {  // the answer to a possible payment is lost: its result is unknown here, so ask the account instead of sending the yes again
+    wait.replaceChildren(prose("Bağlantı kəsildi, alışın nəticəsi hələ bəlli deyil. Təsdiqi təkrar göndərməyin, əvvəlcə nəticəni yoxlayın."));
+    const b = el("button", "", "Alışın nəticəsini yoxla"); b.onclick = () => send("Alışın nəticəsini yoxla"); $("next").replaceChildren(b);
+  } else { wait.replaceChildren(prose("Bağlantı kəsildi, cavab gəlmədi. İnterneti yoxlayıb yenidən göndərin.")); text.value = message; } } }
   finally { if (mine === run) { setBusy(false); $("send").disabled = false; bottom(); if (matchMedia("(min-width:861px)").matches) text.focus(); } }
 }
 

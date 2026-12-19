@@ -33,6 +33,19 @@ def fold(s):
     s = s.replace("İ", "i").replace("I", "i")
     return unicodedata.normalize("NFKC", s).casefold().replace("\u0307", "").translate(_FOLD)
 
+_WORDS = {"sifir": 0, "bir": 1, "iki": 2, "uc": 3, "dord": 4, "bes": 5, "alti": 6, "yeddi": 7, "sekkiz": 8, "doqquz": 9, "on": 10, "iyirmi": 20, "otuz": 30, "qirx": 40, "elli": 50}
+_UNIT = r"(?:manat|azn|gb|qb|giq|mb|meqabayt|gun|hefte|saat|il\b|illik|ay\b|ayliq|aydan|yarim)"
+_SPELLED = re.compile(rf"\b(?:(on|iyirmi|otuz|qirx|elli) )?(sifir|bir|iki|uc|dord|bes|alti|yeddi|sekkiz|doqquz|on|iyirmi|otuz|qirx|elli)\b(?=\W+{_UNIT})")
+_MB = re.compile(r"(\d+)\s*(?:mb|meqabayt\w*|meqa|мб)(?![a-z])")
+
+def plain(m):
+    """Folded text with every quantity in one spelling: 'on beş manat' -> '15 manat', '3000 MB' -> '3 gb', '3,5 GB' -> '3.5 gb'."""
+    t = re.sub(r"\W*\b(?:zehmet olmasa|xahis (?:edirem|olunur))\b[^\w?]*", " ", fold(m))  # politeness is neither a condition nor a clause
+    t = _SPELLED.sub(lambda x: str(_WORDS.get(x[1], 0) + _WORDS[x[2]]), t)
+    t = re.sub(r"(\d+) yarim(?=\W+(?:gb|qb|giq))", r"\1.5", t)
+    t = _MB.sub(lambda x: f"{int(x[1]) / (1000 if int(x[1]) % 1000 == 0 or int(x[1]) % 512 else 1024):g} gb", t)
+    return re.sub(r"(\d+),(\d+)(?=\s*(?:gb|qb|гб|giq))", r"\1.\2", t).strip()
+
 _STOP = {"de", "bir", "ve", "ne", "ucun", "bu", "ki", "mi", "men", "ile", "da", "var", "nedir", "nece", "olar"}
 def tokens(s): return [w[:6] for w in re.findall(r"\w+", fold(s)) if w not in _STOP]
 

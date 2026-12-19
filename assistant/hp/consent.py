@@ -6,7 +6,7 @@ A refused yes costs one more question, a wrongly accepted one costs money, so an
 import re
 from .kb import fold
 from .rules import PACKS
-from .terms import NO_WALLET, _AMOUNT, _CLAUSE, _GB, _q, minimums, plain
+from .terms import NO_WALLET, _AMOUNT, _CLAUSE, _DAY, _GB, _q, durations, plain, volumes
 
 _YES = {"beli", "he", "hee", "tesdiq", "tesdiqleyirem", "raziyam", "razilasiram", "ok", "okay", "okey", "yes", "tamam", "aktivlesdir",
         "da", "да", "ага", "согласен", "согласна", "подтверждаю", "активируй"}
@@ -45,34 +45,44 @@ _ELSEWHERE = re.compile(r"\bkart(?:dan|imdan|la|imla|im)\b|\b(?:anam|atam|dost|q
 _SEVERAL = re.compile(r"\b(?:[2-9]|iki|uc|dord|bes) (?:dene|eded|defe)\w*|\bher ikisi\w*|\bikisini\b")
 _QUOTED = re.compile(r"[“”\"«»„‘][^“”\"«»„’]*[“”\"«»’]")
 
+_QUANTITY = re.compile(rf"\d+(?:\.\d+)?\s*{_GB}\w*|(?<![\d.,])\d+\W*{_DAY}\w*")  # a volume or a period; whatever is left is money or unclear
+# What may follow a number without a unit ('3 və 6 manat', '9-a al'). Any other noun ('6 saat', '3 nəfər') makes it a different thing.
+_AFTER = re.compile(r"\W*(?:$|\d|(?:ve|mobil\w*|pulqab\w*|balans\w*|bolgu\w*|qal\w*|[ay]?[aeiu]|[ny][aeiu]|lu[ky]?|li[ky]?|olan\w*)\b)")
+
 def _wrong_amount(t, offer, a):
-    """A number that is not in this offer, or is there but for something else ('6 manat olsa' when 6 is only the mobile share)."""
+    """A number that is not in this offer, or is there but for something else: '6 manat olsa' when 6 is only the mobile share, '6 gün' when it is money.
+    Volume, period, price and the two shares are compared each with its own kind."""
     p, left = PACKS[offer["pack_id"]], " qal" in t
+    if volumes(t) - {p["gb"]} or durations(t) - {p["days"]}: return True
+    t = _QUANTITY.sub(" ", t)
     share = {"mobil": offer["mobile_q"], "pulqab": offer["wallet_q"]}
     after = {"mobil": a["mobile_q"] - offer["mobile_q"], "pulqab": a["wallet_q"] - offer["wallet_q"]} if a else {}
-    whole = {_q(x) for x in re.findall(r"(\d+(?:[.,]\d{1,2})?)(?=\W+(?:ve |\+ ?)?\d|[\s-]*(?:azn|manat))", re.sub(rf"\d+\s*{_GB}\w*", " ", t))}
-    both_shares = min(share.values()) > 0 and whole == set(share.values())         # "6 and 3 manat": the split itself, without naming the purses
+    purses = bool(re.search(r"mobil|pulqab", t))
+    whole = {_q(x) for x in re.findall(r"(?<![\d.,])(\d+(?:[.,]\d{1,2})?)", t)}
+    both_shares = min(share.values()) > 0 and whole == set(share.values()) and re.search(r"\d\W+(?:manat\w*\W+|azn\W+)?(?:ve\W+)?\d", t)  # "6 and 3 manat": the split itself, without naming the purses
     for clause in _CLAUSE.split(t):
         if both_shares and not re.search(r"mobil|pulqab", clause): continue
-        for x in re.finditer(_AMOUNT, clause):
+        for x in re.finditer(r"\d+(?:[.,]\d+)?", clause):
+            money = re.match(_AMOUNT, clause[x.start():])
             near = sorted((abs(s.start() - x.start()), s[0][:6] if s[0][0] == "p" else "mobil") for s in re.finditer(r"mobil|pulqab", clause))
-            q, k = _q(x[1]), near[0][1] if near else None
-            fine = {share[k]} | ({after[k]} if left and after else set()) if k else {p["price_q"]} | (set(share.values()) if re.search(r"mobil|pulqab", t) else set())
+            q, k = _q(x[0]), near[0][1] if near else None
+            if k: fine = {share[k]} | ({after[k]} if left and after else set())
+            elif money: fine = {p["price_q"]} | (set(share.values()) if purses else set())
+            elif _AFTER.match(clause[x.end():]) or _ACTION.match(clause[x.end():].lstrip(" -")): fine = {p["price_q"], p["gb"] * 100}  # 'the 3 one', 'for 9'
+            else: return True
             if q not in fine: return True
-    terms = {p["gb"], p["days"], p["price_q"] / 100, *(v / 100 for v in share.values())} | ({v / 100 for v in after.values()} if left else set())
-    return bool({float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", t)} - terms)
+    return False
 
 def vetoes(m, offer, a=None):
     """Why this message is not a yes to this offer, or None. The reason is for the log."""
     t, p = plain(m), PACKS[offer["pack_id"]]
     but = _BUT.search(t)
-    gb, days = {int(x) for x in re.findall(rf"(\d+)\s*{_GB}", t)}, (7 if "heftelik" in t else 28 if re.search(r"\bayliq\b", t) else p["days"])
     if PROXY.search(t) or REPORTED.search(t): return "not_own_words"
     if not (plain_yes(m) or _AGREE.search(plain(_QUOTED.sub(" ", m)))): return "no_agreement"
     if "?" in m: return "question"
     if _REFUSAL.search(t): return "refusal"
     if _SEVERAL.search(t): return "several"                                         # the offer is for one pack
-    if gb - {p["gb"]} or days != p["days"] or minimums(m).get("min_gb", 0) > p["gb"]: return "other_pack"
+    if volumes(t) - {p["gb"]} or durations(t) - {p["days"]}: return "other_pack"
     if NO_WALLET.search(t): return "no_wallet"
     if offer["wallet_q"] and "mobil" in t and "pulqab" not in t or not offer["wallet_q"] and "pulqab" in t and not re.search(r"\b0(?:[.,]0+)?\b", t): return "other_source"
     if _wrong_amount(t, offer, a): return "other_amount"
