@@ -9,7 +9,7 @@ const still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 const swap = f => { if (!document.startViewTransition || still()) return f(); const t = document.startViewTransition(f); t.ready.catch(() => {}); t.finished.catch(() => {}); };  // a newer transition may skip this one
 const simka = cls => { const n = $("simka").content.firstElementChild.cloneNode(true); n.classList.add(cls); return n; };
 const mood = m => { document.body.dataset.mood = ""; void document.body.offsetWidth; document.body.dataset.mood = m; };
-const log = $("log"), text = $("text");
+const log = $("log"), text = $("text"), ASK = text.placeholder;
 let session = null, lastRequest = null, busy = false, card = null, account = null, run = 0;
 
 // ---------- account ----------
@@ -95,7 +95,39 @@ function evidence(list) {
   for (const x of list) { s.append(el("code", "", x.id)); dl.append(el("dt", "", x.title), el("dd", "", x.text)); }
   d.append(s, dl); return d;
 }
-function render(d, before) {
+const clock = t => new Date(t).toLocaleTimeString("az", { hour: "2-digit", minute: "2-digit" });
+const THUMB = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7.500 10.500 11.300 3c1.600 0 2.700 1.200 2.700 2.700v3.600h4.700a2 2 0 0 1 2 2.300l-1.200 7.200a2 2 0 0 1-2 1.700h-10zM7.500 10.500v10H4.800a1.300 1.300 0 0 1-1.300-1.300v-7.400a1.300 1.300 0 0 1 1.300-1.300z" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg>';
+const tell = row => fetch("/feedback", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(row) }).catch(() => {});  // never waited for
+let rating = null;                              // the answer whose "thumb down" sheet is open
+function foot(d, at, vote) {
+  const n = el("div", "foot"), sid = session, said = el("span", "said"); said.setAttribute("role", "status");
+  if (at) { const t = el("time", "", clock(at)); t.dateTime = new Date(at).toISOString(); n.append(t); }
+  if (!d.request_id) return n;
+  const pair = [["up", "Cavab faydalıdır"], ["down", "Cavab faydalı deyil"]].map(([v, name]) => {
+    const b = el("button", v); b.type = "button"; b.innerHTML = THUMB; b.title = name; b.setAttribute("aria-label", name); b.setAttribute("aria-pressed", vote === v); b.onclick = () => cast(v); return b;
+  });
+  const cast = v => {
+    pair.forEach(b => b.setAttribute("aria-pressed", b.classList.contains(v)));
+    tell({ session_id: sid, request_id: d.request_id, kind: "rating", value: v }); setVote(sid, d.request_id, v);
+    said.textContent = v === "up" ? "Təşəkkür edirik" : "";
+    if (v === "down") { rating = { sid, rid: d.request_id, said }; $("rate-form").reset(); drawRate(); $("rate").showModal(); }
+  };
+  n.append(...pair, said); return n;
+}
+function drawRate() {
+  const f = new FormData($("rate-form")); $("comment-count").textContent = `${$("comment").value.length}/255`;
+  $("rate-go").disabled = !f.get("reason") && !$("comment").value.trim();
+}
+$("rate-form").oninput = drawRate;
+$("rate").onclose = () => {
+  if ($("rate").returnValue === "go" && rating) {
+    const f = new FormData($("rate-form"));
+    tell({ session_id: rating.sid, request_id: rating.rid, kind: "rating", value: "down", reason: f.get("reason"), comment: f.get("comment") });
+    rating.said.textContent = "Rəyiniz göndərildi, təşəkkür edirik";
+  }
+  $("rate").returnValue = ""; rating = null;
+};
+function render(d, before, at, vote) {
   const n = el("article", "bot");
   n.append(prose(d.reply));
   if (d.receipt) { closeCard("Təsdiqləndi"); n.append(receiptCard(d.receipt, before, d.account)); }
@@ -109,6 +141,7 @@ function render(d, before) {
     n.append(b);
   }
   if (d.sources && d.sources.length) n.append(evidence(d.sources));
+  n.append(foot(d, at, vote));
   return n;
 }
 function followUps(d) {                         // one tap for the questions people ask next
@@ -139,13 +172,15 @@ function remember(message, d) {
   if (!d.session_id) return;
   const list = chats(), old = list.find(c => c.id === d.session_id), c = old || { id: d.session_id, title: safe(message).slice(0, 80), fixture: $("fixture").value, turns: [] };
   const { reply, sources, offer, receipt, account, charges, request_id } = d;
-  c.turns = [...c.turns, { m: safe(message), d: { reply, sources, offer, receipt, account, charges, request_id } }].slice(-40); c.at = Date.now();
+  c.turns = [...c.turns, { m: safe(message), t: Date.now(), d: { reply, sources, offer, receipt, account, charges, request_id } }].slice(-40); c.at = Date.now();
   keep([c, ...list.filter(x => x !== old)]); current(c.id); listChats();
 }
+const change = (id, f) => { const list = chats(), c = list.find(x => x.id === id); if (c) { f(c); keep(list); } };
+const setVote = (id, rid, v) => change(id, c => { const t = c.turns.find(x => x.d.request_id === rid); if (t) t.v = v; });
 function open(c) { swap(() => show(c)); }
 function show(c) {
-  run++; $("next").replaceChildren(); busy = false; card = null; session = c.id; $("send").disabled = false; log.replaceChildren(); $("fixture").value = c.fixture;
-  for (const t of c.turns) { const me = el("div", "me"); me.append(el("p", "", t.m)); log.append(me, render(t.d, null)); }
+  run++; rest(); $("next").replaceChildren(); setBusy(false); card = null; session = c.id; $("send").disabled = false; log.replaceChildren(); $("fixture").value = c.fixture;
+  for (const t of c.turns) { const me = el("div", "me"); me.append(el("p", "", t.m)); log.append(me, render(t.d, null, t.t, t.v)); }
   const last = [...c.turns].reverse().find(t => t.d.account);
   lastRequest = c.turns.at(-1).d.request_id || null; $("replay").disabled = !lastRequest;
   delete $("mobile").dataset.q; delete $("wallet").dataset.q; if (last) showAccount(last.d.account);
@@ -201,9 +236,10 @@ async function call(payload) {
   const r = await fetch("/ui/message", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
   if (!r.ok) throw new Error(r.status); return r.json();
 }
+const setBusy = b => { busy = b; document.body.toggleAttribute("data-busy", b); };
 async function send(message) {
   message = message.trim(); if (!message || busy) return;
-  busy = true; $("send").disabled = true; const mine = run;
+  setBusy(true); rest(); $("send").disabled = true; const mine = run;
   const hello = log.querySelector(".hello"); if (hello) hello.remove();
   closeMenu(); $("next").replaceChildren(); mood("think");
   const me = el("div", "me new"); me.append(el("p", "", message));
@@ -214,15 +250,15 @@ async function send(message) {
     if (mine !== run) return;
     if (d.session_id) session = d.session_id;
     lastRequest = d.request_id || null; $("replay").disabled = !lastRequest;
-    const answer = render(d, account); answer.classList.add("new"); wait.replaceWith(answer); showAccount(d.account); remember(message, d); followUps(d);
+    const answer = render(d, account, Date.now()); answer.classList.add("new"); wait.replaceWith(answer); showAccount(d.account); remember(message, d); followUps(d); watch(d);
     mood(d.receipt ? "yes" : "idle"); if (d.receipt) setTimeout(() => { const pal = answer.querySelector(".pal"); if (pal) burst(pal); }, 350);
     if (d.total_ms != null) $("tech").textContent = `Cavab ${(d.total_ms / 1000).toFixed(2).replace(".", ",")} saniyəyə hazır oldu (${{ anthropic: "Claude", openai: "OpenAI", rule: "qayda, modelsiz", none: "ehtiyat rejimi" }[d.provider] || "yaddaş"}).`;
   } catch { if (mine === run) { mood("idle"); wait.className = "bot"; wait.removeAttribute("aria-label"); wait.replaceChildren(prose("Bağlantı kəsildi, mesaj çatmadı. İnterneti yoxlayıb yenidən göndərin.")); text.value = message; } }
-  finally { if (mine === run) { busy = false; $("send").disabled = false; bottom(); if (matchMedia("(min-width:861px)").matches) text.focus(); } }
+  finally { if (mine === run) { setBusy(false); $("send").disabled = false; bottom(); if (matchMedia("(min-width:861px)").matches) text.focus(); } }
 }
 
 async function fresh() {
-  run++; session = lastRequest = card = null; busy = false; current(null); $("send").disabled = false; $("replay").disabled = true;
+  run++; rest(); session = lastRequest = card = null; setBusy(false); current(null); $("send").disabled = false; $("replay").disabled = true;
   swap(() => { log.replaceChildren(hello()); $("next").replaceChildren(); listChats(); });
   try { const a = await (await fetch("/ui/account/" + $("fixture").value)).json(); delete $("mobile").dataset.q; delete $("wallet").dataset.q; showAccount(a); } catch { /* shown after the first reply */ }
 }
@@ -235,9 +271,26 @@ function alive(s) {                             // small idle actions, one at a 
   const t = setInterval(() => { if (!s.isConnected) clearInterval(t); else if (!document.hidden && !s.dataset.act) { const c = acts.filter(a => a !== last); act(c[Math.floor(Math.random() * c.length)]); } }, 4200);
   return s;
 }
+const mem = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ""; v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch { /* private mode: greet without a name */ } return ""; };
+const tidyName = s => { const w = s.replace(/[^\p{L}\p{M}' -]/gu, " ").trim().replace(/\s+/g, " ").slice(0, 24).trim(); return w.replace(/(^|[ -])\p{L}/gu, c => c.toLocaleUpperCase("az")); };
+const myName = () => tidyName(mem("aican.name")), skipped = () => mem("aican.noname") === "1";
+function nameForm(draw, name) {
+  const f = el("form", "name"), id = "my-name", l = el("label", "", "Sizə necə müraciət edim?"), i = el("input"), ok = el("button", "solid", "Yadda saxla"), no = el("button", "plain", name ? "Adımı sil" : "Keç");
+  l.htmlFor = i.id = id; i.maxLength = 24; i.autocomplete = "given-name"; i.placeholder = "Adınız"; i.value = name; i.enterKeyHint = "done"; no.type = "button";
+  const line = el("div"); line.append(i, ok, no); f.append(l, line);
+  f.onsubmit = e => { e.preventDefault(); const v = tidyName(i.value); if (!v) return i.focus(); mem("aican.name", v); mem("aican.noname", ""); swap(() => draw(false)); };
+  no.onclick = () => { mem("aican.name", ""); mem("aican.noname", "1"); swap(() => draw(false)); };
+  return f;
+}
 function hello() {                              // the quick actions are laid out like the contacts of a SIM chip
   const h = el("div", "hello"), t = el("div", "greet"), chip = el("div", "chip");
-  t.append(el("h2", "", "Salam, mən AICan. Nə lazımdır?"), el("p", "", "Yazın və ya seçin. Siz təsdiqləməyincə pul tutulmur."));
+  const draw = asking => {                      // the name stays in this tab: it is never sent to the server
+    const name = myName(), head = el("h2", "", name ? `Salam, ${name}!` : "Salam!");
+    t.replaceChildren(head, el("p", "lead", "AICan xidmətinizdədir."), el("p", "", "Yazın və ya seçin. Siz təsdiqləməyincə pul tutulmur."));
+    if (asking || (!name && !skipped())) t.append(nameForm(draw, name));
+    else { const b = el("button", "rename", name ? "Adı dəyiş" : "Adımı yazım"); b.onclick = () => { draw(true); t.querySelector("input").focus(); }; t.append(b); }
+  };
+  draw(false);
   const pads = STARTERS.map(([label, message]) => { const b = el("button", "pad", label); b.onclick = () => message ? send(message) : $("charge").showModal(); return b; });
   const core = el("button", "pad core"); core.append(el("b", "", "Paket seç"), el("span", "", "Büdcənizə uyğun olanı tapın"));
   const bars = el("div", "mini"); bars.setAttribute("aria-hidden", "true"); for (const k of ["NET-09", "NET-01", "NET-02"]) { const i = el("i"); i.style.height = PACKS[k].gb / 6 * 100 + "%"; bars.append(i); } core.prepend(bars);
@@ -271,6 +324,74 @@ function drawPicker() {
 $("budget").oninput = drawPicker;
 $("picker").onclose = () => { if ($("picker").returnValue === "go" && pick) send(`${PACKS[pick].days === 7 ? "Həftəlik" : "28 günlük"} ${PACKS[pick].gb} GB internet al`); $("picker").returnValue = ""; };
 
+// ---------- quick actions: every one of them ends as an ordinary message, so the offer and consent rules stay the same ----------
+const V = "#6a35b8", C = "#1398ad", line = (d, c = V) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+const QUICK = [
+  ["Balansım", "Balansımda nə qədər pul var?", line("M4 8.500A2.500 2.500 0 0 1 6.500 6H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 8.500C4 6 6 4.500 8 4h9") + line("M21 11h-4a2 2 0 0 0 0 4h4", C)],
+  ["İnternet paketi al", () => openPicker(), line("M6 20v-5M12 20v-9") + line("M18 20V4", C)],
+  ["Paketimin istifadəsi", "Əlavə internet paketim var? Nə qədəri istifadə olunub, nə qədəri qalıb?", line("M4.500 17.500a8.500 8.500 0 1 1 15 0") + line("m12 14 4-4.500", C)],
+  ["Pulum hara gedir?", () => $("charge").showModal(), line("M16.500 16.500 21 21M18 10.500a7.500 7.500 0 1 1-15 0 7.500 7.500 0 0 1 15 0z") + line("M8 10.500h5", C)],
+  ["Abunəlikləri dayandır", "Balansımdan pul çıxan ödənişli abunəlikləri necə dayandırım?", line("M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9z") + line("m9 9 6 6M15 9l-6 6", C)],
+  ["Rominq", "Xaricə gedirəm, rominqi necə aktivləşdirim?", line("M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zM3.500 9.500h17M3.500 14.500h17") + line("M12 3c-5 5.500-5 12.500 0 18 5-5.500 5-12.500 0-18z", C)],
+  ["eSIM və SIM kart", "Nömrəmi eSIM-ə necə keçirə bilərəm?", line("M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z") + line("M9 12h6v5H9zM12 12v5", C)],
+  ["Operatorla əlaqə", "Canlı operatorla necə əlaqə saxlaya bilərəm?", line("M4 14v-2a8 8 0 0 1 16 0v2M4 13h3v6H5.500A1.500 1.500 0 0 1 4 17.500zM20 13h-3v6h1.500a1.500 1.500 0 0 0 1.500-1.500z") + line("M18 19c-1 1.500-2.500 2-5 2", C)],
+];
+for (const box of document.querySelectorAll(".quick")) for (const [name, act, art] of QUICK) {
+  const b = el("button"); b.type = "button"; b.innerHTML = `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">${art}</svg>`; b.append(el("span", "", name));
+  b.onclick = () => { if (busy) return; $("quick").close(); typeof act === "string" ? send(act) : act(); }; box.append(b);
+}
+$("open-quick").onclick = () => $("quick").showModal();
+for (const s of document.querySelectorAll(".sheet")) {
+  s.querySelector(".x").onclick = () => s.close();
+  s.addEventListener("click", e => { if (e.target === s) { const r = s.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) s.close(); } });
+  const h = s.querySelector(".sheet-head"); let y = null;  // on a phone the sheet can be pulled down
+  h.onpointerdown = e => { if (innerWidth > 860 || e.target.closest("button")) return; y = e.clientY; h.setPointerCapture(e.pointerId); };
+  h.onpointermove = e => { if (y !== null) s.style.translate = `0 ${Math.max(0, e.clientY - y)}px`; };
+  h.onpointerup = h.onpointercancel = e => { if (y === null) return; const far = e.type === "pointerup" && e.clientY - y > 80; y = null; s.style.translate = ""; if (far) s.close(); };
+}
+
+// ---------- "did that solve it?": once per topic, only when the person is idle and nothing is waiting for an answer ----------
+const IDLE = 75000;
+let due = null, idle = 0;
+const asked = () => chats().find(c => c.id === session)?.asked || [];
+const rest = () => { clearTimeout(idle); due = null; for (const q of log.querySelectorAll(".solved .choose")) (q.parentNode.classList.contains("check") ? q.parentNode : q).remove(); };  // an ignored question leaves no trace
+const topic = d => d.receipt ? "alış" : d.sources?.map(x => x.id.split("-")[0]).find(k => k !== "HP" && k !== "SUP");  // being sent to support is already the next step
+function watch(d) {                             // an offer, an open question or a refusal is not a finished topic
+  if (d.offer || !d.request_id || !topic(d) || /\?\s*$/.test(d.reply) || asked().includes(topic(d))) return;
+  due = { topic: topic(d), rid: d.request_id, sid: session }; touch();
+}
+const touch = () => { clearTimeout(idle); if (due) idle = setTimeout(() => ready() ? solved() : touch(), IDLE); };
+const ready = () => due && due.sid === session && !busy && !card && !text.value.trim() && !document.hidden && !document.querySelector("dialog[open]");
+for (const e of ["pointerdown", "keydown", "wheel", "touchmove"]) addEventListener(e, () => due && touch(), { passive: true });
+document.addEventListener("visibilitychange", () => due && touch());
+function aside(s, options) {                    // a line the page says by itself; it never goes to the assistant's memory
+  const n = el("article", "bot new solved"), c = el("div", "choose"); n.append(prose(s));
+  for (const [name, act, main] of options) { const b = el("button", main ? "main" : "", name); b.type = "button"; b.onclick = act; c.append(b); }
+  if (options.length) n.append(c); log.append(n); bottom(); return n;
+}
+function answerAside(n, s) { n.classList.remove("check"); n.querySelector(".choose").remove(); const me = el("div", "me new"); me.append(el("p", "", s)); log.append(me); }
+function solved() {
+  const { topic, rid, sid } = due; due = null; $("next").replaceChildren();
+  change(sid, c => c.asked = [...new Set([...(c.asked || []), topic])]);
+  const YES = "Bəli, problem həll olundu", NO = "Xeyr, əlavə köməyə ehtiyacım var", log_ = value => tell({ session_id: sid, request_id: rid, kind: "resolution", value });
+  const n = aside("Sualınıza cavab verə bildimmi?", [
+    [YES, () => { log_("yes"); answerAside(n, YES); mood("yes"); aside("Əla! Başqa sualınız olsa, buradayam.", []); }, true],
+    [NO, () => {
+      log_("no"); answerAside(n, NO);
+      const k = aside("Başa düşdüm. Sualı bir az fərqli yazsanız, yenidən baxım. İstəsəniz, operatorla əlaqə yolunu və ona deyiləcək qısa xülasəni hazırlayım.", [
+        ["Sualı dəqiqləşdirim", () => { k.querySelector(".choose").remove(); text.placeholder = "Nə çatmadı? Bir cümlə ilə yazın"; text.focus(); }],
+        ["Operatorla əlaqə", () => send("Cavab problemimi həll etmədi. Canlı operatorla necə əlaqə saxlayım? Söhbətimizə əsasən operator üçün qısa xülasə də yaz.")],
+      ]);
+    }],
+  ]);
+  n.classList.add("check");
+}
+$("ask-now").onclick = () => {                  // for the demo: the same question without the wait, under the same rules
+  const c = chats().find(x => x.id === session), d = c?.turns.at(-1)?.d;
+  if (!due && d && !d.offer && d.request_id && topic(d)) due = { topic: topic(d), rid: d.request_id, sid: session };
+  if (due && !card && !busy) { clearTimeout(idle); closeMenu(); solved(); } else $("tech").textContent = "Əvvəlcə sual verin. Təklif gözləyərkən bu sual göstərilmir.";
+};
+
 // ---------- voice ----------
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (Speech) {
@@ -280,7 +401,7 @@ if (Speech) {
     rec = new Speech(); rec.lang = "az-AZ"; rec.interimResults = true; mic.setAttribute("aria-pressed", "true"); text.placeholder = "Danışın, yazıram";
     rec.onresult = e => { text.value = [...e.results].map(x => x[0].transcript).join(""); text.oninput(); };
     rec.onerror = e => { if (e.error !== "aborted" && e.error !== "no-speech") text.placeholder = "Mikrofon açılmadı, yazın"; };
-    rec.onend = () => { rec = null; mic.setAttribute("aria-pressed", "false"); if (text.placeholder === "Danışın, yazıram") text.placeholder = "Sualınızı yazın"; text.focus(); };
+    rec.onend = () => { rec = null; mic.setAttribute("aria-pressed", "false"); if (text.placeholder === "Danışın, yazıram") text.placeholder = ASK; text.focus(); };
     rec.start();
   };
 }
@@ -293,7 +414,7 @@ if (matchMedia("(hover:hover)").matches && !still()) addEventListener("pointermo
   }
 }, { passive: true });
 
-$("form").onsubmit = e => { e.preventDefault(); const m = text.value; if (!m.trim() || busy) return; text.value = ""; text.style.height = ""; send(m); };
+$("form").onsubmit = e => { e.preventDefault(); const m = text.value; if (!m.trim() || busy) return; text.value = ""; text.placeholder = ASK; text.style.height = ""; send(m); };
 text.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("form").requestSubmit(); } };
 text.oninput = () => { text.style.height = "auto"; text.style.height = text.scrollHeight + "px"; };
 $("fresh").onclick = fresh; $("fixture").onchange = fresh;
@@ -303,7 +424,6 @@ $("replay").onclick = async () => {
   try { const d = await call({ message: "təkrar", session_id: session, replay: lastRequest }); $("tech").textContent = d.replayed ? "Eyni cavab yaddaşdan gəldi. Hesab xidmətinə yeni ödəniş sorğusu getmədi." : "Təkrar alınmadı."; }
   catch { $("tech").textContent = "Bağlantı kəsildi. Yenidən yoxlayın."; }
 };
-$("open-charge").onclick = () => $("charge").showModal();
 $("charge").onclose = () => {
   if ($("charge").returnValue !== "go") return;
   const p = new FormData($("charge-form")).get("period"), a = $("amount").value.replace(".", ",");

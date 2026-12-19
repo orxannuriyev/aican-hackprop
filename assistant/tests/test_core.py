@@ -89,4 +89,19 @@ class InventedCodes(unittest.TestCase):
         from hp.engine import known_codes
         for r in kb.ROWS.values(): self.assertFalse(known_codes(r["text"], "")[1])
 
+class Feedback(unittest.TestCase):
+    ok = {"session_id": "s", "request_id": "r", "kind": "rating", "value": "down", "reason": "wrong", "comment": "x"}
+    def test_private_details_are_masked_and_length_is_capped(self):
+        from hp.feedback import clean
+        c = clean({**self.ok, "comment": "Nömrəm 050 123 45 67, kart 4169-7388-1234-5678, a.b@mail.az, 3 GB 9 manat"})[6]
+        for bad in ("050", "4169", "mail"): self.assertNotIn(bad, c)
+        self.assertIn("3 GB 9 manat", c); self.assertEqual(len(clean({**self.ok, "comment": "a" * 900})[6]), 255)
+    def test_session_id_is_not_passed_on_as_the_label(self):
+        from hp.feedback import anonymous
+        self.assertNotIn("s_abc", anonymous("s_abc")); self.assertEqual(anonymous("a"), anonymous("a")); self.assertNotEqual(anonymous("a"), anonymous("b"))
+    def test_invalid_requests_are_refused(self):
+        from hp.feedback import clean
+        for d in (None, [], {}, {**self.ok, "value": "yes"}, {**self.ok, "kind": ["rating"]}, {**self.ok, "session_id": ""}, {**self.ok, "request_id": "r" * 201}, {**self.ok, "value": ["up"]}): self.assertIsNone(clean(d))
+        self.assertEqual(clean({**self.ok, "value": "up"})[5:], (None, None)); self.assertIsNone(clean({**self.ok, "reason": "<b>"})[5])
+
 if __name__ == "__main__": unittest.main()

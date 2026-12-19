@@ -52,6 +52,9 @@ def claim_activation(sid, quote, rid, pack, version, mobile_q, wallet_q):
     return _run("select hp.claim_activation(%s,%s,%s,%s,%s,%s,%s)",
                 (sid, quote, rid, pack, version, mobile_q, wallet_q))
 
+def save_feedback(sid, rid, label, kind, value, reason, comment):
+    return _run("select hp.save_feedback(%s,%s,%s,%s,%s,%s,%s)", (sid, rid, label, kind, value, reason, comment))
+
 def settle_activation(sid, quote, status, receipt_id=None, detail=None):
     return _run("""with u as (update hp.activations set status=%s, receipt_id=%s, detail=%s, updated_at=now()
                    where session_id=%s and quote_request_id=%s returning 1) select count(*) from u""",

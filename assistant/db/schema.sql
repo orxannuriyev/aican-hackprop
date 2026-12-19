@@ -30,6 +30,19 @@ create table if not exists hp.activations(
   created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
   unique (session_id, quote_request_id));   -- one activation attempt per offer, ever
 
+-- Thumbs and "was it solved?" from the web chat. session_label is a keyed hash, never the session id itself.
+create table if not exists hp.feedback(
+  id            bigint generated always as identity primary key,
+  session_label text not null,
+  request_id    text not null,               -- which answer was rated
+  kind          text not null check (kind in ('rating','resolution')),
+  value         text not null check (value in ('up','down','yes','no')),
+  reason        text check (reason in ('wrong','tone','not_asked','other')),
+  comment       text check (char_length(comment) <= 255),
+  created_at    timestamptz not null default now(), updated_at timestamptz not null default now(),
+  unique (session_label, request_id, kind)); -- a changed mind replaces the first vote
+
+alter table hp.feedback enable row level security;
 alter table hp.sessions enable row level security;
 alter table hp.requests enable row level security;
 alter table hp.activations enable row level security;
@@ -86,6 +99,19 @@ begin
   insert into hp.activations(session_id, quote_request_id, request_id, pack_id, version, mobile_q, wallet_q)
     values (p_sid, p_quote, p_rid, p_pack, p_version, p_mobile, p_wallet) on conflict do nothing;
   return found;
+end $$;
+
+-- Only an answer that was really given can be rated, so the public endpoint cannot be used to fill the table.
+create or replace function hp.save_feedback(p_sid text, p_rid text, p_label text, p_kind text,
+  p_value text, p_reason text, p_comment text) returns boolean
+language plpgsql as $$
+begin
+  if not exists (select 1 from hp.requests where session_id = p_sid and request_id = p_rid and status = 'done') then return false; end if;
+  insert into hp.feedback as f (session_label, request_id, kind, value, reason, comment)
+    values (p_label, p_rid, p_kind, p_value, p_reason, p_comment)
+    on conflict (session_label, request_id, kind) do update set
+      value = excluded.value, reason = excluded.reason, comment = excluded.comment, updated_at = now();
+  return true;
 end $$;
 
 -- Pin the search path so these functions cannot be redirected to look-alike objects.

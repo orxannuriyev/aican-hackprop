@@ -5,7 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from hp import account as acc, db, engine, kb, llm, rag
+from hp import account as acc, db, engine, feedback, kb, llm, rag
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 PUBLIC = Path(__file__).resolve().parent / "public"
@@ -58,6 +58,16 @@ async def ui_account(fixture: str):
     rows = json.loads((kb.ROOT / "kb" / "demo_accounts.json").read_text(encoding="utf-8"))
     a = rows.get(fixture)
     return UTF8({**{k: v for k, v in a.items() if k != "fault"}, "version": 1} if a else {"error": "unknown"}, 200 if a else 404)
+
+@app.post("/feedback")
+async def rate(request: Request):
+    """Thumbs and "was it solved?" from the web chat. Best effort: the page never waits for it."""
+    row = feedback.clean(await body(request, 4096))
+    if not row: return UTF8({"ok": False}, 400)
+    try: return UTF8({"ok": bool(await run_in_threadpool(db.save_feedback, *row))})
+    except Exception as e:
+        engine.log("feedback_error", error=type(e).__name__)
+        return UTF8({"ok": False})
 
 _warmed = [0.0]
 @app.get("/health")
