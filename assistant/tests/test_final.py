@@ -200,8 +200,17 @@ cases(UnclearYes, "a_cancellation_closes_the_offer", ["bəli, ləğv et", "tamam
 cases(UnclearYes, "a_clear_yes_still_pays", ["Bəli", "oldu, al", "Bəli, 9 manata al", "Bəli, pulqabımdan 3 manat tut", "hə al getsin", "Təsdiq edirəm", "да, подключи", "yes, activate it", "Bəli, 6 manat mobil, 3 manat pulqabından", "Razıyam, davam et", "Təsdiq edirəm, 6 manat mobil balansdan, 3 manat pulqabından tutun, tarifim isə dəyişməsin"],
       lambda self, m: (lambda w: (setattr(w, "model", decision("confirm", "NET-01")), w.say(m), self.assertEqual((w.bought, w.a["mobile_q"], w.a["wallet_q"]), (1, 0, 200), m)))(offered("split")))
 
-cases(UnclearYes, "another_division_never_pays", ["Bəli, hamısını balansdan tut", "Bəli, hamısını pulqabından tut", "Bəli, tam məbləği pulqabından tut", "Bəli, yalnız pulqabından tut", "Bəli, 3 manat balansdan, 6 manat pulqabından tut"],
+cases(UnclearYes, "another_division_never_pays", ["Bəli, hamısını balansdan tut", "Bəli, hamısını pulqabından tut", "Bəli, tam məbləği pulqabından tut", "Bəli, yalnız pulqabından tut", "Bəli, pulqabından: 9 manat tut", "Bəli, məbləği pulqabından tut", "Bəli, 3 manat balansdan, 6 manat pulqabından tut"],
       lambda self, m: (lambda w: (setattr(w, "model", decision("confirm", "NET-01")), w.say(m), self.assertEqual(w.bought, 0, m)))(offered("split")))
+
+def eased(first, then):
+    """A limit stands in the way, the next message eases it: the pack is offered, the old limit is gone."""
+    def run(self, _):
+        w = World("split", decision("offer", "NET-01")); w.say(first); self.assertIsNone(w.state.get("offer")); w.say(then)
+        self.assertEqual((w.state.get("offer") or {}).get("pack_id"), "NET-01", then); self.assertNotIn("budget_q", w.state["prefs"])
+    return run
+cases(UnclearYes, "wallet_floor_eased", ["x"], eased("28 günlük 3 GB istəyirəm, pulqabımda 2,01 AZN qalsın", "2 manat qalsa da olar"))
+cases(UnclearYes, "wallet_limit_raised", ["x"], eased("28 günlük 3 GB istəyirəm, pulqabımdan maksimum 2,50 AZN istifadə et", "Yaxşı, limiti 3 manata qaldırıram"))
 
 cases(UnclearYes, "a_natural_yes_still_pays", ["Bəli təsdiq edirəm 6 manat balansdan 3 manat pulqabından", "Hə, istəyirəm", "Bəli, mən bu paketi istəyirəm", "Bəli, şərtlərlə tanış oldum, razıyam", "Bəli, anladım, təsdiq edirəm", "Bəli, hər şey aydındır, aktiv et", "Bəli, hər iki balansdan tutulmasına razıyam",
                                                "Pulqabından istifadəyə razıyam, aktiv edin", "Bəli, pulqabından 3 AZN istifadə etməyə icazə verirəm", "Bəli, 28 günlük 3 GB paketi 9 AZN-ə aktiv edin", "Bəli, göstərdiyiniz şərtlərlə təsdiqləyirəm",

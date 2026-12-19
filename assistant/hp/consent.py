@@ -121,7 +121,7 @@ def _wrong_amount(t, offer, a, limits_kept=False):
     named = [x[:6] if x[0] == "p" else "mobil" for x in re.findall(r"mobil|pulqab|(?<!mobil )(?<!pulqabi )\bbalans", t)]
     sums = [q for q in (_q(x) for x in re.findall(r"(?<![\d.,])(\d+(?:[.,]\d{1,2})?)", t)) if q != p["price_q"]]
     if not left and min(share.values()) > 0 and sorted(named) == ["mobil", "pulqab"] and len(sums) == 2: return [share[k] for k in named] != sums  # both purses and both sums, in the same order
-    for clause in (x for c in _CLAUSE.split(t) for x in (c or "").split(":")):
+    for clause in (x for c in _CLAUSE.split(t) for x in re.split(r":(?=.*(?:mobil|pulqab|balans))", c or "")):  # '9 AZN: 6 mobil, 3 pulqabı', but 'pulqabından: 9' stays together
         if both_shares and not re.search(r"mobil|pulqab", clause): continue
         if limits_kept and clause and _limit(clause): continue  # a limit the offer keeps: its number is not the price or a share
         for x in re.finditer(r"\d+(?:[.,]\d+)?", clause):
@@ -162,7 +162,7 @@ def one_purse(t, offer):
     if min(offer["mobile_q"], offer["wallet_q"]) <= 0: return None
     wallet, mobile = "pulqab" in t, bool(re.search(r"mobil|(?<!pulqabi )\bbalans", t))
     if wallet == mobile or re.search(r"\bqalan|\bcat(?:is)?m[ai]|\biki balans", t): return None
-    if _ALL_OF_IT.search(t): return "other_source"
+    if _ALL_OF_IT.search(t) or not re.search(r"\d", t) and re.search(r"\b(?:mebleg\w*|pulu\w*|qiymet\w*|odenis\w*)\b", t): return "other_source"  # 'the amount from the wallet' is the whole amount
     return "condition" if mobile and not re.search(r"\d", t) else None  # "use my wallet too": the mobile balance always goes first
 
 def vetoes(m, offer, a=None):

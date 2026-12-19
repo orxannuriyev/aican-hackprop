@@ -408,11 +408,18 @@ def beside_refusal(side, pack_id, message):
     pitch = p and re.compile(rf"\b{p['gb']} gb\b.*\b{p['price_q'] // 100}(?:,00)? (?:azn|manat)")
     return " ".join(s for s in re.split(r"(?<=[.!?])\s+", side) if s and not _IMPOSSIBLE.search(t := kb.fold(s)) and not (pitch and pitch.search(t) and not _ASKS_PRICE.search(kb.fold(message))))
 
-def remember(prefs, d, message, offer, about_wallet=False):
+def remember(prefs, d, message, offer, cause=None):
     """Updates the remembered conditions. The subscriber's words, read by code, come first; the model fills in what the code did not recognise
-    and may change a remembered condition only when the message is about it, or when the last refusal was about the wallet (about_wallet): "then take 3 from there"."""
-    t = terms.plain(message)
+    and may change a remembered condition only when the message is about it, or when the last refusal was about it (cause): "then take 3 from there"."""
+    t, about_wallet = terms.plain(message), cause in ("no_wallet", "wallet_cap")
     terms.update(prefs, message)
+    sums, limit = terms.amounts(t), {"wallet_cap": "wallet_cap_q", **{k[:-2]: k for k in terms.FLOORS}}.get(cause)
+    if limit and len(sums) == 1 and "?" not in message and not re.search(r"budce|umumi|paket|\bolan|\bmobil" if cause == "wallet_cap" else r"budce|umumi|paket|\bolan", t) and (cause == "wallet_cap" or " qal" in t):
+        prefs[limit] = sums[0]  # "2 manat qalsa da olar", "limiti 3 manata qaldırıram" right after a refusal: the answer is about the very limit that stood in the way
+        for k in terms.FLOORS:
+            if k != limit and cause != "wallet_cap" and prefs.get(k) == sums[0]: prefs.pop(k)
+        if cause == "wallet_cap": prefs["wallet"] = "ask"
+        return
     cap, said, wallet = terms.wallet_cap(message), terms.budget(message), d.get("wallet", "keep")
     if cap is not None: prefs["wallet_cap_q"], prefs["wallet"] = cap, "ask"  # "at most 2 manat from the wallet" is a limit, not a refusal
     elif terms.ASK_FIRST.search(t):  # "not without asking me": every offer asks anyway
@@ -425,7 +432,7 @@ def remember(prefs, d, message, offer, about_wallet=False):
             for k in ("wallet_cap_q", "wallet_floor_q"): prefs.pop(k, None)
     if _LIFTED.search(t) and not _THIS_ONE.search(t) and cap is None and not terms.floors(message): prefs.pop("wallet_cap_q", None)  # "no limit any more" lifts the limit on the wallet as well
     own = terms._without_wallet(t)  # the wallet limit and the total budget are two independent conditions: neither may replace the other
-    if said is None and offer and (q := terms.counter_price(message, PACKS[offer["pack_id"]]["price_q"])) is not None: said = "set", q
+    if said is None and offer and d.get("act") != "none" and (q := terms.counter_price(message, PACKS[offer["pack_id"]]["price_q"])) is not None: said = "set", q
     op, q = d.get("budget_op", "keep"), d.get("budget_azn")
     if said is None and op == "set" and isinstance(q, (int, float)) and q >= 0 and not terms.floors(message):  # an amount that must stay is not a price limit; a new budget must be in the message, not inferred from a pack's price
         if float(q) in {float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", _QUANTITY.sub(" ", own))} and round(q * 100) != cap: said = "set", round(q * 100)
@@ -693,7 +700,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
         d = offline(message, offer)
     prefs = state.setdefault("prefs", {})
     no_wallet_before = prefs.get("wallet") == "no"
-    remember(prefs, d, message, offer, not offer and (void or {}).get("cause") in ("no_wallet", "wallet_cap"))
+    remember(prefs, d, message, offer, None if offer else (void or {}).get("cause"))
     if a and d["act"] == "offer" and d["budget_op"] == "clear" and terms.budget(message) is None and terms.wallet_cap(message) is None and not terms.floors(message):
         why = judge(a, d["pack_id"], prefs)["why"] or ""  # the money limit that rules this pack out is withdrawn, in whatever words
         if why.endswith(("floor", "budget")): [prefs.pop(k, None) for k in _CAUSE[why]]
@@ -728,7 +735,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
         return (f"{own} {text}" if own else text), list(dict.fromkeys(ids + more if own else more))
     if act in ("offer", "confirm") and for_others(message, True): return (*refuse_others(state, message), a, {})  # whatever the model made of it
     if act in ("offer", "confirm") and not a:
-        state.pop("offer", None)
+        if act == "offer": state.pop("offer", None)  # at a yes the offer stays: nothing has changed, and buy() compares the account again
         text, more = texts.NO_ACCOUNT
         if d["pack_id"] in PACKS: p = PACKS[d["pack_id"]]; text, more = f"{texts.label(d['pack_id'])} {p['days']} gün üçün {azn(p['price_q'])}-dir və avtomatik yenilənir. {text}", [d["pack_id"], *more]  # true without the account as well
         return (*join(text, more), a, {})

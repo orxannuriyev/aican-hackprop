@@ -45,12 +45,14 @@ def later(m):
     t = plain(m)
     return bool(_SCHEDULE.search(t) and _DOES.search(t))
 
+_NOT_WEEKLY = re.compile(r"\b(?:7\W?gun\w*|heftelik\w*)\W+(?:(?:paket|internet|olan)\w*\W+){0,2}(?:istemir\w*|lazim deyil|olmasin)")
 def minimums(m):
     """Hard limits named in this message: min_gb, min_days, max_days, exact_gb, exact_days."""
     t, out = periods(m), {}
     if g := _first(t, rf"\b{_MIN}\W+(?:[^\W\d]+\W+){{0,3}}?{_N}\s*{_GB}", rf"{_N}\s*{_GB}\W*\w*{_LESS}{_NOT}", rf"{_N}\s*{_GB}\W+ve (?:daha )?(?:cox|artiq|yuxari)"): out["min_gb"] = _num(g[1])
     if d := _first(t, rf"\b{_MIN}\W+(?:[^\W\d]+\W+){{0,3}}?(\d+)\W*{_DAY}", rf"(\d+)\W*{_DAY}\w*{_LESS}{_NOT}", rf"(\d+)\W*{_DAY}\w*\W+ve (?:daha )?(?:cox|artiq|uzun|yuxari)"): out["min_days"] = int(d[1]) * _DAYS[d[2]]
     elif d := re.search(rf"\b{_MIN}\W+(ay|hefte)(?:liq|lik)\b", t): out["min_days"] = _DAYS[d[1]]
+    if "min_days" not in out and _NOT_WEEKLY.search(t): out["min_days"] = 28  # the other packs all last 28 days
     if d := _first(t, rf"\b{_MAX}\W+(\d+)\W*{_DAY}", rf"(\d+)\W*{_DAY}\w*\W+(?:daha )?(?:cox|artiq|uzun)\b{_NOT}"): out["max_days"] = int(d[1]) * _DAYS[d[2]]
     if (_WISH.search(t) or len(t.split()) < 5) and not _HAPPENED.search(t):
         if "min_gb" not in out and (g := _first(t, rf"\b{_EXACT}\W+{_N}\s*{_GB}(?!-?\w*(?:dan|den)\b)", rf"{_N}\s*{_GB}\w*\W+(?:deqiq|tam olaraq)\b", rf"{_N}\s*{_GB}\W*\w*\W+ne (?:az|cox|artiq)\W+ne\b")): out["exact_gb"] = _num(g[1])
@@ -131,6 +133,7 @@ def update(prefs, m):
     """Applies the conditions of one message to the remembered ones."""
     t, hard = plain(m), minimums(m)
     days, gb = stated(m)
+    if days is not None and hard.get("min_days", 0) > days: days = None  # "not a weekly one" names the period that is refused
     asks = "?" in m and not _WISH.search(t)
     if re.search(r"(?:butun )?sertler\w*(?:im\w*)?\W+(?:hamisini )?(?:unut|legv|sil\b|sifirla)", t):
         for k in (*LIMITS, "wallet", "wallet_cap_q", *FLOORS): prefs.pop(k, None)

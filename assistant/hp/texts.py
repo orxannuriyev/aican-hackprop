@@ -148,7 +148,7 @@ def _refusal(account, c, budget_q, had_offer, prefs):
                 f"{azn(c['short_q'])} çatmır." + end, [pid, "HP-05"])
     if c["why"] == "wallet_cap":
         return (f"{price}. Mobil balansınızdan {azn(c['mobile_q'])} tutulsa, pulqabından {azn(c['wallet_q'])} lazımdır, siz isə ən çoxu "
-                f"{azn(c['wallet_q'] - c['short_q'])} icazə vermisiniz. Bu şərtlə almaq mümkün deyil." + end, [pid, "HP-05"])
+                f"{azn(c['wallet_q'] - c['short_q'])} icazə vermisiniz: {azn(c['short_q'])} çatmır. Bu şərtlə almaq mümkün deyil." + end, [pid, "HP-05"])
     if c["why"] == "wallet_floor":
         keep = prefs["wallet_floor_q"]; free = max(account["wallet_q"] - keep, 0)
         return (f"{price}. Mobil balansınızdan {azn(c['mobile_q'])} tutulsa, pulqabından {azn(c['wallet_q'])} lazımdır. Pulqabınızda {azn(account['wallet_q'])} var və siz orada ən azı "
