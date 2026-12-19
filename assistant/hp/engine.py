@@ -45,6 +45,11 @@ def notes(message, a):
         weekly = a["packs"][-1]["pack_id"] == "NET-09"
         out.append("If the message is about stopping renewal or cancelling the pack, state both in the reply: stopping renewal keeps the remainder until the period ends "
                    f"[{'NET-10' if weekly else 'NET-07'}]; immediate cancellation deletes the remainder at once [{'NET-11' if weekly else 'NET-29'}]. Cite both.")
+    if re.search(r"\boperator\w*|\bcanli\b|\bnumayende\w*|\bdestey?[ie]\w*|\binsanla\b|hell olunm\w*|\bsikayet\w*|оператор|support agent|human", t) and not charges.unmatched(message):
+        line = a and f"xətt {'aktivdir' if a['line_status'] == 'active' else 'birtərəfli bağlıdır'}, " + (f"son paket {PACKS[a['packs'][-1]['pack_id']]['gb']} GB ({a['packs'][-1]['used_pct']}% istifadə olunub)" if a["packs"] and a["packs"][-1]["pack_id"] in PACKS else "əlavə paket yoxdur")
+        out.append("The subscriber wants an operator or the problem is not solved [HP-08]: after the contact channel add one ready line they can paste, “Operator üçün xülasə: <the problem in the subscriber's own words from this conversation>; "
+                   + (f"{line}.”" if line else "<nothing about the account: it is not available>.”") + " Use only these account facts and what the subscriber said; invent no ticket number. "
+                   "If the conversation does not say what the problem is, ask one short question about it instead of the summary. Never say you connected them. Cite HP-08 with the channel's code.")
     if not charges.amounts(message) and (charges.about_charge(message) or (re.search(r"tutul|tutur|cixil|cixir|cekir|cekil|azalir|yeyir", t) and re.search(r"balans|pul", t) and re.search(r"kimse|hansi xidmet|niye|sebeb|bilmirem", t))):
         out.append("If the message is about an unexplained charge: no amount was given, so ask for the amount and how often it is taken. Do not guess a service.")
     for q, per in charges.unmatched(message):
