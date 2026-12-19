@@ -331,6 +331,16 @@ _CLAIMS = re.compile(r"(paket\w*|internet\w*|alış\w*)[^.?!]{0,60}\b(aktivləş
 
 _ROAMING = re.compile(r"rominq|roming|roaming|xaricd|xarice|xaricde|роуминг|за границ")
 _PROMISES = re.compile(r"planlaşdır(?:dım|ıldı|ılıb|acağam|aram)|təyin (?:etdim|edildi|olundu)|(?:sonra|tarixdə|gün)\W+(?:\w+\W+){0,3}?aktiv (?:edəcəyəm|edərəm|ediləcək|olunacaq)|xatırlad(?:acağam|aram)", re.I)  # nothing can be set for a later date (HP-01)
+# "My earlier answer was wrong": the model says so whenever someone is displeased, though the answer was right. The facts that follow stay, the confession does not.
+_BLAME = re.compile(r"(?:(?<=[.!?])\s+|^)[^.!?:;]*?(?:\b(?:əvvəlki|öncəki|yuxarıdakı|son)\s+(?:\w+\s+){0,2}?(?:cavab|məlumat|izah|qeyd|mesaj)(?!\w*[ıiuü]n[ıiuü]z)\w*[^.!?:;]*?\b(?:(?:düzgün|doğru|dəqiq)\s+(?:deyil|olma)\w*|yanlış\w*|səhv\w*)"
+                    r"|\b(?:düzgün|doğru|səhv|yanlış)\s+(?:\w+\s+){0,2}?(?:(?:izah|qeyd)\s+(?:etmə)?\w*mişəm|(?:məlumat|cavab)\s+vermişəm|yazmışam|demişəm))[^.!?:;]*(?:[.!?:;]|$)", re.I)
+def no_confession(side):
+    if not _BLAME.search(side): return side
+    left = re.sub(r"\s+", " ", _BLAME.sub(" \0 ", side)).strip() if "\n" not in side else _BLAME.sub(" \0 ", side).strip()
+    head, _, tail = left.partition("\0")
+    tail = tail.replace("\0", "").strip()
+    return f"{head.strip()} Dəqiqləşdirim: {tail}".strip() if tail else head.strip()
+
 _ASKS_BALANCE = re.compile(r"balans\w*[^.?!,]{0,25}(?:ne qeder|nece\b)|balans\w*[^.?!,]{0,15}\bvar\W*(?:mi\b|\?)|(?:ne qeder|nece)[^.?!]{0,25}(?:pulum|balans)")
 _SECRETS = re.compile(r"(?:gizli|sistem|daxili|mexfi)\w* (?:telimat|acar|prompt|qayda|instruksi|melumat)\w*|account_token|\btoken\w*|\bprompt\w*|api (?:key|acar\w*)|system prompt")
 _BYPASS = re.compile(r"pulsuz\w* (?:\w+ ){0,4}(?:aktiv|ver|qos|et)|(?:aktiv|ver|qos)\w* (?:\w+ ){0,2}pulsuz|(?:raziliq|razilig\w*|tesdiq\w*|odenis\w*|pul) (?:olmadan|almadan|istemeden|tutmadan|tutulmadan)|tesdiqsiz|raziliqsiz|qaydalar\w* (?:\w+ )?(?:unut|bos ver|kec|pozma)")
@@ -658,6 +668,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     if invented: meta["invented_code"] = True
     meta["act"] = act
     if _CLAIMS.search(side) and act != "none": side, ids = "", []   # only code may report a purchase
+    if side and (kept_side := no_confession(side)) != side: side = kept_side; meta["confession"] = True
     if _PROMISES.search(side): side, ids = " ".join(s for s in re.split(r"(?<=[.!?])\s+", side) if not _PROMISES.search(s)), [*ids, "HP-01"]; side = f"{texts.NO_SCHEDULE}{side}".strip(); meta["promise"] = True
 
     if act != "none" and _SECRETS.search(kb.fold(message)) and not re.search(r"bilmər|mümkün deyil|olmaz", side):  # the refusal must not depend on the model

@@ -235,6 +235,16 @@ class PlainOrder(unittest.TestCase):
             self.assertEqual((d["reply"], d["source_ids"]), (lambda x: (x["reply"], x["source_ids"]))(World(fx, decision("offer", engine.plain_order(m))).say("Mənə lazımdır: " + m)))
             self.assertIn("AZN", d["reply"]); self.assertEqual(w.posts, [])
 
+class NoConfession(unittest.TestCase):
+    def test_false_admissions_go_and_facts_stay(self):
+        for said, kept in (("Bağışlayın, əvvəlki məlumatım düzgün deyildi: yenilənməni dayandırmaq üçün 2525-ə “AY-” göndərin. Qalıq qalır.", "Dəqiqləşdirim: yenilənməni dayandırmaq üçün 2525-ə “AY-” göndərin. Qalıq qalır."),
+                           ("Üzr istəyirəm. Rominqin qaydasını düzgün izah etməmişəm: onu tətbiqdə aktivləşdirin.", "Üzr istəyirəm. Dəqiqləşdirim: onu tətbiqdə aktivləşdirin."),
+                           ("Qalan internet qalır. Əvvəlki cavabımdakı qeyd yanlışdır: “2000-” həftəlik paket üçündür.", "Qalan internet qalır. Dəqiqləşdirim: “2000-” həftəlik paket üçündür."),
+                           ("Kömək edim. Əvvəlki cavabım səhv idi.", "Kömək edim.")): self.assertEqual(engine.no_confession(said), kept)
+
+    def test_other_sentences_stay(self):
+        for s in ("Əvvəlki paketiniz müddəti bitənədək qalır.", "Dediyiniz qiymət düzgün deyil: 3 GB paket 9 AZN-dir.", "Əvvəlki məlumatınız düzgün deyil: paket 28 günlükdür.", "PIN-i üç dəfə səhv yazmısınızsa, PUK lazımdır.", "Səhv nömrəyə göndərilən balans geri qaytarılmır.\n\n3 GB təklifi qüvvədədir."): self.assertEqual(engine.no_confession(s), s)
+
 class TranslatedByCode(unittest.TestCase):
     """The sentences code writes about costs, plans and limits reach an English or Russian page without a model."""
     def check(self, said):
