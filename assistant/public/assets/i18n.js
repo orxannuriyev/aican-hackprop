@@ -70,7 +70,7 @@ if (LANG !== "az") {
   const put = n => { const t = T(n.data); if (t !== n.data) n.data = t; };
   const walk = n => {
     if (n.nodeType === 3) return put(n);
-    if (n.nodeType !== 1 || n.namespaceURI !== "http://www.w3.org/1999/xhtml" && !n.hasAttribute("aria-label") || /^(SCRIPT|STYLE|TEMPLATE)$/.test(n.tagName)) return;
+    if (n.nodeType !== 1 || n.namespaceURI !== "http://www.w3.org/1999/xhtml" && !n.hasAttribute("aria-label") || /^(SCRIPT|STYLE|TEMPLATE)$/.test(n.tagName) || n.className === "word") return;  // .word is one word of an answer, never a label
     attrs(n); for (const c of n.childNodes) walk(c);
   };
   document.title = T(document.title); walk(document.body);

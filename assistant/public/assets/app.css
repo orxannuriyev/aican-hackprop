@@ -154,7 +154,8 @@ details[open]::details-content{height:auto;opacity:1}
 .copy{margin:0 0 10px}
 .me.new p{animation:sent .32s var(--spring) both;transform-origin:100% 100%}
 @keyframes sent{from{transform:translateY(26px) scale(.85);opacity:0}}
-.bot.new>*{animation:told .38s var(--out) both}.bot.new>:nth-child(2){animation-delay:.08s}.bot.new>:nth-child(3){animation-delay:.16s}.bot.new>:nth-child(4){animation-delay:.24s}
+.bot.new{--say:0ms}.bot.new>*{animation:told .38s var(--out) both}.bot.new>:nth-child(2){animation-delay:calc(var(--say) + .08s)}.bot.new>:nth-child(3){animation-delay:calc(var(--say) + .16s)}.bot.new>:nth-child(n+4){animation-delay:calc(var(--say) + .24s)}
+.bot.spoken>.say{animation:none}.telling .word{animation:word .16s ease-out both}@keyframes word{from{opacity:0}}  /* the answer opens word by word, see unroll() */
 @keyframes told{from{opacity:0;transform:translateY(8px)}}
 .me{display:flex;justify-content:flex-end;margin-top:22px}
 .me p,.bot .say,.composer textarea{font-size:18px}
@@ -219,9 +220,9 @@ details[open]::details-content{height:auto;opacity:1}
 .receipt td{text-align:right;padding:5px 0 5px 12px}
 .receipt td:last-child{font-weight:700}
 
-.bot.new .receipt{animation:print .7s .1s cubic-bezier(.3,.7,.3,1) both}
+.bot.new .receipt{animation:print .7s calc(var(--say) + .1s) cubic-bezier(.3,.7,.3,1) both}
 @keyframes print{from{clip-path:inset(-60px 0 100% 0)}to{clip-path:inset(-60px 0 0 0)}}
-.bot.new .receipt .pal{animation:jump .55s .7s var(--out) 2;transform-origin:50% 100%}
+.bot.new .receipt .pal{animation:jump .55s calc(var(--say) + .7s) var(--out) 2;transform-origin:50% 100%}
 
 /* charge candidates */
 .found{margin:6px 0 12px;border-top:1px solid var(--line)}

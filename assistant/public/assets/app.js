@@ -158,6 +158,23 @@ function render(d, before, at, vote) {
   n.append(foot(d, at, vote));
   return n;
 }
+/** The finished, checked answer opens word by word. All of the text is on the page from the start, so nothing jumps and a screen reader gets it whole.
+ *  Cards and buttons come after the text and cannot be pressed before they are seen. A tap on the answer shows everything at once. Returns the length in ms. */
+function unroll(answer) {
+  const say = answer.querySelector(".say"); if (!say || still() || document.hidden) return 0;
+  const spans = [], walk = document.createTreeWalker(say, NodeFilter.SHOW_TEXT), texts = []; while (walk.nextNode()) texts.push(walk.currentNode);
+  for (const t of texts) t.replaceWith(...t.data.split(/(?<=\s)(?=\S)/).map(w => { const i = el("span", "word", w); if (w.trim()) spans.push(i); return i; }));
+  const step = Math.min(32, 850 / spans.length), all = Math.round(step * spans.length); spans.forEach((i, k) => { i.style.animationDelay = `${Math.round(k * step)}ms`; });
+  const after = [...answer.children].filter(n => n !== say); after.forEach(n => { n.inert = true; });
+  answer.style.setProperty("--say", `${all}ms`); answer.classList.add("spoken", "telling");
+  const end = () => {
+    if (!answer.classList.contains("telling")) return; clearTimeout(timer);
+    answer.classList.remove("telling"); answer.style.setProperty("--say", "0ms"); after.forEach(n => { n.inert = false; });
+    for (const i of say.querySelectorAll(".word")) i.replaceWith(i.textContent); say.normalize();
+  };
+  const timer = setTimeout(end, all + 160); answer.addEventListener("pointerdown", end, { once: true });
+  return all;
+}
 function followUps(d) {                         // one tap for the questions people ask next
   const box = $("next"); box.replaceChildren();
   const pack = d.suggest || [];  // checked by the server against the account and every condition
@@ -265,8 +282,8 @@ async function send(message, quote) {
     if (mine !== run) return;
     if (d.session_id) session = d.session_id;
     lastRequest = d.request_id || null; $("replay").disabled = !lastRequest;
-    const answer = render(d, account, Date.now()); answer.classList.add("new"); wait.replaceWith(answer); showAccount(d.account); remember(message, d); followUps(d); watch(d);
-    mood(d.receipt ? "yes" : "idle"); if (d.receipt) setTimeout(() => { const pal = answer.querySelector(".pal"); if (pal) burst(pal); }, 350);
+    const answer = render(d, account, Date.now()); answer.classList.add("new"); const told = unroll(answer); wait.replaceWith(answer); showAccount(d.account); remember(message, d); followUps(d); watch(d);
+    mood(d.receipt ? "yes" : "idle"); if (d.receipt) setTimeout(() => { const pal = answer.querySelector(".pal"); if (pal) burst(pal); }, told + 350);
     if (d.total_ms != null) $("tech").textContent = `Cavab ${(d.total_ms / 1000).toFixed(2).replace(".", ",")} saniyəyə hazır oldu (${{ anthropic: "Claude", openai: "OpenAI", rule: "qayda, modelsiz", none: "ehtiyat rejimi" }[d.provider] || "yaddaş"}).`;
   } catch { if (mine === run) { mood("idle"); wait.className = "bot"; wait.removeAttribute("aria-label"); if (pending) {  // the answer to a possible payment is lost: its result is unknown here, so ask the account instead of sending the yes again
     wait.replaceChildren(prose("Bağlantı kəsildi, alışın nəticəsi hələ bəlli deyil. Təsdiqi təkrar göndərməyin, əvvəlcə nəticəni yoxlayın."));
