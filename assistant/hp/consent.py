@@ -133,6 +133,9 @@ _KNOWN = re.compile(r"(?:" + "|".join(sorted(_YES | _FILL)) + r"|beli+|he+|hee+|
                     r"bu|o|onu|bunu|hemin\w*|ele|bele|teklif\w*|paket\w*|internet\w*|elave|sert\w*|bolgu\w*|qiymet\w*|mebleg\w*|muddet\w*|hecm\w*|"
                     r"gb|qb|g[bq]\w{0,4}|gun\w*|heftelik|ayliq|manat\w*|azn\w*|qepik\w*|mobil\w*|pulqab\w*|balans\w*|hesab\w*|qalan\w*|tam|hamisi\w*|"
                     r"tarif\w*|esas|deyisme\w*|eyni|avtomatik|yenilen\w*|tesekkur\w*|sag|ol|olun|sagol\w*|men|mence|menim|ozum|size|sene|"
+                    r"mene|oldum|tutulmasina|etmeye|isteyirem|alardim|anladim|anlasildi|basa|dusdum|aydin\w*|tanis|oxudum|her|sey|iki\w*|uygun\w*|hazir\w*|problem|etiraz\w*|yoxdur|sifaris|verirem|icaze|istifade\w*|"
+                    r"cat(?:is)?ma(?:yan|z)\w*|hisse\w*|cemi|umumi\w*|goster\w*|dediyiniz|yazdiginiz|gelsin|e|a|i|ye|lik|liq|luq|den|dan|bey|xanim|"
+                    r"покупк\w*|услови\w*|понятно|"
                     r"yes|yeah|sure|please|i|confirm|agree|it|the|do|go|ahead|buy|activate|this|that|offer|pack\w*|for|from|and|my|wallet|mobile|balance|azn|thanks|thank|you|"
                     r"да|ага|давай\w*|согласен|согласна|подтверждаю|активируй\w*|пожалуйста|хорошо|подключи\w*|включи\w*|беру|это|этот|пакет\w*|спасибо|за|с|из|и|манат\w*|кошел\w*|баланс\w*|мобильн\w*)")
 def _unknown(m, t, limits_kept):

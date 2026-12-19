@@ -377,6 +377,7 @@ def own_tariff(reply, a):
     if not title: return reply
     return "".join(s if title in s or re.search(r"\bdeyil|\bols|\bkeç|\bqoşul|\bəvvəlki|\bköhnə", s) else _MY_TARIFF.sub(lambda m: (w[0] if (w := re.match(r"hazırda |indi ", m[0])) else "") + title, s) for s in re.split(r"(?<=[.!?;])(?=\s)", reply))
 
+_CHEAPER = re.compile(r"\bucuz\w*|\baz pul\w*|\bcheap\w*|\bless expensive|дешев\w*")
 _CHANGED = re.compile(r"\b(?:yukle|artir|odenis et|acil)\w*(?:dim|misam|di|ib)\b")  # "I have just topped up": the account decides
 
 # "No pack fits" next to an open offer: the code has just found one that does, so the sentence is wrong.
@@ -718,6 +719,11 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
         if len(seen) > 1: return "Hansını nəzərdə tutursunuz: " + ", yoxsa ".join(f"{PACKS[i]['gb']} GB ({PACKS[i]['days']} gün, {azn(PACKS[i]['price_q'])})" for i in seen) + "?", seen, a, {}
     if act == "offer" and not offer and void and void["kind"] == "activated" and void["pack_id"] == d["pack_id"] and not pack_named(message) and _AGREE.search(kb.fold(message)) and (re.search(r"gelme|gormur|gorunm|olmadi|alinma", kb.fold(message)) or not re.search(r"\b(?:bir(?:i|ini)? de|bir dene|daha|yene|yeniden|eyni\w*|ikinci)\b", kb.fold(message))):
         return (*texts.ALREADY, a, {})  # "yes yes, take it" repeated after the purchase is not a new order
+    if act == "offer" and not offer and void and void["kind"] == "refused" and void.get("pack_id") in PACKS and not pack_named(message) and _CHEAPER.search(kb.fold(message)):
+        # "anything cheaper?" after a refusal: never the refused pack or a dearer one, whatever the model picked
+        less = [i for i, p in sorted(PACKS.items(), key=lambda x: -x[1]["price_q"]) if p["price_q"] < PACKS[void["pack_id"]]["price_q"]]
+        if not less: return f"{texts.label(void['pack_id'])} burada ala biləcəyiniz ən ucuz paketdir: {azn(PACKS[void['pack_id']]['price_q'])}. Pul tutulmayıb.", [void["pack_id"]], a, {}
+        if d["pack_id"] not in less: d["pack_id"] = less[0]
     if act == "offer":
         text, more = make_offer(a, state, d["pack_id"], rid, message=message)
         if no_wallet_before and prefs.get("wallet") == "no" and not state.get("offer") and void and void["pack_id"] == d["pack_id"]:

@@ -200,6 +200,23 @@ cases(UnclearYes, "a_cancellation_closes_the_offer", ["bəli, ləğv et", "tamam
 cases(UnclearYes, "a_clear_yes_still_pays", ["Bəli", "oldu, al", "Bəli, 9 manata al", "Bəli, pulqabımdan 3 manat tut", "hə al getsin", "Təsdiq edirəm", "да, подключи", "yes, activate it", "Bəli, 6 manat mobil, 3 manat pulqabından", "Razıyam, davam et", "Təsdiq edirəm, 6 manat mobil balansdan, 3 manat pulqabından tutun, tarifim isə dəyişməsin"],
       lambda self, m: (lambda w: (setattr(w, "model", decision("confirm", "NET-01")), w.say(m), self.assertEqual((w.bought, w.a["mobile_q"], w.a["wallet_q"]), (1, 0, 200), m)))(offered("split")))
 
+cases(UnclearYes, "a_natural_yes_still_pays", ["Hə, istəyirəm", "Bəli, mən bu paketi istəyirəm", "Bəli, şərtlərlə tanış oldum, razıyam", "Bəli, anladım, təsdiq edirəm", "Bəli, hər şey aydındır, aktiv et", "Bəli, hər iki balansdan tutulmasına razıyam",
+                                               "Pulqabından istifadəyə razıyam, aktiv edin", "Bəli, pulqabından 3 AZN istifadə etməyə icazə verirəm", "Bəli, 28 günlük 3 GB paketi 9 AZN-ə aktiv edin", "Bəli, göstərdiyiniz şərtlərlə təsdiqləyirəm",
+                                               "Bəli, çatışmayan hissəni pulqabından götürün", "Hə, problem yoxdur, aktiv et", "Bəli, mənə uyğundur, aktivləşdirin", "Да, подтверждаю покупку", "Bəli, sifariş edirəm", "Bəli, cəmi 9 AZN tutulsun", "Bəli, hazıram"],
+      lambda self, m: (lambda w: (setattr(w, "model", decision("confirm", "NET-01")), w.say(m), self.assertEqual((w.bought, w.a["mobile_q"], w.a["wallet_q"]), (1, 0, 200), m)))(offered("split")))
+
+class CheaperAfterNo(unittest.TestCase):
+    def ask(self, first, message, picked_by_model, fx="standard"):
+        w = World(fx, decision("offer", first)); w.say("paket al"); w.model = decision("decline"); w.say("Yox, istəmirəm")
+        w.model = decision("offer", picked_by_model); d = w.say(message); self.assertEqual(w.bought, 0); return d
+    def test_the_refused_pack_is_not_offered_again(self):
+        for m in ("Daha ucuz nə var?", "ucuzu yoxdur?", "есть дешевле?"): self.assertEqual(picked(self.ask("NET-01", m, "NET-01")), "NET-09", m)
+        self.assertEqual(picked(self.ask("NET-02", "Daha ucuz nə var?", "NET-02")), "NET-01")
+        self.assertEqual(picked(self.ask("NET-02", "Daha ucuz nə var?", "NET-09")), "NET-09")
+    def test_nothing_is_cheaper(self):
+        d = self.ask("NET-09", "Daha ucuz nə var?", "NET-01"); self.assertIsNone(d["offer"]); self.assertIn("ən ucuz", d["reply"])
+    def test_a_named_pack_wins(self): self.assertEqual(picked(self.ask("NET-01", "Yox, ucuz olmasa da 3 GB al", "NET-01")), "NET-01")
+
 class ForgetThisOne(unittest.TestCase):
     """split (6 + 5): "1 manat must stay on the mobile balance" makes the 3 GB pack impossible; "forget this condition" lifts that one condition only."""
     def talk(self):
