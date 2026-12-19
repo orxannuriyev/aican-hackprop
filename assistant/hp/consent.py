@@ -126,6 +126,21 @@ def _wrong_amount(t, offer, a, limits_kept=False):
             if q not in fine: return True
     return False
 
+# Everything a yes may consist of. A word outside it ('ləğv et', 'unut', 'görək', 'nə olsun') makes the message unclear: it is asked again, never paid.
+_KNOWN = re.compile(r"(?:" + "|".join(sorted(_YES | _FILL)) + r"|beli+|he+|hee+|de|da|ki|ve|ya|getsin|teki|yalniz|amma|olan\w*|day\w*|на|дн\w+|но|без|onda|ele|cox|lap|indi|derhal|tez|mutleq|elbette|tebii|buyur\w*|zehmet|xahis|"
+                    r"tesdiq\w*|razi\w*|qebul\w*|aktiv\w*|akdiv\w*|al|alin|alaq|alim|aliram|alsin|gotur\w*|qos|qosun|qosulsun|tut|tutun|tutulsun|odeyirem|odeyim|odenis\w*|"
+                    r"et|edin|edek|edirem|edim|ele|eleyin|elesin|olsun|olar|oldu|yaxsi|kimi|ile|ucun|uzre|esasinda|"
+                    r"bu|o|onu|bunu|hemin\w*|ele|bele|teklif\w*|paket\w*|internet\w*|elave|sert\w*|bolgu\w*|qiymet\w*|mebleg\w*|muddet\w*|hecm\w*|"
+                    r"gb|qb|g[bq]\w{0,4}|gun\w*|heftelik|ayliq|manat\w*|azn\w*|qepik\w*|mobil\w*|pulqab\w*|balans\w*|hesab\w*|qalan\w*|tam|hamisi\w*|"
+                    r"tarif\w*|esas|deyisme\w*|eyni|avtomatik|yenilen\w*|tesekkur\w*|sag|ol|olun|sagol\w*|men|mence|menim|ozum|size|sene|"
+                    r"yes|yeah|sure|please|i|confirm|agree|it|the|do|go|ahead|buy|activate|this|that|offer|pack\w*|for|from|and|my|wallet|mobile|balance|azn|thanks|thank|you|"
+                    r"да|ага|давай\w*|согласен|согласна|подтверждаю|активируй\w*|пожалуйста|хорошо|подключи\w*|включи\w*|беру|это|этот|пакет\w*|спасибо|за|с|из|и|манат\w*|кошел\w*|баланс\w*|мобильн\w*)")
+def _unknown(m, t, limits_kept):
+    """A word that belongs to no way of saying yes to this offer. A limit the offer keeps is not judged word by word."""
+    parts = [c for c in _CLAUSE.split(t) if c and not (limits_kept and _limit(c))]
+    return any(not _KNOWN.fullmatch(w) for c in parts for w in re.findall(r"[^\W\d_]+", re.sub(r"\d+-?[^\W\d_]{1,3}\b", " ", fold(_QUOTED.sub(" ", c)))))
+
+CANCEL = re.compile(r"\b(?:legv\w*|imtina\w*|vaz kec\w*|vazkec\w*|fikrimden dasin\w*|geri (?:qaytar|gotur|cek)\w*|unut\w*|bos ?ver\w*|lazim (?:deyil|olmadi)|istemirem|sil(?:in)?|dayandir\w*|cancel\w*|forget\w*|never ?mind|отмен\w*|забудь\w*|не надо)\b")
 def vetoes(m, offer, a=None):
     """Why this message is not a yes to this offer, or None. The reason is for the log."""
     t, p = plain(m), PACKS[offer["pack_id"]]
@@ -135,6 +150,7 @@ def vetoes(m, offer, a=None):
     if not (plain_yes(m) or _AGREE.search(plain(_QUOTED.sub(" ", m)))): return "no_agreement"
     if "?" in m: return "question"
     if _REFUSAL.search(t): return "refusal"
+    if CANCEL.search(t): return "cancel"                                            # 'bəli, ləğv et': the offer is closed, nothing is paid
     if _SEVERAL.search(t): return "several"                                         # the offer is for one pack
     if volumes(t) - {p["gb"]} or durations(t) - {p["days"]}: return "other_pack"
     ok = kept(t, offer, a)
@@ -149,6 +165,7 @@ def vetoes(m, offer, a=None):
     if _CHANGE.search(t) and "tarif" not in t: return "change"
     if _ELSEWHERE.search(t): return "other_payer"
     if _HEARD.search(t) and not _ACTION.search(t) and not re.search(r"\bbeli\W*(?:tesekkur|sag|cox sag)|\bhe\W+(?:tesekkur|sag)", t): return "polite"
+    if _unknown(m, t, bool(ok)): return "unclear"
     return None
 
 def agrees(m, offer, a, model_says_yes=False):

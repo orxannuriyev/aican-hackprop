@@ -188,6 +188,18 @@ class WhatRemains(unittest.TestCase):
             d = World("standard", decision("offer", "NET-02", side_answer=side)).say("6 gb alsam hesabimda ne qeder qalacaq")
             self.assertEqual(picked(d), "NET-02", side); self.assertRegex(d["reply"], r"3(,00)? AZN\S* qalacaq|mobil balansınızda 3,00 AZN", side); self.assertEqual(d["reply"].count("qalacaq"), 1, side)
 
+class UnclearYes(unittest.TestCase):
+    """The model may call anything a confirmation. A yes-word followed by words that belong to no way of agreeing is never paid:
+    a cancellation closes the offer, anything else is asked again."""
+cases(UnclearYes, "pays_nothing", ["bəli, ləğv et", "tamam, unut", "hə də, görək", "Bəli, yadda saxla", "hə nə olsun", "hə, bir dəqiqə", "tamam, saxla", "ok, boşver", "hə, baxarıq", "hə, vaz keçdim", "tamam, sil",
+                                   "bəli, imtina edirəm", "hə, bilmirəm", "hə, nə fərqi var", "bəli, geri qaytar", "hə yəni necə", "ok unut bunu", "oldu, bağla", "hə, lazım olmadı", "tamam, keçək", "bəli, başqa mövzu",
+                                   "ok, fərq etməz", "tamam, çıx", "bəli, sus", "hə, zarafat edirdim", "oldu, bitdi", "ok nə isə", "tamam, hər şeyi sil", "hə, qalsın", "olar, unudaq", "да, отмени", "ok, cancel it", "yes, forget it", "tamam, bəsdir"],
+      lambda self, m: [(lambda w: (setattr(w, "model", decision("confirm", "NET-01")), w.say(m), self.assertEqual((w.bought, w.posts), (0, []), (fx, m))))(offered(fx)) for fx in ("split", "standard")])
+cases(UnclearYes, "a_cancellation_closes_the_offer", ["bəli, ləğv et", "tamam, unut", "hə, vaz keçdim", "ok, cancel it"],
+      lambda self, m: (lambda w: (setattr(w, "model", decision("confirm", "NET-01")), self.assertIn("ləğv etdim", w.say(m)["reply"]), self.assertIsNone(w.state.get("offer")), w.say("Bəli"), self.assertEqual(w.bought, 0, m)))(offered("split")))
+cases(UnclearYes, "a_clear_yes_still_pays", ["Bəli", "oldu, al", "Bəli, 9 manata al", "Bəli, pulqabımdan 3 manat tut", "hə al getsin", "Təsdiq edirəm", "да, подключи", "yes, activate it", "Bəli, 6 manat mobil, 3 manat pulqabından", "Razıyam, davam et"],
+      lambda self, m: (lambda w: (setattr(w, "model", decision("confirm", "NET-01")), w.say(m), self.assertEqual((w.bought, w.a["mobile_q"], w.a["wallet_q"]), (1, 0, 200), m)))(offered("split")))
+
 class ForgetThisOne(unittest.TestCase):
     """split (6 + 5): "1 manat must stay on the mobile balance" makes the 3 GB pack impossible; "forget this condition" lifts that one condition only."""
     def talk(self):

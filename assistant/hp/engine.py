@@ -691,6 +691,9 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
     if act == "confirm" and offer:
         if not agrees(message, offer, a, True):
             meta["veto"] = vetoes(message, offer, a)
+            if meta["veto"] == "cancel":  # "bəli, ləğv et": the model heard a yes, the words close the offer
+                state.pop("offer"); state["void"] = {"why": "subscriber declined", "kind": "refused", "pack_id": offer["pack_id"]}
+                return f"Oldu, {texts.label(offer['pack_id'])} təklifini ləğv etdim, pul tutulmadı.", [], a, {}
             c = judge(a, offer["pack_id"], prefs)
             if not c["ok"] or (c["mobile_q"], c["wallet_q"]) != (offer["mobile_q"], offer["wallet_q"]):  # the message changed a condition: the old offer is over
                 text, more = make_offer(a, state, offer["pack_id"], rid, message=message)
