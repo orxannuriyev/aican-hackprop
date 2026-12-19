@@ -3,10 +3,11 @@ later activation, expense overview. No network and no model (see test_audit.Worl
 
 python -m unittest tests.test_final
 """
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
+from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from hp import charges, consent, engine, rules, terms, texts
+from hp import charges, consent, engine, kb, rules, terms, texts, translate
 from tests.test_audit import World, cases, decision, offered
 
 picked = lambda d: (d["offer"] or {}).get("pack_id")
@@ -233,5 +234,26 @@ class PlainOrder(unittest.TestCase):
             w = World(fx, None); d = w.say(m); self.assertEqual(w.seen, [])
             self.assertEqual((d["reply"], d["source_ids"]), (lambda x: (x["reply"], x["source_ids"]))(World(fx, decision("offer", engine.plain_order(m))).say("Mənə lazımdır: " + m)))
             self.assertIn("AZN", d["reply"]); self.assertEqual(w.posts, [])
+
+class TranslatedByCode(unittest.TestCase):
+    """The sentences code writes about costs, plans and limits reach an English or Russian page without a model."""
+    def check(self, said):
+        for t in said:
+            for lang in translate.LANGS:
+                with mock.patch.object(translate, "model", side_effect=AssertionError(t)): out = translate.text(t, lang)
+                self.assertTrue(translate.faithful(t, out), (t, out))
+                self.assertNotRegex(re.sub(r"“[^”]*”|DigiMax (?:Günlük|Həftəlik)", "", out), r"[əğ]", t)
+
+    def test_overview(self):
+        bag = lambda pid, used, on: {"pack_id": pid, "used_pct": used, "auto_renew": on}
+        for tariff in [i for i in kb.ROWS if i.startswith(("DM-", "PP-"))]:
+            for packs in ([], *([bag(p, u, on)] for p in rules.PACKS for u, on in ((0, True), (42.5, False))), [bag("NET-09", 100, True), bag("NET-01", 10, True)]):
+                self.check([engine.overview({"tariff": tariff, "packs": packs, "mobile_q": 600, "wallet_q": 500})[0]])
+
+    def test_plans_and_limits(self):
+        said = [texts.no_schedule(list(rules.PACKS))[0] + texts.ENDED_TOO + " " + texts.ASK_NOW, texts.HELD, texts.REPLACED, texts.GIVEN_BEFORE, texts.NO_ROAM[0], texts.several(["NET-09", "NET-01"], 5000, True, 5000, 60)[0], texts.several(["NET-09", "NET-01"], 5000, True, 500, 60)[0]]
+        for fx in ("split", "standard", "low", "wallet"):
+            for m in ("3 GB al, pulqabımda ən azı 3 manat qalsın", "3 GB al, mobil balansımda ən azı 2 manat qalsın", "3 GB al, ən azı 1 manat qalsın", "3 GB al, ən azı 50 manat qalsın"): said.append(World(fx, decision("offer", "NET-01")).say(m)["reply"])
+        self.check(said)
 
 if __name__ == "__main__": unittest.main()
