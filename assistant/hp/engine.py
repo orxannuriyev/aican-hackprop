@@ -48,7 +48,15 @@ def notes(message, a):
     if not charges.amounts(message) and (charges.about_charge(message) or (re.search(r"tutul|tutur|cixil|cixir|cekir|cekil|azalir|yeyir", t) and re.search(r"balans|pul", t) and re.search(r"kimse|hansi xidmet|niye|sebeb|bilmirem", t))):
         out.append("If the message is about an unexplained charge: no amount was given, so ask for the amount and how often it is taken. Do not guess a service.")
     for q, per in charges.unmatched(message):
-        out.append(f"No service in the knowledge base costs {azn(q)} per {per}. Say exactly that and that the account shows no charge history here. Do not name services that charge this amount with another period, and do not give their stop codes; point to the support channel [SUP-01].")
+        out.append(f"No service in the knowledge base costs {azn(q)} per {per}. Say exactly that and that the account shows no charge history here. Do not name services that charge this amount with another period, and do not give their stop codes. "
+                   "Then give the steps for finding the source, numbered: 1) in the Azercell app look at the packs and their renewal status [NET-28]; 2) if an SMS about the charge came from a short number, they can write that number here and you will look the service up; "
+                   f"3) write “Operator” in online support [SUP-01], with this ready line: “Operator üçün xülasə: hər {per} {azn(q)} tutulur, mənbəyi məlum deyil.”")
+    for q, per in charges.charges_in(message) if charges.about_charge(message) else []:
+        if per in ("gün", "həftə") and (m30 := charges.monthly(q, per)):
+            out.append(f"Arithmetic by code: {azn(q)} per {per} adds up to {azn(m30)} in 30 days. State this once as what stopping that service would save: an estimate from the subscriber's own figures, not a recorded charge. A subscription and an internet pack are different things: do not offer a pack instead and do not compare the two.")
+    for c in charges.find(message):
+        if a and (a["tariff"] in c["source_ids"] or any(p["pack_id"] in c["source_ids"] and p["auto_renew"] for p in a["packs"])):
+            out.append(f"The account confirms that {c['name']} is active on this number and renews automatically: name it first, as the confirmed regular cost of {azn(c['amount_q'])} per {c['period']}; the other services stay possibilities.")
     if _ODD_JOB.search(t) or re.search(r"\bzarafat|\bletife", t): out.append("Do not do the part of the message that is not about the mobile service (jokes, poems, code ...): say in a few words that you help with the mobile service only.")
     if a and a["packs"] and re.search(r"qalan|qaliq|movcud paket|indiki paket|evvelki paket", t) and re.search(r"\b(?:al\w{0,4}|kec\w*|yeni|goturs\w*|deyis\w*)\b", t):
         out.append("After buying another extra pack the current one stays active with its remaining traffic until its own period ends; only the last bought pack renews [NET-25]. Cite it.")
@@ -434,7 +442,46 @@ def refuse_others(state):
     state["void"] = {"why": "wanted for another number", "kind": "elsewhere", "pack_id": (had or {}).get("pack_id", "")}
     return texts.OTHER_LINE + (texts.ENDED_TOO if had else "Pul tutulmadı.") + texts.OWN_LINE, ["HP-03"]
 
+def overview(a):
+    """'Pulum hara gedir?': the regular costs the account really shows, an estimate for 28 days, what the account cannot show, and what can be done.
+    Confirmed facts, estimates and possibilities are kept apart; nothing is invented. Returns (text, ids)."""
+    title, cost, ids = kb.ROWS.get(a["tariff"], {}).get("title"), charges.fee(a["tariff"]), []
+    rows, total, parts = [], 0, []
+    if title and cost:
+        rows.append(f"əsas tarif {title}: {cost[0]} gün üçün {azn(cost[1])}, avtomatik yenilənir"); ids.append(a["tariff"])
+        n = max(28 // cost[0], 1); total += cost[1] * n; parts.append(f"tarif {n} × {azn(cost[1])}" if n > 1 else f"tarif {azn(cost[1])}")
+    last = a["packs"][-1] if a["packs"] else None
+    for p in a["packs"]:
+        if not (s := PACKS.get(p["pack_id"])): continue
+        renews = p["auto_renew"] and p is last  # only the pack bought last renews (NET-25)
+        rows.append(f"əlavə paket {s['gb']} GB: {s['days']} gün üçün {azn(s['price_q'])}, {p['used_pct']:g}%-i istifadə olunub, avtomatik yenilənmə {'açıqdır' if renews else 'bağlıdır'}"); ids.append(p["pack_id"])
+        if renews: total += s["price_q"] * (28 // s["days"]); parts.append(f"paket {28 // s['days']} × {azn(s['price_q'])}")
+    text = "Hesabınızda təsdiqlənən müntəzəm xərclər: " + ("; ".join(f"{n}) {r}" for n, r in enumerate(rows, 1)) if rows else "tarif haqqı barədə məlumatı oxuya bilmədim") + ". "
+    if not a["packs"]: text += "Əlavə internet paketiniz yoxdur. "
+    text += f"Hazırda mobil balansınızda {azn(a['mobile_q'])}, pulqabınızda {azn(a['wallet_q'])} var."
+    if total: text += f"\n\nTəxmini hesab: yenilənmələr dayandırılmasa, növbəti 28 gündə {' + '.join(parts)}" + (f" = {azn(total)}" if len(parts) > 1 or "×" in parts[0] else "") + ". Bu, proqnozdur, tutulmuş məbləğ deyil."
+    text += ("\n\nHesabda görünməyənlər: tutulma tarixçəsi və üçüncü tərəf abunəlikləri (oyun, viktorina, musiqi, video) burada görünmür, ona görə onların olub-olmadığını təsdiqləyə bilmirəm. "
+             "Səbəbini bilmədiyiniz tutulma varsa, məbləği və tezliyini yazın (məsələn, “hər gün 0,35 AZN”): uyğun gələn xidməti və dayandırma kodunu göstərim.")
+    if last and last["auto_renew"] and last["pack_id"] in PACKS:
+        weekly = PACKS[last["pack_id"]]["days"] == 7
+        text += f"\n\nXərci azaltmaq üçün paketin yenilənməsini 2525-ə “{'2000-' if weekly else 'AY-'}” göndərməklə dayandıra bilərsiniz: qalan internet müddət bitənədək qalır."; ids.append("NET-10" if weekly else "NET-07")
+    return text, [*ids, "GEN-01", "VAS-01"][:5]  # GEN-01: tariff and pack each renew by their own period
+
 def consent_by_other(m): from .consent import _CLAIM; return bool(_CLAIM.search(terms.plain(m)))
+
+_ORDER_WORDS = {"gb", "qb", "gun", "gunluk", "gunluy", "hefte", "heftelik", "ay", "ayliq", "elave", "internet", "interneti", "paket", "paketi", "paketini", "al", "alin", "alim", "almaq", "isteyirem", "aktiv", "et", "edin", "ele",
+                "aktivlesdir", "aktivlesdirin", "qos", "qosun", "mene", "ozume", "nomreme", "bir", "indi", "ucun", "olan", "olmasa", "zehmet", "xahis", "edirem", "net", "01", "02", "09", "liq", "lik", "luq", "luk"}
+_ORDERS = re.compile(r"\b(?:al|alin|alim|almaq isteyirem|aktiv (?:et|edin|ele)|aktivlesdir(?:in)?|qos|qosun)\b")
+def plain_order(m):
+    """The pack of a message that is nothing but an order for one buyable pack ('28 günlük 3 GB əlavə internet al.'), else None.
+    Such a message needs no model: the offer is calculated and written by code anyway."""
+    t = terms.plain(m)
+    w = re.findall(r"[^\W\d]+|\d+(?:\.\d+)?", t)
+    if "?" in m or not 2 <= len(w) <= 12 or not _ORDERS.search(t) or not all(x in _ORDER_WORDS or x[0].isdigit() or re.fullmatch(r"(?:gb|qb|gun)(?:l[iu][kqy]\w*|-?[aeiu]\w{0,2})?", x) for x in w): return None
+    named = pack_named(m)
+    if not named or terms.minimums(m) or terms._HAPPENED.search(t): return None
+    days, gb = terms.stated(m); p = PACKS[named]
+    return named if gb in (None, p["gb"]) and days in (None, p["days"]) and len(terms.volumes(t)) <= 1 else None  # "28 günlük 2 GB" names no pack that exists: the model and the rules sort it out
 
 _ORDINAL = re.compile(r"\b(?:(birinci|1[- ]?ci\b|first|перв)|(ikinci|2[- ]?ci\b|second|втор)|(ucuncu|3[- ]?cu\b|third|трет))\w*")
 _HOLD = re.compile(r"\b(?:hele(?:lik)?|indi|hec ne|hec bir sey)\b[^.!?]{0,30}?\b(?:aktiv etme\w*|aktivlesdirme\w*|alma(?:yin)?\b|qosma\w*)|\b(?:sadece|yalniz|tekce)\W+(?:\w+\W+)?(?:muqayise|planla|hesabla)\w*|\bdo ?n.?t (?:activate|buy)|не (?:активируй|покупай|подключай)")
@@ -551,6 +598,11 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
         if named_plan := plan_of(message): state["plan"] = named_plan
         if a and (terms.later(message) or state.get("plan") and _ORDINAL.search(kb.fold(message))) and (out := staged(a, state, message, rid)):
             meta["provider"] = "rule"; return (*out, a, {})
+    if a and not offer and charges.overview_asked(message):  # every regular cost at once: from the account, not from a model
+        meta["provider"] = "rule"; return (*overview(a), a, {})
+    if a and not offer and not state.get("no_memory") and (pid := plain_order(message)):
+        meta["provider"] = "rule"; remember(state.setdefault("prefs", {}), {}, message, None)
+        return (*make_offer(a, state, pid, rid, message=message), a, {})
     if a and (packs := several_packs(message)) and not state.get("no_memory"):  # each is offered, confirmed and paid by itself
         meta["provider"] = "rule"; prefs = state.setdefault("prefs", {}); remember(prefs, {}, message, offer)
         for k in ("min_gb", "exact_gb", "min_days", "max_days", "exact_days", "days"): prefs.pop(k, None)  # the packs are named one by one: that replaces older wishes about size and period

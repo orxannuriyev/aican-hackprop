@@ -119,4 +119,41 @@ class CoverInContext(unittest.TestCase):
         w = World("standard", decision(reply="18 AZN.")); w.say("35 gün fasiləsiz internetim olsun deyə 28 günlük 3 GB paketlə cəmi nə qədər ödəməliyəm?")
         self.assertIn("2 purchases x 9,00 AZN = 18,00 AZN", w.seen[-1][1])
 
+# ---------------------------------------------------------------- "Pulum hara gedir?"
+class Overview(unittest.TestCase):
+    """Only what the account and the knowledge base really say: confirmed costs, an estimate marked as one, and what cannot be seen."""
+    def weekly(self): w = World("split", None); w.a.update(mobile_q=900, wallet_q=0, packs=[{"pack_id": "NET-09", "used_pct": 42, "auto_renew": True}]); return w
+    def test_every_tariff_fee_is_read_from_its_section(self):
+        from hp import kb
+        for i in kb.ROWS:
+            if i.startswith(("DM-0", "PP-0")) and i not in ("DM-07", "PP-03"): self.assertIsNotNone(charges.fee(i), i)
+        self.assertEqual((charges.fee("DM-05"), charges.fee("DM-03"), charges.fee("DM-01")), ((28, 1800), (14, 800), (1, 100)))
+    def test_confirmed_costs_estimate_and_unknowns(self):
+        w = self.weekly(); d = w.say("Pulum hara gedir?"); t = d["reply"]
+        for part in ("DigiMax 10 GB: 28 gün üçün 18,00 AZN", "2 GB: 7 gün üçün 4,00 AZN", "42%", "tarif 18,00 AZN + paket 4 × 4,00 AZN = 34,00 AZN", "proqnozdur", "tutulma tarixçəsi", "təsdiqləyə bilmirəm", "“2000-”"): self.assertIn(part, t)
+        self.assertEqual(w.seen, []); self.assertLessEqual({"DM-05", "NET-09", "NET-10"}, set(d["source_ids"])); self.assertLessEqual(len(d["source_ids"]), 5)
+        self.assertEqual((d["offer"], d["suggest"], w.posts), (None, [], []))
+    def test_no_service_or_history_is_invented(self):
+        t = World("standard", None).say("Xərclərimi göstər")["reply"]
+        self.assertIn("Əlavə internet paketiniz yoxdur", t); self.assertNotRegex(t, "Kinon|Yandex|BG Mobile|İnanırsan|tutulub|çıxılıb"); self.assertNotIn("“2000-”", t)
+    def test_only_the_last_pack_renews(self):
+        w = World("used94", None); w.a["packs"].append({"pack_id": "NET-01", "used_pct": 0, "auto_renew": True}); w.a["packs"][0]["auto_renew"] = False
+        t = w.say("Pulum hara gedir?")["reply"]; self.assertIn("6 GB: 28 gün üçün 12,00 AZN, 94%-i istifadə olunub, avtomatik yenilənmə bağlıdır", t); self.assertIn("paket 1 × 9,00 AZN", t); self.assertIn("“AY-”", t)
+    def test_a_named_amount_goes_to_the_matching_services(self): self.assertFalse(charges.overview_asked("Hər gün 0,35 AZN çıxılır, pulum hara gedir?")); self.assertTrue(charges.find("Hər gün 0,35 AZN çıxılır, pulum hara gedir?"))
+cases(Overview, "asked", ["Pulum hara gedir?", "pulum hara gedir", "Balansım niyə belə tez azalır?", "Xərclərimi göstər", "Aylıq xərcim nə qədərdir?", "куда уходят мои деньги"], lambda self, m: self.assertTrue(charges.overview_asked(m), m))
+cases(Overview, "not_asked", ["Balansım nə qədərdir?", "3 GB al", "Pulum hara getdi, 3 GB al", "İnternet niyə tez bitir?", "Hər gün 35 qəpik gedir"], lambda self, m: self.assertFalse(charges.overview_asked(m), m))
+
+class ChargeNotes(unittest.TestCase):
+    """What the model is told about a charge: the sum by code, the steps when nothing matches, the pack the account confirms."""
+    def ctx(self, m, fixture="split", packs=()):
+        w = World(fixture, decision(reply="Cavab.")); w.a["packs"] = list(packs); w.say(m); return w.seen[-1][1]
+    def test_unmatched_amount_gets_steps_and_no_service(self):
+        c = self.ctx("Hər gün balansımdan 0,37 AZN tutulur. Nə üçündür?"); self.assertIn("No service in the knowledge base costs 0,37 AZN per gün", c); self.assertIn("NET-28", c); self.assertIn("SUP-01", c); self.assertNotIn("Services whose price equals", c)
+    def test_saving_is_the_charge_itself(self):
+        c = self.ctx("Hər gün 0,35 AZN çıxılır, bu nədir?"); self.assertIn("0,35 AZN per gün adds up to 10,50 AZN in 30 days", c); self.assertIn("do not offer a pack instead", c)
+        self.assertEqual((charges.monthly(35, "gün"), charges.monthly(400, "həftə"), charges.monthly(399, "ay"), charges.monthly(35, None)), (1050, 1600, 399, None))
+    def test_active_pack_is_the_confirmed_cost(self):
+        c = self.ctx("Hər həftə 4 manat çıxılır, nədir bu?", packs=[{"pack_id": "NET-09", "used_pct": 42, "auto_renew": True}]); self.assertIn("The account confirms that Həftəlik 2 GB internet is active", c)
+        self.assertNotIn("The account confirms", self.ctx("Hər həftə 4 manat çıxılır, nədir bu?"))
+
 if __name__ == "__main__": unittest.main()

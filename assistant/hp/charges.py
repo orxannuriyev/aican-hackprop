@@ -108,6 +108,24 @@ def about_charge(text):
 _TROUBLE = re.compile(r"\b(?:legv|dayandir|yenilenme|imtina|sondur|sikayet|narazi|aldat|geri qaytar|qaytarin|pulum\w* (?:qaytar|hara|niye)|xeberim olmadan|cancel|stop|unsubscribe|complain|refund|отключ|отмен|жалоб|верните)\w*")
 _BUYS = re.compile(r"\b(?:al|alin|alim|alaq|almaq|aliram|gotur\w*|gotururem|aktiv (?:et|edin|ele|eleyin)|aktivlesdir\w*|qos|qosun|qosul\w*|buy|купи\w*|подключи\w*)\b")
 
+_WHERE = re.compile(r"\bpul\w* (?:hara|nereye|neye) (?:ged|xerclen|yox|ucur|sərf|serf)|\bhara gedir (?:menim )?pul|\bxerc\w* (?:goster|tehlil|xulase|siyahi|hesabat|ne ?qeder|nedir|izah)|\b(?:ayliq|muntezem|daimi|sabit) xerc\w*|"
+                    r"\bneye (?:bu qeder )?(?:pul|xerc)\w* (?:ged|ver|ode|cix)|\bbalans\w* (?:niye|nece|neden|ne ucun) (?:bele )?(?:tez )?(?:azal|bit|eriy|qurtar)|куда (?:уходят|деваются|делись|идут) (?:мои )?деньги|where (?:does|is|did) (?:all )?my money")
+def overview_asked(text):
+    """'Pulum hara gedir?' with no amount: a question about all regular costs, answered from the account."""
+    return len(fold(text).split()) <= 14 and not amounts(text) and bool(_WHERE.search(fold(text)))
+
+def fee(tariff):
+    """(days, qəpik) of a tariff as its section states it, or None."""
+    text = ROWS.get(tariff, {}).get("text", "")
+    if m := re.search(r"(\d+) gün üçün (\d+)(?:,(\d\d))? AZN", text): return int(m[1]), int(m[2]) * 100 + int(m[3] or 0)
+    if m := re.search(r"Günlük haqq (\d+)(?:,(\d\d))? AZN", text): return 1, int(m[1]) * 100 + int(m[2] or 0)
+    return None
+
+def monthly(q, per):
+    """What a recurring charge adds up to in 30 days, by plain arithmetic; None when the period does not say."""
+    step = {"gün": 1, "həftə": 7, "ay": 30}.get(per) or (int(m[1]) if (m := re.match(r"(\d+) gün", per or "")) else None)
+    return q * (30 // step) if step else None
+
 def about_trouble(text):
     """An unexpected charge, a cancellation or a complaint, and no wish to buy: such a message must not be answered with a pack to buy."""
     t = fold(text)

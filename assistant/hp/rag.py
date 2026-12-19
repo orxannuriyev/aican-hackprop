@@ -10,7 +10,7 @@ from . import charges, clock, db, kb, llm
 MODE, FULL_MAX = os.getenv("KB_MODE", "hybrid"), int(os.getenv("KB_FULL_MAX", "60000"))
 ON = MODE == "hybrid" or (MODE == "auto" and sum(len(r["text"]) for r in kb.ROWS.values()) > FULL_MAX)
 EMBED_MODEL, DIMS, K = "text-embedding-3-large", 1024, int(os.getenv("KB_TOP_K", "30"))
-EMBED_S = float(os.getenv("KB_EMBED_S", "1.2"))
+EMBED_S = float(os.getenv("KB_EMBED_S", "0.7"))  # a slow vector is not waited for: the word search alone finds 97.8% in the first three
 
 # Needed for nearly every turn, so they live in the cached prompt: policy, the buyable packs, the support channel.
 ALWAYS = [i for i, r in kb.ROWS.items() if r["scope"] == "policy" or i in ("NET-01", "NET-02", "NET-09", "SUP-01")]
