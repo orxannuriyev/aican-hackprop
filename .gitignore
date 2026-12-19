@@ -1,0 +1,17 @@
+# Only our own work is tracked; the organizers' kit stays out.
+/*
+!/.gitignore
+!/assistant/
+!/simulator/
+!/presentation/
+.env
+.env.*
+!.env.example
+.venv/
+.vercel/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+*.zip
+*.log
