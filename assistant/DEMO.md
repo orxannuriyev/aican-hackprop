@@ -12,7 +12,7 @@
 | 2:30 | Hesabı "Xəta: alış cavabı itir" edin, 3 GB alıb təsdiqləyin | "Cavab itdi. Kor-koranə təkrar etmirik, hesabı oxuyub bir dəfə alındığını deyirik." |
 | 3:20 | Hesabı "Birtərəfli bağlı xətt" edin: "Həftəlik 2 GB al" | "Pul var, amma xətt bağlıdır. Alış cəhdi olmur, səbəb və həll yolu deyilir." |
 | 3:50 | "Pulum hara gedir?" → 0,35 → Hər gün | "Əlavə imkanımız: naməlum çıxılmanın mümkün mənbələri və dayandırma kodları." |
-| 4:30 | Yekun | "Öz sınağımızda 231 ssenaridən 230-u keçdi, cavabların 95%-i 2 saniyədən tezdir. OpenAI dayansa, Claude davam edir." |
+| 4:30 | Yekun | "Öz sınağımızda 300 ssenaridən 299-u keçdi, cavabların 95%-i 2 saniyədən tezdir. OpenAI dayansa, Claude davam edir." |
 
 # Canlı şərt dəyişikliyi
 

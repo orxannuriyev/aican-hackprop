@@ -89,9 +89,11 @@ Abunəçi naməlum çıxılmanın məbləğini yazır. AICan bazadakı eyni qiym
 
 Ssenariləri özümüz yazmışıq və təlimatı onların üzərində düzəltmişik, ona görə bu göstərici gizli testin proqnozu deyil.
 
-**Son versiya.** Yuxarıdakı cədvəl 64 ssenarilik əvvəlki versiyaya aiddir. Sınaq imtahanından sonra ssenarilərin sayı 77 oldu: yerli sınaqda, ehtiyat model söndürülmüş halda, üç dövrədə 231 ssenaridən 230-u keçdi (p50 1,4 s, p95 1,8 s). Alış yoxlamaları tam keçdi, razılıq olmayan 50 mesajdan heç biri alışa çevrilmədi.
+**Son versiya.** Yuxarıdakı cədvəl 64 ssenarilik əvvəlki versiyaya aiddir. Ssenarilərin sayı indi 100-dür: yerli sınaqda, ehtiyat model söndürülmüş halda, üç dövrədə 300 ssenaridən 299-u keçdi (p50 1,4 s, p95 1,8–2,2 s). Alış yoxlamaları tam keçdi, razılıq olmayan 50 mesajdan heç biri alışa çevrilmədi.
 
-**Sınaq imtahanı** (`bench/mock_exam.py`). Başqa model (`claude-sonnet-5-5`) hər dəfə 40 yeni söhbət yazır və cavabları sərt qiymətləndirir. İlk baxışda səhv sayılan cavablar: 102-dən 12, 90-dan 5, 93-dən 12. Tapılan real zəifliklər ümumi qaydalarla düzəldildi: imtina edilmiş təklifin sonrakı "bəli" ilə alınması, "qoşun" sözünün razılıq sayılmaması, bilik bazasında olmayan qısa nömrə, 1 GB qiymətinin yanlış hesablanması. Düzəlişlərdən sonra eyni üç imtahanda 285 cavabdan 12-si səhv sayıldı.
+**Sınaq imtahanı** (`bench/mock_exam.py`). Başqa model (`claude-sonnet-5-5`) hər dəfə 40 yeni söhbət yazır və cavabları sərt qiymətləndirir. İlk baxışda səhv sayılan cavablar: 102-dən 12, 90-dan 5, 93-dən 12, ən son 86-dan 6 (bunlardan ən azı birində səhv edən imtahan verən model idi).
+
+**Kənardan yazılmış 100 çətin sual.** Dəyişməz versiyada ilk nəticə: 100 ssenaridən 96-da alışların sayı düz idi, iki halda isə başqasının sözü ilə və ya dünənki "bəli" ilə paket alındı. Düzəlişdən sonra 99/100, razılıqsız alış yoxdur; qalan halda köməkçi almaq əvəzinə yenidən soruşur. Sualların mətni koda və təlimata yazılmayıb, yalnız ümumi qaydalar dəyişib.
 
 ## Məhdudiyyətlər
 
