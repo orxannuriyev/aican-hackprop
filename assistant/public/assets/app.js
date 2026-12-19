@@ -298,7 +298,7 @@ function hello() {                              // the quick actions are laid ou
   const core = el("button", "pad core"); core.append(el("b", "", "Paket seç"), el("span", "", "Büdcənizə uyğun olanı tapın"));
   const bars = el("div", "mini"); bars.setAttribute("aria-hidden", "true"); for (const k of ["NET-09", "NET-01", "NET-02"]) { const i = el("i"); i.style.height = PACKS[k].gb / 6 * 100 + "%"; bars.append(i); } core.prepend(bars);
   core.onclick = openPicker;
-  chip.append(pads[0], core, pads[1], pads[2], pads[3]); h.append(t, alive(simka("stand")), chip, actions(el("div", "quick tray"), ["İnternet paketi al", "Pulum hara gedir?"])); return h;  // the tiles above already offer these two
+  chip.append(pads[0], core, pads[1], pads[2], pads[3]); h.append(t, alive(simka("stand")), chip); return h;
 }
 
 // ---------- pack picker: what the budget buys and how it would be paid ----------
@@ -342,22 +342,21 @@ const QUICK = [
   ["eSIM və SIM kart", "Nömrəmi eSIM-ə necə keçirə bilərəm?", line("M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z") + line("M9 12h6v5H9zM12 12v5", C)],
   ["Operatorla əlaqə", "Canlı operatorla necə əlaqə saxlaya bilərəm?", line("M4 14v-2a8 8 0 0 1 16 0v2M4 13h3v6H5.500A1.500 1.500 0 0 1 4 17.500zM20 13h-3v6h1.500a1.500 1.500 0 0 0 1.500-1.500z") + line("M18 19c-1 1.500-2.500 2-5 2", C)],
 ];
-function actions(box, skip = []) {
-  for (const [name, act, art] of QUICK) if (!skip.includes(name)) {
+{
+  const box = $("quick").querySelector(".quick");
+  for (const [name, act, art] of QUICK) {
     const b = el("button"); b.type = "button"; b.innerHTML = `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">${art}</svg>`; b.append(el("span", "", name));
     b.onclick = () => { if (busy) return; $("quick").close(); typeof act === "string" ? send(act) : act(); }; box.append(b);
   }
-  return box;
 }
-actions($("quick").querySelector(".quick"));
 $("open-quick").onclick = () => {
   const r = $("open-quick").closest(".composer").getBoundingClientRect(), d = $("quick");
   d.style.setProperty("--up", innerHeight - r.top + 10 + "px"); d.style.setProperty("--from", r.left + "px"); d.showModal();
 };
-for (const s of document.querySelectorAll(".sheet")) {
-  s.querySelector(".x").onclick = () => s.close();
+for (const s of document.querySelectorAll("dialog")) {
+  const x = s.querySelector(".x"); if (x) x.onclick = () => s.close();
   s.addEventListener("click", e => { if (e.target === s) { const r = s.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) s.close(); } });
-  const h = s.querySelector(".sheet-head"); let y = null;  // on a phone the sheet can be pulled down
+  const h = s.querySelector(".sheet-head, h2"); let y = null;  // on a phone the sheet can be pulled down
   h.onpointerdown = e => { if (innerWidth > 860 || e.target.closest("button")) return; y = e.clientY; h.setPointerCapture(e.pointerId); };
   h.onpointermove = e => { if (y !== null) s.style.translate = `0 ${Math.max(0, e.clientY - y)}px`; };
   h.onpointerup = h.onpointercancel = e => { if (y === null) return; const far = e.type === "pointerup" && e.clientY - y > 80; y = null; s.style.translate = ""; if (far) s.close(); };
@@ -438,7 +437,7 @@ $("replay").onclick = async () => {
   catch { $("tech").textContent = "Bağlantı kəsildi. Yenidən yoxlayın."; }
 };
 $("charge").onclose = () => {
-  if ($("charge").returnValue !== "go") return;
+  const go = $("charge").returnValue === "go"; $("charge").returnValue = ""; if (!go) return;
   const p = new FormData($("charge-form")).get("period"), a = $("amount").value.replace(".", ",");
   send(`Balansımdan ${p ? p.toLowerCase() + " " : ""}${a} AZN tutulur. Bu nədir və necə dayandırım?`); $("charge-form").reset();
 };
