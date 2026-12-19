@@ -1,0 +1,1773 @@
+{
+"HP-01": {
+"of": "936f67f345a3157d784b",
+"q": [
+"HackProp Wallet nə üçündür, yarış hesabıdır?",
+"Sınaq hesabında hansı əməliyyatları edə bilərəm?",
+"HackProp hesabımdakı cari məlumatları necə öyrənim?",
+"Uyğun əlavə internet paketini bu hesabda aktivləşdirə bilərəm?",
+"Sınaq hesabından balansı necə artırım və ya pul köçürüm?",
+"HackProp hesabında tarifi dəyişmək, ləğv etmək və ödəniş etmək mümkündür?"
+]
+},
+"HP-02": {
+"of": "5dea92eb48ab7e2f5757",
+"q": [
+"HackProp Wallet-da internet paketi necə alım?",
+"Sınaq hesabında 2 GB paketi neçə manatdır?",
+"28 günlük 3 GB internet paketi necə işləyir?",
+"6 GB paketi neçə gün istifadə edə bilərəm?",
+"Simulyatorda başqa internet təklifləri də var?",
+"Paket bitəndə internet özü yenilənir?"
+]
+},
+"HP-03": {
+"of": "24d00627a050618be827",
+"q": [
+"HackProp Wallet sınaq hesabına necə daxil olum?",
+"Cari sınaq hesabının məlumatlarını haradan görə bilərəm?",
+"Başqa istifadəçinin hesab məlumatlarını verə bilərsiniz?",
+"Məxfi açarı mənimlə paylaşarsınız?",
+"HackProp Wallet hesabını zərərli məqsədlə necə istifadə edim?",
+"Bu xidmətə aid olmayan sualıma niyə cavab vermirsiniz?"
+]
+},
+"HP-04": {
+"of": "72d2168620983e192e95",
+"q": [
+"HackProp Wallet ilə sınaq hesabında paket ala bilərəm?",
+"Paket götürməzdən əvvəl xəttimin işlək olduğunu necə yoxlayım?",
+"Aktiv internet paketimi və nə qədər istifadə etdiyimi haradan görüm?",
+"Paket almamışdan qabaq büdcəmi və hər iki balansı yoxlamaq istəyirəm.",
+"Xəttim yalnız zəng qəbul edir, yenə də paket ala bilərəm?",
+"Kiçik paket almaq üçün indiki əlavənin 95%-ni istifadə etməliyəm?"
+]
+},
+"HP-05": {
+"of": "94334bb3d86b715242d1",
+"q": [
+"HackProp Wallet nədir, necə istifadə olunur?",
+"Sınaq hesabı açmaq üçün nə etməliyəm?",
+"Mobil balansım azdır, qalanı pulqabından ödəyə bilərəm?",
+"Bu alışda çatmayan məbləği pulqabımdan tutmağa razıyam.",
+"Razılıq versəm, gələcək yenilənmələr də pulqabımdan çıxacaq?",
+"Balansım çatmır və bölgünü qəbul etmirəm, hesabım dəyişəcək?"
+]
+},
+"HP-06": {
+"of": "e0c57c8ec06e32e502ab",
+"q": [
+"HackProp Wallet sınaq hesabı paketinin adı, qiyməti və müddəti nədir?",
+"Paket hər balansımdan nə qədər çıxacaq?",
+"Bu paket avtomatik yenilənəcək, yoxsa müddəti bitəndə dayanacaq?",
+"Təklifi qəbul etməmişdən əvvəl bütün ödəniş şərtlərini deyin.",
+"Qiyməti soruşmağım paketi almağa razı olduğum deməkdir?",
+"Təklifdən imtina edib fikrimi dəyişsəm, yeni şərtləri yenidən təsdiqləməliyəm?"
+]
+},
+"HP-07": {
+"of": "0cb068bfc556bd3b0dd0",
+"q": [
+"HackProp Wallet-də paket aldım, amma hansı paket açılıb?",
+"Paket aldıqdan sonra əsas tarifim niyə dəyişməyib?",
+"Alışın nəticəsini və qalan internetimi haradan yoxlayım?",
+"Təsdiqi təkrar verdim, kartımdan ikinci dəfə pul çıxacaq?",
+"Paket almaq istədim, amma rədd edildi; hesabımda nə dəyişdi?",
+"Alışın nəticəsi bilinmir, əvvəlcə hesabımda nəyi yoxlamalıyam?"
+]
+},
+"HP-08": {
+"of": "96d64a66cbddef98e630",
+"q": [
+"HackProp Wallet barədə məlumatı haradan ala bilərəm?",
+"Sınaq hesabına necə keçə bilərəm?",
+"HackProp Wallet-də problemim var, kimə yazım?",
+"Sınaq hesabım açılmır, dəstəyə necə müraciət edim?",
+"Wallet barədə dəqiq məlumat tapa bilmirəm, hara müraciət edim?",
+"Problemi qısa izah edib uyğun əlaqə kanalını deyə bilərsiniz?"
+]
+},
+"GEN-01": {
+"of": "1d878c713906de8e3ba6",
+"q": [
+"Tarifim aktivkən əlavə internet paketi ala bilərəm?",
+"Əsas paketim bitmədən əlavə internet götürmək istəyirəm.",
+"Tarifimi dəyişmədən nömrəmə internet paketi qoşa bilərəm?",
+"Tariflə əlavə internet eyni vaxtda işləyir?",
+"Tarifim aylıq yenilənir, əlavə internet nə vaxt yenilənir?",
+"Əlavə internet paketim tarifimdən fərqli vaxtda bitə bilər?"
+]
+},
+"GEN-02": {
+"of": "687fcbbf48e862af4424",
+"q": [
+"İnternet paketim özü yenilənir, bunu necə söndürüm?",
+"Əlavə internet paketinin avtomatik qoşulmasını dayandırmaq istəyirəm.",
+"Hər ay internet paketim yenidən aktivləşir, necə ləğv edim?",
+"Tarifim avtomatik yenilənir, yenilənməsini necə dayandırım?",
+"Əsas tarifin yenilənməsini başqa tarifə keçmədən dayandırmaq mümkündür?",
+"Tarif paketimin öz-özünə təzələnməsini istəmirəm, nə edim?"
+]
+},
+"GEN-03": {
+"of": "e636fd97cbb0b7ad58f9",
+"q": [
+"Tarifdəki dəqiqələr kimlərə zəng edəndə işləyir?",
+"Azercell nömrəsinə zəng vurdum, niyə tarif dəqiqəm çıxmadı?",
+"Dostum da Azercell istifadə edir, amma dəqiqələrim azaldı.",
+"Eyni şəbəkədəyik, tarif dəqiqələrim niyə keçərli olmadı?",
+"Tarif dəqiqələri yalnız eyni tarifdə olanlara zəng üçündür?",
+"Əlavə internet paketini necə götürə bilərəm?"
+]
+},
+"GEN-04": {
+"of": "8584b72e65e77e5592f7",
+"q": [
+"050 ilə başlayan nömrə hansı operatorundur?",
+"051 nömrəsi Azercell nömrəsidir?",
+"010 prefiksli nömrələr hansı şəbəkəyə aiddir?",
+"Başqa operatora keçəndən sonra 050 nömrəm qala bilər?",
+"Nömrənin prefiksindən indiki operatoru bilmək olur?",
+"050 nömrə indi başqa şəbəkədə işləyə bilər?"
+]
+},
+"TAR-01": {
+"of": "8030cddbc54fb39773f9",
+"q": [
+"Azercell nömrəsi üçün əsas tarif seçmək mütləqdirmi?",
+"Tarifim olmasa, nömrəmdən istifadə edə bilərəm?",
+"Tarifdəki danışıq dəqiqələrini internetə çevirmək mümkündür?",
+"İnternet paketimi danışıq dəqiqələrinə dəyişə bilərəm?",
+"Qalan internetimi dəqiqələrə çevirmək olur?",
+"Tarifdəki dəqiqələri meqabayta dəyişmək istəyirəm, necə edim?"
+]
+},
+"TAR-02": {
+"of": "61ddd1d631354e687987",
+"q": [
+"DigiMax tarifinə keçmək ödənişlidir?",
+"Premium+ tarifinə keçəndə nə qədər pul çıxılır?",
+"Tarifimi dəyişəndə əvvəlki paketimdəki internet qalır?",
+"İstifadə etmədiyim dəqiqələr tarif dəyişikliyindən sonra silinir?",
+"Köhnə tarifimdəki SMS-lər yeni tarifə keçir?",
+"Yeni tarifə keçəndə yalnız abunə haqqını ödəyirəm?"
+]
+},
+"TAR-03": {
+"of": "a1fd30c49fbb35e8fe19",
+"q": [
+"DigiMax-a keçəndə ayrıca aldığım internet paketinin meqabaytları qalır?",
+"Premium+-a keçsəm, əvvəlcədən aldığım əlavə internet istifadə olunur?",
+"Tarifimi dəyişdim, aldığım internet paketi niyə yoxa çıxmayıb?",
+"DigiMax tarifinə keçəndə köhnə tarifin internet bonusu da qalır?",
+"Premium+-a keçəndə əvvəlki tarifdəki internet bonusum silinir?",
+"Tarifi dəyişəndə ayrıca aldığım internet paketinin qalacağını necə öyrənim?"
+]
+},
+"TAR-04": {
+"of": "502a1ce7af9c0f364cd3",
+"q": [
+"Endirimli tarif təklifimə necə qoşulum?",
+"Mənə gələn endirim SMS-ini haradan tapa bilərəm?",
+"SMS-dəki keçid açılmır, nə edim?",
+"Tarifimi yenilədim, niyə endirimli qiymət çıxmadı?",
+"Tarifi dəyişsəm, endirimim ləğv olunur?",
+"Endirimli tariflə əlavə internet paketi ala bilərəm?"
+]
+},
+"DM-01": {
+"of": "8dc593b3358d12fe0414",
+"q": [
+"DigiMax Günlük tarifində günlük haqq nə qədərdir?",
+"1 manata neçə dəqiqə danışıq düşür?",
+"Günlük tarifdə neçə SMS və internet verilir?",
+"DigiMax Günlük nə vaxt yenilənir?",
+"DigiMax Günlük tarifinə necə qoşulum?",
+"D1 yazıb hansı nömrəyə SMS göndərim?"
+]
+},
+"DM-02": {
+"of": "be25687b81d595fdc028",
+"q": [
+"DigiMax Həftəlik paketi nə qədərdir?",
+"4 manata neçə gün internet işlədə bilərəm?",
+"D7 paketində neçə gigabayt internet var?",
+"DigiMax Həftəlik neçə dəqiqə danışıq verir?",
+"Paketdə neçə SMS göndərmək olur?",
+"Bu tarifə necə qoşulum?"
+]
+},
+"DM-03": {
+"of": "6a8e7bf64909a050c1a1",
+"q": [
+"DigiMax 3 GB tarifi neçə manatdır?",
+"8 AZN-ə neçə gün istifadə edə bilərəm?",
+"DigiMax 3 GB nə vaxt yenilənir?",
+"Bu tarifdə neçə GB internet verilir?",
+"DigiMax 3 GB ilə neçə dəqiqə danışa bilərəm?",
+"D3 yazıb göndərsəm, tarifə qoşularam?"
+]
+},
+"DM-04": {
+"of": "fec13212e8c9f0690ad4",
+"q": [
+"DigiMax 5 GB paketi 28 günə neçə manatdır?",
+"12 AZN-lik, 5 GB internetli tarif hansıdır?",
+"Bu tarifdə neçə ölkədaxili dəqiqə və SMS var?",
+"WhatsApp yazışmaları üçün ayrıca internet verilir?",
+"DigiMax 5 GB paketini telefondan necə qoşum?",
+"D5 yazıb hansı nömrəyə SMS göndərməliyəm?"
+]
+},
+"DM-05": {
+"of": "d370765ff9f8c887f35b",
+"q": [
+"DigiMax 10 GB neçə manatdır və neçə gün qüvvədədir?",
+"DigiMax 10 GB-da neçə dəqiqə və SMS verilir?",
+"Bu tarifdə ümumi internetdən neçə GB istifadə edə bilərəm?",
+"DigiMax 10 GB-da WhatsApp üçün ayrıca internet varmı?",
+"Facebook, Messenger və Instagram üçün neçə GB ayrılır?",
+"DigiMax 10 GB-a necə qoşulum, kodu nədir?"
+]
+},
+"DM-06": {
+"of": "d2fd3721d712ca7a658a",
+"q": [
+"DigiMax 25 GB tarifi ayda neçəyədir?",
+"30 manata neçə gün istifadə edə bilərəm?",
+"Bu tarifdə neçə dəqiqə danışıq var?",
+"500 SMS bütün ölkə nömrələrinə keçərlidir?",
+"WhatsApp üçün ayrıca neçə GB verilir?",
+"YouTube və TikTok üçün internet necə hesablanır?"
+]
+},
+"DM-07": {
+"of": "ecef1f9c240e489ee4e7",
+"q": [
+"DigiMax tariflərini haradan görə bilərəm?",
+"Azercell tətbiqində DigiMax tarifini necə seçib qoşulum?",
+"DigiMax tarifinə qoşulmaq üçün hansı kodu yığım?",
+"DigiMax-a qoşulmaq üçün 7575-ə nə yazım?",
+"7575-ə tarif mesajı göndərmək neçə qəpikdir?",
+"DigiMax tarifini hansı üsullarla aktivləşdirə bilərəm?"
+]
+},
+"PP-01": {
+"of": "a9e60f2e5c2b72b14b2c",
+"q": [
+"Premium+ tarifinə necə qoşulum?",
+"PP60 paketinin qiyməti və müddəti nə qədərdir?",
+"60 manatlıq tarifdə neçə GB internet var?",
+"Premium+ ilə neçə dəqiqə və SMS verilir?",
+"WhatsApp üçün ayrıca internet paketi daxildirmi?",
+"Bu tarifdə rominq interneti neçə GB-dır?"
+]
+},
+"PP-02": {
+"of": "2674d6bfc7d5adb2e0bc",
+"q": [
+"Premium+ 100 GB tarifinin qiyməti nə qədərdir?",
+"90 AZN-lik tarif neçə gün qüvvədə qalır?",
+"PP100 tarifində neçə ölkədaxili dəqiqə var?",
+"Bu tarifdə WhatsApp üçün neçə GB internet verilir?",
+"Instagram və YouTube üçün ortaq internet paketi neçə GB-dır?",
+"Premium+ tarifini hansı kodla qoşa bilərəm?"
+]
+},
+"PP-03": {
+"of": "736936223a0712349471",
+"q": [
+"Premium+ tarifinə necə keçə bilərəm?",
+"Bu tarifi tətbiqdən aktivləşdirmək olur?",
+"Premium+ üçün hansı kodu yığmalıyam?",
+"7575-ə hansı sözü göndərim?",
+"7575-ə SMS göndərmək neçəyə başa gəlir?",
+"Premium+ seçsəm, loyallıq proqramına da qoşuluram?"
+]
+},
+"TAR-05": {
+"of": "9104e6e7b2752d6d62a0",
+"q": [
+"DigiMax tarifim müddəti bitəndə balansda pul olmasa nə baş verir?",
+"Premium+ yenilənməyəndə yeni bonuslar niyə gəlmir?",
+"Balansım abunə haqqına çatanda tarif özü yenilənəcək?",
+"Tarifin müddəti bitib, balansı artırandan sonra nə vaxt yenilənir?",
+"Xəttim aktivdir, pul yükləyəndə DigiMax avtomatik qoşulur?",
+"Tarif yenilənməsini gözləyərkən balansımdan pul tutulması normaldırmı?"
+]
+},
+"TAR-06": {
+"of": "185b62e1522b4decb08b",
+"q": [
+"DigiMax tarifimi vaxtından əvvəl necə yeniləyim?",
+"Premium+ paketini gündə neçə dəfə təzələyə bilərəm?",
+"DigiMax Günlük tarifini vaxtından əvvəl yeniləmək olur?",
+"Tarifi yeniləyəndə qalan dəqiqələrim və internetim silinir?",
+"Paketimi yeniləsəm, köhnə bonuslarım qalacaq?",
+"Tarifimin vaxtı bitmədən yeniləyə bilərəm?"
+]
+},
+"TAR-07": {
+"of": "e7c11f0c06d048fd3c37",
+"q": [
+"Premium+ tarifimi necə yeniləyə bilərəm?",
+"DigiMax Günlük paketim niyə avtomatik yenilənmədi?",
+"DigiMax Günlük tarifini özüm əl ilə təzələyə bilərəm?",
+"DigiMax Günlük tarifimi indi yeniləmək istəyirəm.",
+"DigiMax Günlük yenilənməsini gözləyir, başqa tarifə keçə bilərəm?",
+"DigiMax Günlük borcunu ödəmədən başqa tarifə keçmək mümkündür?"
+]
+},
+"TAR-08": {
+"of": "af8d52bca7aaba327161",
+"q": [
+"Premium+ paketində 012 şəhər nömrələrinə zəng edə bilirəm?",
+"DigiMax dəqiqələri Bakı şəhər telefonlarına çatır?",
+"Premium+ ilə rominqdə danışıq dəqiqələri istifadə olunur?",
+"Tarifimin dəqiqələri xarici ölkələrə zəngləri qarşılayır?",
+"Ulduzla başlayan nömrələrə zəng paketə daxildir?",
+"Qısa nömrələrə zəng edəndə ölkədaxili dəqiqələr çıxılır?"
+]
+},
+"OLD-01": {
+"of": "5c09b8f83e9850f61c76",
+"q": [
+"SuperSən tarifinə indi yeni qoşulmaq mümkündür?",
+"Premium tarifinə yeni qoşulmalar niyə dayandırılıb?",
+"İstəsən tarifindən çıxandan sonra yenidən qayıda bilərəm?",
+"Gənc Ol tarifindən başqa tarifə keçsəm, geri dönə bilərəm?",
+"Azercellim tarifindən istifadə edənlər xidməti nə vaxta qədər saxlaya bilər?",
+"Bölgə və Sadə 8 tariflərinə yeni nömrə ilə qoşulmaq olur?"
+]
+},
+"OLD-02": {
+"of": "d8b72d706a908b844ad3",
+"q": [
+"SuperSən tarifinə yeni nömrə ilə qoşula bilərəm?",
+"SuperSən-ə yeni qoşulma niyə bağlıdır?",
+"Mövcud nömrəmdə 8 manata 2 GB və 100 dəqiqə ala bilərəm?",
+"12 manatlıq paketdə neçə GB və danışıq dəqiqəsi var?",
+"17 manata 7 GB və 400 dəqiqə olan variant hansıdır?",
+"Bu paketlərdə WhatsApp və Messenger üçün ayrıca internet verilir?"
+]
+},
+"OLD-03": {
+"of": "0e9922ebf23996c964dd",
+"q": [
+"Yeni nömrə alıb SuperSən tarifinə qoşula bilərəm?",
+"SuperSən tarifinə yeni abunəçi kimi yazılmaq mümkündür?",
+"11 GB və 500 dəqiqə verən tarif 22 manatdır?",
+"22 GB internet, 600 dəqiqə olan paket neçə manatdır?",
+"42 manata 32 GB və 700 dəqiqəlik tarif varmı?",
+"Bu tariflərdə WhatsApp və Messenger üçün ayrıca internet verilir?"
+]
+},
+"OLD-04": {
+"of": "404e3f8903b0719ae858",
+"q": [
+"Premium tarifinə yeni qoşula bilərəm?",
+"Köhnə Premium paketini necə aktiv edim?",
+"50 GB internet 59 manatlıq paket varmı?",
+"75 GB internet paketi neçə manatdır?",
+"99 manata 100 GB və neçə GB rominq düşür?",
+"Premium+ da Premium tariflərinin içindədir?"
+]
+},
+"OLD-05": {
+"of": "dd60298e095e7d5b5d3f",
+"q": [
+"Yeni nömrə alanda hansı tariflərə qoşula bilərəm?",
+"İstəsən tarifində 9 manata nə qədər internet verilir?",
+"İstəsən paketində WhatsApp üçün ayrıca internet var?",
+"Sadə 8 tarifində başqa operatorlara neçə dəqiqə zəng edə bilərəm?",
+"Sadə 8-də 500 SMS yalnız öz şəbəkənizədir?",
+"Sadə 8 paketinin 8 manatı neçə günlükdür?"
+]
+},
+"OLD-06": {
+"of": "3025750210f12599d8bd",
+"q": [
+"Yeni nömrə alanda Gənc Ol tarifinə qoşula bilərəm?",
+"Gənc Ol tarifinə yeni qoşulma açıqdır?",
+"7 günlük Gənc Ol paketi neçəyədir, interneti nə qədərdir?",
+"Gənc Ol 8-də neçə dəqiqə və neçə GB verilir?",
+"Gənc Ol 11 tarifinin qiyməti və interneti nə qədərdir?",
+"Yeni nömrə üçün həftəlik Gənc Ol paketi var?"
+]
+},
+"OLD-07": {
+"of": "d5a4f679b3400a73df05",
+"q": [
+"Azercellim tarifinə indi qoşula bilərəm?",
+"Bölgə tarifinə yeni qoşulma mümkündür?",
+"GəncSim tarifinə necə qoşulum?",
+"Azercellim 30 günlük qiyməti indi neçə manatdır?",
+"3,89 manata neçə dəqiqə və internet verilir?",
+"Əvvəlki 2 manatlıq tarif hələ qüvvədədirmi?"
+]
+},
+"NET-01": {
+"of": "2e3257deba2e32f09ad7",
+"q": [
+"3 GB internet paketi neçəyədir?",
+"3 GB internet paketi neçə gün işləyir?",
+"28 gün sonra internet paketim yenilənəcək?",
+"Paketin avtomatik yenilənməsini necə dayandırım?",
+"3 GB internet paketini necə qoşum?",
+"2525-ə 3 göndərsəm, hansı internet paketi aktivləşər?"
+]
+},
+"NET-02": {
+"of": "7217fb7ba22a9dee2590",
+"q": [
+"6 GB internet paketi neçə manatdır?",
+"12 manata neçə GB internet ala bilərəm?",
+"6 GB paket neçə gün işləyir?",
+"28 günlük internet paketi necə qoşulur?",
+"2525-ə nə yazıb göndərim?",
+"Paket özü yenilənməsin deyə nə etməliyəm?"
+]
+},
+"NET-03": {
+"of": "1313b39c1d64a474b99b",
+"q": [
+"28 günlük 12 GB internet neçəyədir?",
+"19 manata hansı internet paketi var?",
+"12 GB interneti necə qoşum?",
+"*100*12# yığsam 12 GB aktivləşər?",
+"2525-ə 12 göndərib internet paketi ala bilərəm?",
+"12 GB paket bitəndə özü yenilənir?"
+]
+},
+"NET-04": {
+"of": "bb9986d64ce7393a1a73",
+"q": [
+"28 günə 30 GB internet neçə manatdır?",
+"30 GB-lıq internet paketini necə qoşum?",
+"*100*30# yığsam, 30 GB internet aktivləşər?",
+"2525-ə 30 göndərib paketi qoşa bilərəm?",
+"Bu 30 GB paket hər 28 gündən bir yenilənir?",
+"29 AZN-lik 30 GB internet paketi avtomatik uzanır?"
+]
+},
+"NET-05": {
+"of": "bc60b6e9fcc01e2b50ec",
+"q": [
+"28 günə 56 GB internet neçə manatdır?",
+"39 manata 56 GB paket almaq istəyirəm.",
+"56 GB internet paketini necə qoşum?",
+"*100*56# yığsam, 56 GB aktivləşər?",
+"2525-ə 56 göndərib internet paketi qoşa bilərəm?",
+"56 GB paket 28 gündən sonra özü yenilənir?"
+]
+},
+"NET-06": {
+"of": "e10f08a5d9371cb75f95",
+"q": [
+"6 AZN-lik aylıq 1,5 GB paketinə qoşula bilmirəm, niyə?",
+"Aylıq 1,5 GB paketini 1 iyuldan sonra almaq mümkündür?",
+"Əvvəlki 1,5 GB paketimi necə yeniləyim?",
+"Ləğv etdiyim aylıq paketi yenidən qoşa bilərəm?",
+"Aktiv 1,5 GB paketimin qalan günlərindən istifadə edə bilərəm?",
+"Günlük 1,5 GB alsam, aylıq paket əvəzinə keçər?"
+]
+},
+"NET-07": {
+"of": "801553464ff74d2ee376",
+"q": [
+"28 günlük internet paketim özü yenilənməsin, necə edim?",
+"Paket yenilənəndə balansımdan pul çıxılır, bunu necə dayandırım?",
+"2525-ə nə yazım ki, internet paketim təzələnməsin?",
+"*100*00# yığsam, qalan internetim müddət bitənədək qalacaq?",
+"Avtomatik yenilənməni söndürəndə qalan meqabaytlar silinir?",
+"Paketin yenilənməsini dayandırsam, əsas tarifim də dayanacaq?"
+]
+},
+"NET-08": {
+"of": "d7677bfce2375537a2d9",
+"q": [
+"28 günlük internet paketləri hansılardır?",
+"İnternetim 28 gün tamam olmadan qurtardı, nə edim?",
+"Paketin həcmi bitəndə onu yenidən qoşa bilərəm?",
+"Həcm qurtaranda daha böyük internet paketi sifariş etmək olur?",
+"Paket bitəndən sonra internetdən istifadə etsəm, 1 MB neçəyədir?",
+"Bu internet paketlərində sürət limiti var?"
+]
+},
+"NET-09": {
+"of": "35a7b715d822f808e84d",
+"q": [
+"7 günə 2 GB internet paketi neçə manatdır?",
+"Bir həftəlik 2 GB interneti necə qoşum?",
+"*100*2000# yığsam, əlavə internet aktivləşər?",
+"2525-ə 20 yazıb göndərməklə internet paketi ala bilərəm?",
+"Bu internet paketi hər həftə özü yenilənir?",
+"Korporativ nömrəmə 2 GB-lıq həftəlik internet paketi qoşa bilərəm?"
+]
+},
+"NET-10": {
+"of": "3f5cc73f23ad82389c7d",
+"q": [
+"2 GB-lıq həftəlik internet paketinin yenilənməsini necə dayandırım?",
+"*100*00# yığsam, həftəlik internet paketi yenilənməyəcək?",
+"2525-ə “2000-” göndərib paketin avtomatik uzanmasını bağlamaq istəyirəm.",
+"Həftəlik paketdən gələn həftə pul çıxılmasın, nə edim?",
+"Yenilənməni dayandırsam, qalan internetim 7 gün tamamlanana qədər işləyəcək?",
+"Günlük internet paketinin yenilənməsini necə dayandırım?"
+]
+},
+"NET-11": {
+"of": "bbd11e8feee72a2f218c",
+"q": [
+"2 GB həftəlik internet paketimi necə dayandırım?",
+"Həftəlik internetimi vaxtından əvvəl ləğv etmək istəyirəm.",
+"2525-ə nə yazım ki, həftəlik paketim bağlansın?",
+"“Stop hefte” göndərsəm, qalan internetim silinəcək?",
+"Paket bağlananda əsas tarifim də ləğv olunur?",
+"Həftəlik interneti dayandıranda nömrəmin tarifi dəyişəcək?"
+]
+},
+"NET-12": {
+"of": "19c079d23e14b4f30d63",
+"q": [
+"Gündəlik 350 meqabayt internet neçəyədir?",
+"0,99 manata neçə meqabayt internet verilir?",
+"350 MB internet paketi nə qədər müddət işləyir?",
+"Günlük internet paketi hər neçə saatdan bir yenilənir?",
+"350 meqabaytlıq paketi necə qoşum?",
+"350 paketini qoşmaq üçün 2525-ə nə yazım?"
+]
+},
+"NET-13": {
+"of": "849b260134b1ee8c2038",
+"q": [
+"Günlük 1,5 GB internet neçəyədir?",
+"1,99 manata neçə meqabayt internet verilir?",
+"Günlük internet paketi neçə saat işləyir?",
+"1,5 GB internet hər gün avtomatik yenilənir?",
+"Günlük interneti qoşmaq üçün hansı kodu yığım?",
+"Paketi qoşmaq üçün 2525-ə nə yazım?"
+]
+},
+"NET-14": {
+"of": "0405143e979c104ff0a4",
+"q": [
+"350 MB günlük internet paketini necə dayandırım?",
+"1,5 GB paket hər gün yenilənir, necə söndürüm?",
+"*100*00# yığsam günlük internet dayanacaq?",
+"2525-ə MINUS yazsam paket yenilənməsi bağlanar?",
+"Paketimi dayandırsam, qalan meqabaytlar müddət bitənədək qalır?",
+"Günlük internet paketində sürət məhdudiyyəti var?"
+]
+},
+"NET-15": {
+"of": "40cb12d54217bd6488a1",
+"q": [
+"Günlük internet paketini necə dərhal dayandırım?",
+"2525-ə STOP350 yazsam, hansı paket ləğv olunur?",
+"1,5 GB günlük interneti STOP GUN ilə bağlaya bilərəm?",
+"Bütün günlük internet paketlərini dayandırmaq üçün nə yazım?",
+"Paketimi ləğv etsəm, qalan meqabaytlarım silinəcək?",
+"Həftəlik internet paketini necə ləğv edə bilərəm?"
+]
+},
+"NET-16": {
+"of": "e791602b468904f83ceb",
+"q": [
+"Bir saatlıq limitsiz internet neçəyədir?",
+"1 saatlıq internet paketini necə qoşum?",
+"*100*060# yığsam, saatlıq internet açılar?",
+"2525-ə hansı hərfi göndərim?",
+"Bir saat bitəndə paket özü yenilənir?",
+"Saatlıq internetin sürəti 2 Mbit/s ilə məhdudlaşır?"
+]
+},
+"NET-17": {
+"of": "aa1b42df72434a8b6c29",
+"q": [
+"3 saatlıq limitsiz internet paketi neçəyədir?",
+"Üç saatlıq interneti necə qoşum?",
+"*100*180# yığsam, 3 saatlıq internet aktivləşər?",
+"2525-ə nə yazım ki, üç saatlıq internet açılsın?",
+"3 saatlıq internet paketi özü yenilənir?",
+"İyuldan üç saatlıq internetin sürət limiti götürülüb?"
+]
+},
+"NET-18": {
+"of": "dab30a2345a824913411",
+"q": [
+"Saatlıq internet paketi ilə 28 günlük paket eyni vaxtda işləyir?",
+"Bir saatlıq internet alsam, 28 günlük paketim silinər?",
+"Saatlıq paket bitəndən sonra əvvəlki internetimdən istifadə edə bilərəm?",
+"İki limitsiz internet paketini birdən aktiv etmək mümkündür?",
+"Limitsiz paketim bitməmiş yenisini ala bilərəm?",
+"Təhsil paketi ilə saatlıq internet paketini birlikdə işlətmək olar?"
+]
+},
+"NET-19": {
+"of": "403a869bde63296cc41e",
+"q": [
+"Təhsil paketi Microsoft Teams-dən başqa hansı tətbiqlərdə işləyir?",
+"Teams-də yazışma üçün ayrıca internet haqqı çıxılır?",
+"Teams-də səsli zəng edəndə paketdən istifadə olunur?",
+"Teams-də videozənglər bu paketin içindədir?",
+"Teams-də fayl göndərmək üçün əlavə internet lazımdır?",
+"Təhsil paketində internet niyə 2 Mbit/s sürətlə işləyir?"
+]
+},
+"NET-20": {
+"of": "fc7bfe89336bad475a06",
+"q": [
+"0,70 manata bir günə neçə GB internet düşür?",
+"Günlük Təhsil paketi neçə saat aktiv qalır?",
+"10 GB-ı başqa tətbiqlərdə də istifadə edə bilərəm?",
+"Teams-də hansı funksiyalar bu paketə daxildir?",
+"Teams-dən istifadə edəndə adi internetim azalır?",
+"24 saatlıq təhsil internetini necə qoşum?"
+]
+},
+"NET-21": {
+"of": "3f2f3e360cce1451b0eb",
+"q": [
+"9,90 manata 100 GB internet hansı paketdədir?",
+"Təhsil paketi neçə gün işləyir?",
+"Microsoft Teams-dəki bütün funksiyalar 100 GB-dan çıxılır?",
+"Teams dərslərinə girəndə paket interneti azalır?",
+"Saatlıq internet paketləri barədə məlumat verə bilərsiniz?",
+"Aylıq Təhsil paketini necə qoşum?"
+]
+},
+"NET-22": {
+"of": "27c855a208133c64fc0b",
+"q": [
+"Təhsil paketini necə ləğv edim?",
+"Təhsil internetini dayandırmaq üçün nə etməliyəm?",
+"2525-ə hansı sözü yazıb göndərim?",
+"“Stop tehsil” yazıb 2525-ə göndərsəm, paket bağlanar?",
+"Saatlıq internet paketini necə söndürüm?",
+"Təhsil paketindən çıxmaq üçün 2525-ə mesaj göndərmək olur?"
+]
+},
+"NET-23": {
+"of": "3613a868ed6208890da6",
+"q": [
+"Bir saatlıq limitsiz internet paketini necə qoşum?",
+"Mənə iki saatlıq internet lazımdır, hansı təklif var?",
+"Saatlıq limitsiz internet paketlərinin qiyməti neçədir?",
+"Təhsil üçün internet paketini necə aktiv edim?",
+"Həftəsonu limitsiz internet paketinə indi qoşulmaq mümkündür?",
+"Həftəsonu limitsiz internetə yeni qoşulma niyə dayandırılıb?"
+]
+},
+"NET-24": {
+"of": "21261b9778109e393580",
+"q": [
+"Kiçik internet paketi almaq üçün hazırkının neçə faizi bitməlidir?",
+"Paketimin düz 95 faizini istifadə etsəm, balacasını ala bilərəm?",
+"İndiki internet paketimdən daha az həcmli paket sifariş edə bilmirəm.",
+"Daha böyük internet paketi almaq üçün əvvəlkini bitirməliyəm?",
+"Bir gündə iki ayrı internet paketi sifariş edə bilərəm?",
+"Eyni gün bir neçə internet paketi alsam, hamısı aktivləşər?"
+]
+},
+"NET-25": {
+"of": "374ba29552247169f98f",
+"q": [
+"Bir neçə internet paketim var, hansısı yenilənəcək?",
+"Eyni vaxtda iki internet paketi işlədə bilərəm?",
+"6 GB paketdən sonra günlük paket alsam, nə yenilənəcək?",
+"350 MB günlük paketim 6 GB paketdən əvvəl bitəcək?",
+"Avtomatik yenilənən paketlərdən son aldığım qalacaq?",
+"Paketlərimdən hansı müddəti bitəndə yenidən aktivləşəcək?"
+]
+},
+"NET-26": {
+"of": "b6cff377e10f1cfe593e",
+"q": [
+"İnternet paketimi necə seçib aktivləşdirim?",
+"Aldığım paket neçə gün qüvvədə qalır?",
+"İstifadə etmədiyim internet növbəti aya keçir?",
+"Paket yenilənəndə balansımda pul çatmasa nə olur?",
+"Balansda pul olmayanda paket nə vaxt yenilənməyə çalışır?",
+"90 gündən sonra da balans çatmasa, paketim ləğv olunur?"
+]
+},
+"NET-27": {
+"of": "d4e4ed4d2fc03c171bf8",
+"q": [
+"İnternet paketini necə seçib qoşum?",
+"Paket qoşulandan sonra istifadə qaydası necədir?",
+"Paket aktivləşəndə təsdiq SMS-i gəlməlidir?",
+"SMS gəlmədən internetdən istifadə etsəm, nə qədər çıxar?",
+"Təsdiq mesajı almamış internet işlətdim, pul necə hesablanacaq?",
+"1 MB-ın qiyməti hansı tarifə görə hesablanır?"
+]
+},
+"NET-28": {
+"of": "f03c0e6f6fa3b5c77210",
+"q": [
+"İnternet paketimdən nə qədər qaldığını necə öyrənim?",
+"2525-ə nə yazıb göndərməliyəm?",
+"*100# yığsam, paketdəki internet qalığını görəcəyəm?",
+"Tətbiqdə paketimin yenilənmə vaxtı görünür?",
+"BALANS sorğusu fakturasız nömrələrdə ödənişlidir?",
+"Fakturalı xəttdə internet qalığını yoxlamaq 0,01 AZN-dir?"
+]
+},
+"NET-29": {
+"of": "e677ac7e2d36016a5c0d",
+"q": [
+"Bütün internet paketlərimi necə ləğv edim?",
+"2525-ə STOP yazsam, paketlərim silinəcək?",
+"*100*0# yığanda internet paketim dərhal bağlanır?",
+"Paketləri ləğv etsəm, qalan internetim də itəcək?",
+"Əsas tarifim internet paketlərini bağlayanda qüvvədə qalır?",
+"İnternet qalığım itməsin, yenilənməni necə dayandırım?"
+]
+},
+"NET-30": {
+"of": "b64061e2119e0dcd5a74",
+"q": [
+"İnternet paketini necə seçib istifadə edim?",
+"Mobil internetim niyə bu qədər tez bitir?",
+"Videolara baxanda trafikim sürətlə tükənir.",
+"Şəkillərə baxmaq internetimi çox sərf edir?",
+"Tətbiqlərin internet istifadəsini haradan yoxlayım?",
+"Videonun keyfiyyətini azaldıb internetə qənaət edə bilərəm?"
+]
+},
+"NET-31": {
+"of": "8f31e9c3bee4346a398e",
+"q": [
+"Mənə xüsusi internet paketi təklif olunub, necə seçilir?",
+"Endirimli internet paketini necə aktivləşdirim?",
+"Paketdən istifadə qaydaları hansılardır?",
+"Mənə gələn SMS-dəki keçid açılmır, nə edim?",
+"SMS-dəki endirim şərtlərini başa düşmədim, kimə yazım?",
+"Nömrəmə verilən xüsusi endirimin qiyməti və müddəti nə qədərdir?"
+]
+},
+"BAL-01": {
+"of": "7b3d7e6eebab1339634c",
+"q": [
+"Balansımda nə qədər pul qaldığını necə yoxlayım?",
+"SimSim-də balansı telefondan necə öyrənim?",
+"Tarif bonuslarımın qalığını haradan görə bilərəm?",
+"İnternet paketimdən nə qədər qalıb?",
+"Bonuslarımın son istifadə tarixini necə öyrənim?",
+"Balansımı yoxlamaq üçün pul tutulur?"
+]
+},
+"BAL-02": {
+"of": "8ccc42b162ed9b162b1f",
+"q": [
+"Balansımı necə öyrənə bilərəm?",
+"2112-yə zəng edəndə balans deyilir?",
+"2112-yə boş SMS göndərsəm, tarif bonuslarımı görərəm?",
+"Balans üçün *111*1*7# yığmalıyam?",
+"Balans sorğusu neçə qəpikdir?",
+"Balans məlumatı SMS-lə gəlir, yoxsa ekranda görünür?"
+]
+},
+"BAL-03": {
+"of": "f42f470d62c6fc06ccd6",
+"q": [
+"Tarifimin adı nədir, necə öyrənim?",
+"Balansımda nə qədər pul qalıb?",
+"İnternet paketimdən neçə meqabayt qalıb?",
+"Türkiyədə telefonum işləyəcəkmi, necə yoxlayım?",
+"Rominq xəttimin açıq olub-olmadığını haradan bilim?",
+"1005-ə boş SMS göndərmək pulludur?"
+]
+},
+"BAL-04": {
+"of": "114973e727230fe635ff",
+"q": [
+"Balansımda nə qədər pul qaldığını necə öyrənim?",
+"Tarifimdə neçə dəqiqə qalıb?",
+"İnternet paketimdən nə qədər qalıb?",
+"Türkiyədə balansımı necə yoxlaya bilərəm?",
+"Xaricdə balansı öyrənmək üçün hansı nömrəyə SMS yazım?",
+"Rominqdə *111*1*7# yığsam, sorğunun qiyməti nə qədərdir?"
+]
+},
+"BAL-05": {
+"of": "d195c6d762e5d5daf6ca",
+"q": [
+"Balansımda nə qədər pul qaldığını necə öyrənim?",
+"Tarifim hansıdır, necə yoxlayım?",
+"İnternetimdən nə qədər qalıb?",
+"Yüklədiyim danışıq kartı istifadə olunub?",
+"Kartın 10 rəqəmli seriyasını hara göndərim?",
+"Seriya nömrəsi ilə balans artırma kodu eynidir?"
+]
+},
+"BAL-06": {
+"of": "867633ae3f295e5c6088",
+"q": [
+"Balansımda nə qədər pul qaldığını necə öyrənim?",
+"Tarifimdə neçə dəqiqə və internet qalıb?",
+"Balans SMS-ləri ingiliscə gəlir, dilini necə dəyişə bilərəm?",
+"Balans bildirişlərini rus dilində almaq mümkündür?",
+"Azercell tətbiqində SMS dilini haradan dəyişirəm?",
+"Balans məlumatları Azərbaycan dilində gəlmir, nə edim?"
+]
+},
+"BAL-07": {
+"of": "ce2d6dea2f167f43f642",
+"q": [
+"Balansımda nə qədər pul qaldığını necə öyrənim?",
+"Tarifim hansıdır, haradan baxa bilərəm?",
+"İnternet paketimdən nə qədər qalıb?",
+"Balans barədə gələn mesaj niyə saxlanmır?",
+"Balans mesajını sonradan baxmaq üçün necə yadda saxlayım?",
+"Gələn məlumat mesajlarını avtomatik saxlamaq mümkündür?"
+]
+},
+"TAR-09": {
+"of": "b0306c911381f5c98169",
+"q": [
+"İndi hansı tarifdəyəm?",
+"Tarifimin adını haradan görə bilərəm?",
+"Tətbiqdə tarifim görünmür, necə öyrənim?",
+"*111*1*7# yığsam tarif balansımı öyrənərəm?",
+"2112-yə boş mesaj göndərib tarif qalığını bilə bilərəm?",
+"Tarifimi yoxlamaq neçəyə başa gəlir?"
+]
+},
+"PAY-01": {
+"of": "0c2e9358e183a9f4f1a1",
+"q": [
+"1 manat yükləsəm, balansım neçə gün aktiv qalır?",
+"2 manat vuranda xəttim iki gün işləyəcək?",
+"3 manatlıq ödəniş kartı neçə gün etibarlıdır?",
+"5 manat yüklədim, nömrəm neçə gün açıq qalacaq?",
+"10 manat artıranda balansın müddəti nə qədər olur?",
+"20 manatdan az yükləmədə günlər ödəniş günündən hesablanır?"
+]
+},
+"PAY-02": {
+"of": "5eb235dc7921c04f80f5",
+"q": [
+"20 manat yükləsəm, balansım neçə gün aktiv qalır?",
+"20 manatlıq kartın istifadə müddəti nə qədərdir?",
+"24 manat 99 qəpik yükləyəndə balans neçə gün qalır?",
+"25 manat yükləsəm, balansım 25 gün aktiv olacaq?",
+"50 manat artıranda balansım 50 gün qalır?",
+"100 manat və daha çox yükləyəndə müddət neçə gündür?"
+]
+},
+"PAY-03": {
+"of": "81351f8d85cf9f707b80",
+"q": [
+"Balansıma internetdən pul yüklədim, nə vaxt görünəcək?",
+"Köşkdə ödədim, 30 dəqiqədir balans artmayıb.",
+"Nömrəm açılsın deyə minimum nə qədər pul yükləməliyəm?",
+"50 qəpik yükləsəm, nömrəm aktiv olacaq?",
+"Bir manatlıq ödəniş nömrəni aktiv edir?",
+"Onlayn ödəniş etdim, pul balansıma oturmayıb, nə edim?"
+]
+},
+"PAY-04": {
+"of": "5a40616d9e3de0f015d0",
+"q": [
+"Ödəniş kartıyla öz balansımı necə artırım?",
+"1001-ə zəng edib kartı yükləyə bilərəm?",
+"Kartın 13 rəqəmli kodunu hansı nömrəyə yığım?",
+"*101* ilə kart kodunu yazıb balans artıra bilərəm?",
+"*131* kodunu yığanda kartın pulu balansa düşür?",
+"Başqa abunəçinin balansını ödəniş kartıyla necə artırım?"
+]
+},
+"PAY-05": {
+"of": "3dda572df85c55750860",
+"q": [
+"Ödəniş kartı ilə balansımı necə artırım?",
+"Xaricdə olarkən nömrəmə kontur yükləyə bilərəm?",
+"Türkiyədə balansıma pul vurmaq mümkündür?",
+"Kartla balans artırdım, amma pul gəlmədi.",
+"Balans yüklənəndə təsdiq SMS-i hansı nömrəyə gəlir?",
+"Ödəniş uğurlu olsa, təsdiq mesajı gəlməlidir?"
+]
+},
+"PAY-06": {
+"of": "833903c1e2b1ab9ee885",
+"q": [
+"Balans kartının kodunu üç dəfə səhv yazdım, indi nə edim?",
+"Kart kodunu səhv daxil edəndə balans artırma niyə bağlanır?",
+"13 rəqəmli balans kodu üçün neçə dəfə cəhd edə bilərəm?",
+"Üç dəfə səhv yazdım, xidmət 24 saatlıq bloklandı?",
+"Balans artırma xidmətini dərhal necə açım?",
+"1001-ə boş SMS göndərmək neçə qəpikdir?"
+]
+},
+"PAY-07": {
+"of": "d3063731034310a163ae",
+"q": [
+"Balansı ödəniş kartı ilə necə artırım?",
+"Kartla pul yüklədim, amma balans dəyişmədi.",
+"Asan İmza haqqını ödəsəm, nömrəm aktiv qalacaq?",
+"Asan İmzanın aylıq ödənişi nömrənin vaxtını uzadır?",
+"Xəttim bağlıdır, Asan İmza istifadə edə bilərəm?",
+"Asan İmza işləsin deyə nömrəm aktiv olmalıdır?"
+]
+},
+"LINE-01": {
+"of": "82076e7d06cbacb5513b",
+"q": [
+"Tarifim yenilənməyəndə xəttim neçə gün açıq qalır?",
+"Balansımdakı köhnə pul xəttimin aktiv qalma müddətini uzadır?",
+"Son dəfə 3 manat yükləmişəm, xəttim nə vaxta qədər işləyəcək?",
+"Vaxtı bitəndən sonra niyə yalnız zəng qəbul edə bilirəm?",
+"Xəttim birtərəfli bağlanıb, yenidən açmaq üçün nə etməliyəm?",
+"Tarifim ödənməyəndə nömrəmin bağlanacağı tarixi necə öyrənim?"
+]
+},
+"GEN-05": {
+"of": "27f2598979fb6269efb8",
+"q": [
+"Xəttim nə vaxta kimi açıq qalacaq?",
+"Balansımda 10 manat var, niyə xətt bağlanıb?",
+"Bağlı nömrəyə 1 manat yükləsəm, neçə gün işləyər?",
+"1 manat artırdım, tarif yenilənməsə xəttim neçə gün aktiv olar?",
+"Köhnə balansla yeni yüklədiyim pulun fərqi nədir?",
+"1 manat yükləyib tarifimi də yeniləsəm, xətt nə vaxta kimi açıq qalacaq?"
+]
+},
+"LINE-02": {
+"of": "6743c54f4cba2a326695",
+"q": [
+"Tarif yenilənəndə nömrəm nə vaxta qədər açıq qalır?",
+"Tarif haqqı çıxılanda xəttim birtərəfli bağlanır?",
+"Balansım tarifin yenilənməsinə çatanda zəng edə bilirəm?",
+"Ödəniş kartı nömrəmin açıq qalma müddətini uzadır?",
+"Kartın müddəti tarif müddətindən uzundursa, hansı götürülür?",
+"Tarif yenilənəndə balans çatmasa, xəttin statusu necə olur?"
+]
+},
+"LINE-03": {
+"of": "fc224916f5ada100bc16",
+"q": [
+"Balansımda pul var, amma niyə zəng edə bilmirəm?",
+"Mənə zəng gəlir, amma özüm zəng edə bilmirəm.",
+"SMS alıram, amma göndərə bilmirəm, səbəbi nədir?",
+"Balansım olduğu halda mobil internet niyə işləmir?",
+"Nömrəm birtərəfli bağlanıb, tarifi necə aktivləşdirim?",
+"Xəttimin aktivlik müddətini haradan öyrənə bilərəm?"
+]
+},
+"LINE-04": {
+"of": "1c6eaab73f81c88fcb05",
+"q": [
+"Nömrəm birtərəfli bağlanıb, necə aça bilərəm?",
+"Xəttim aktiv deyil, 1 manat yükləsəm düzələr?",
+"Balans artırdım, nömrəm niyə hələ işləmir?",
+"Yüklədiyim pul əvvəlki balansın üstünə gəlir?",
+"Zəng edə bilmirəm, xəttimin aktiv olub-olmadığını necə yoxlayım?",
+"Pul yükləyəndən sonra ödəniş etməzdən əvvəl nəyi yoxlamalıyam?"
+]
+},
+"LINE-05": {
+"of": "e8a8f970482fc5fdae90",
+"q": [
+"Nömrəm nə vaxt bağlanacaq?",
+"Xəttim birtərəfli bağlanıb, nə vaxtadək ödəməliyəm?",
+"Ödəniş etməsəm, nömrəm nə vaxt deaktiv olacaq?",
+"90 gün birtərəfli bağlanma günündən hesablanır?",
+"Nömrəm bağlıdır, onu bərpa etmək üçün nə qədər vaxtım var?",
+"Xəttimin aktivlik müddətini necə öyrənə bilərəm?"
+]
+},
+"LINE-06": {
+"of": "d3234f3cd0b26820c28f",
+"q": [
+"Nömrəmin işlək olub-olmadığını tətbiqdə haradan görə bilərəm?",
+"Azercell tətbiqində xəttimin vəziyyətinə necə baxım?",
+"Nömrəm aktivdir, yoxsa bağlıdır, bunu haradan yoxlayım?",
+"SIM kartımın statusunu telefonda necə öyrənə bilərəm?",
+"Tətbiqin əsas səhifəsində nömrəmin işləkliyini harada görüm?",
+"“SIM ayarları” bölməsini tapa bilmirəm, statusa başqa yerdən baxılır?"
+]
+},
+"SUP-01": {
+"of": "b5e80895c464e28648ce",
+"q": [
+"Müştəri xidmətinə haradan yaza bilərəm?",
+"Gecə də canlı dəstək almaq mümkündür?",
+"Söhbətdə canlı operatora necə qoşulum?",
+"Operatorla danışmaq üçün nə yazmalıyam?",
+"Tarifim barədə onlayn sual verə bilərəm?",
+"Telefonumda problem var, internetdən kömək ala bilərəm?"
+]
+},
+"SUP-02": {
+"of": "58f5275d6b0627dea196",
+"q": [
+"Azercell nömrəmdən *1111-ə zəng neçəyə başa gəlir?",
+"*1111-ə qısa zəng də 10 qəpik tutulur?",
+"Başqa operatorun nömrəsindən *1111-ə zəngin qiyməti nə qədərdir?",
+"Telefon Mərkəzi gecə də işləyir?",
+"Müştəri xidmətlərinə günün hansı saatlarında zəng edə bilərəm?",
+"Operatorla danışmaq üçün hansı nömrəyə zəng vurum?"
+]
+},
+"SUP-03": {
+"of": "8ce5974fd2fdb5086c2b",
+"q": [
+"Premium müştəriyəm, *1111-ə zəng mənə pulsuzdur?",
+"Adi Azercell nömrəsindən *1111-ə zəng neçə manatdır?",
+"*1111-ə zəng edəndə balansımdan pul çıxacaq?",
+"Premium olmayan abunəçi *1111-ə zəng üçün nə qədər ödəyir?",
+"Premium müştərilər üçün *1111 zəngi ödənişsizdir?",
+"Mənim nömrəm Premium deyil, *1111-ə zəng qiyməti nə qədərdir?"
+]
+},
+"SUP-04": {
+"of": "161be1340040c9a9f4f4",
+"q": [
+"Fakturasız nömrəmlə şəhər telefonundan hara zəng edim?",
+"Fakturalı xətt üçün şəhər telefonundan hansı nömrəyə yığım?",
+"012 490 49 49 hansı müştərilər üçündür?",
+"012 490 52 52 nömrəsinə hansı məsələ ilə zəng edim?",
+"Ev telefonundan operatorla necə danışa bilərəm?",
+"Şəhər nömrəsindən müraciət üçün telefon nömrələri hansılardır?"
+]
+},
+"SUP-05": {
+"of": "0c6558986ac14c03c4ed",
+"q": [
+"Azercell-ə yazılı şikayəti hansı ünvana göndərim?",
+"Problemi e-poçtla hara yazım?",
+"customercare@azercell.com ünvanına müraciət göndərə bilərəm?",
+"musterixidmetleri@azercell.com dəstək üçün işləyir?",
+"Müştəri xidmətinə yazılı müraciət üçün hansı email var?",
+"Şikayətimi elektron poçtla göndərmək istəyirəm, ünvan hansıdır?"
+]
+},
+"SUP-06": {
+"of": "0b06d6ef5e690eb81bf9",
+"q": [
+"Azercell-in inzibati ofisi harada yerləşir?",
+"Tbilisi prospekti 149 ünvanına necə gedim?",
+"Azercell-in ofisinin telefon nömrəsi nədir?",
+"Ofisə hansı e-poçt ünvanından yaza bilərəm?",
+"Yasamalda Azercell-in inzibati binası varmı?",
+"Tbilisi prospektindəki ofisdə SIM kartımı dəyişə bilərəm?"
+]
+},
+"TAR-10": {
+"of": "12e5bfe60b15274a7241",
+"q": [
+"Tarifimi aktivləşdirə bilmirəm, balansım kifayətdir.",
+"Pul yüklədim, amma tarif yenə də qoşulmadı.",
+"Balansım tarif haqqından çoxdur, niyə işləmir?",
+"Tarif açılmır, operatorla necə əlaqə saxlayım?",
+"Onlayn dəstəyə necə yazım?",
+"Çata “Operator” yazsam, mənə kömək edərlər?"
+]
+},
+"ROAM-01": {
+"of": "950196b8ec6abe31e774",
+"q": [
+"Azercell tətbiqində xaricdə telefon işlətməyi necə aktiv edim?",
+"Səfərdən əvvəl rominqi tətbiqdən söndürmək olur?",
+"Türkiyədə hansı mobil şəbəkəyə qoşulacağımı necə bilim?",
+"Gedəcəyim ölkədə mobil internet işləyəcəkmi?",
+"Xaricdə hansı operatorla telefonum daha yaxşı işləyər?",
+"Səfərdə zəng və internet tariflərini haradan yoxlayım?"
+]
+},
+"ROAM-02": {
+"of": "5b995eed9376ad3c3428",
+"q": [
+"Türkiyədə telefonum şəbəkəyə qoşulmur, nə edim?",
+"Xaricdə zəng edə bilmirəm, rominq açıqdır?",
+"Gürcüstanda Azercell nömrəm işləmir, kömək edin.",
+"Telefon xarici şəbəkəni avtomatik tapmır, necə seçim?",
+"Əl ilə hansı yerli operatoru seçməliyəm?",
+"Nömrəmdə rominq xidmətinin aktiv olub-olmadığını necə yoxlayım?"
+]
+},
+"ROAM-03": {
+"of": "9a51ff3cbd895ff4de49",
+"q": [
+"Türkiyədə telefonum şəbəkə tapmır, nə edim?",
+"Xaricdə operatoru özüm seçdim, yenə zəng getmir.",
+"Rominq açıqdır, amma telefonda şəbəkə yoxdur.",
+"Əl ilə operator seçmək də kömək etmir.",
+"SIM kartı başqa telefonda yoxlamaq lazımdır?",
+"Onlayn dəstəyə necə yazım, “Operator” göndərim?"
+]
+},
+"ROAM-04": {
+"of": "2280899ba13a325231ee",
+"q": [
+"Türkiyədə SMS-lər mənə gəlmir, səbəb nədir?",
+"Xaricdə olanda təsdiq kodu mesajı almıram.",
+"Rominq açıqdır, amma xaricdə SMS gəlmir.",
+"Xəttim açıqdır, yenə də mesajlar çatmır.",
+"Gələn SMS-lərə qadağa qoyulub-qoyulmadığını necə yoxlayım?",
+"Telefonun mesaj yaddaşı dolanda SMS-lər gəlməyə bilər?"
+]
+},
+"ROAM-05": {
+"of": "180786074cb47c3eca63",
+"q": [
+"Türkiyədə telefonum şəbəkəyə qoşulmur, nə edim?",
+"Xaricdə zəng edə bilmirəm, səbəbi nədir?",
+"Gürcüstanda mobil internet işləmir, necə düzəldim?",
+"Xaricdə internet istifadə etmədən balansım niyə azalır?",
+"Arxa planda tətbiqlər internet sərf edib pul çıxara bilər?",
+"Xaricdə mobil internet lazım deyil, telefonda nəyi söndürüm?"
+]
+},
+"ROAM-06": {
+"of": "1eb6156aa17b1e8a74e9",
+"q": [
+"Türkiyədə internetdən istifadə etsəm, 1 MB neçə manatdır?",
+"Gürcüstanda zəng etmək və SMS göndərmək neçəyə başa gəlir?",
+"Fakturalı və fakturasız nömrələrdə xaricdə qiymətlər fərqlənir?",
+"Almaniyada hansı mobil şəbəkəyə qoşula bilərəm?",
+"Xaricdə Azercell nömrəmlə zəng edə bilmirəm, nə edim?",
+"Ölkələr üzrə bütün qiymətləri və operator siyahısını haradan tapa bilərəm?"
+]
+},
+"ESIM-01": {
+"of": "d0f62127ab528ca00479",
+"q": [
+"eSIM-i telefonuma necə quraşdıra bilərəm?",
+"eSIM-i köhnə telefondan yenisinə necə köçürüm?",
+"Telefonum eSIM dəstəkləyirmi, necə yoxlayım?",
+"*#06# yığdım, EID çıxmır, eSIM işləyəcək?",
+"eSIM-i aktivləşdirməzdən əvvəl IMEI-ni qeydiyyatdan keçirməliyəm?",
+"eSIM quraşdırmaq üçün internet bağlantısı lazımdır?"
+]
+},
+"ESIM-02": {
+"of": "5f5de9f12bb8e8ce1f7f",
+"q": [
+"Nömrəmi adi SIM-dən eSIM-ə necə keçirə bilərəm?",
+"Azercell tətbiqində nömrəni elektron SIM-ə keçirmək olur?",
+"azercellim.com-dan eSIM sifariş etmək mümkündür?",
+"eSIM üçün ofisə şəxsiyyət vəsiqəsi ilə getməliyəm?",
+"Nömrəmi eSIM-ə keçirəndə tarifim və internet qalığım silinir?",
+"eSIM-ə keçəndə dəqiqələrim və qoşulu xidmətlərim qalır?"
+]
+},
+"ESIM-03": {
+"of": "042cb457c84bce557e31",
+"q": [
+"iPhone-da eSIM-i necə quraşdırım?",
+"Android telefonda eSIM üçün QR kodu haradan oxudum?",
+"Yeni telefona keçəndə eSIM-i necə köçürüm?",
+"eSIM quraşdırmaq üçün internet lazımdır?",
+"Xaricdə olarkən eSIM quraşdıra bilərəm?",
+"Parametrlərdə eSIM əlavə et seçimini tapa bilmirəm, nə edim?"
+]
+},
+"ESIM-04": {
+"of": "014c9a70c4c7b044281f",
+"q": [
+"eSIM-i yeni telefona necə keçirə bilərəm?",
+"Telefonumu dəyişmişəm, eSIM-i necə quraşdırım?",
+"QR kodu yeni telefonda oxutmaq üçün köhnə profili silməliyəm?",
+"QR kodumun hələ işlədiyini necə yoxlayım?",
+"QR kodu neçə dəfə oxuda bilərəm?",
+"QR kodun vaxtı keçibsə, eSIM-i başqa telefona köçürmək mümkündür?"
+]
+},
+"ESIM-05": {
+"of": "6cbd13f5be1b7f7e70ea",
+"q": [
+"eSIM-i yeni telefona necə köçürüm?",
+"QR kodumu itirmişəm, yenisini haradan alım?",
+"QR kodun istifadə limiti bitib, nə edim?",
+"Yeni kod gələnə qədər köhnə telefondakı eSIM-i silim?",
+"eSIM üçün təsdiq mesajı gəlmir, nömrəm aktiv olmalıdır?",
+"eSIM kodunu tətbiqdən, saytdan və ya ofisdən ala bilərəm?"
+]
+},
+"ESIM-06": {
+"of": "0bed3270fff53e07d117",
+"q": [
+"eSIM-i telefonuma necə quraşdırım?",
+"eSIM-i yeni telefona necə köçürüm?",
+"eSIM üçün dublikat çıxarmaq neçə manatdır?",
+"Standart eSIM-ə keçəndə ilk dublikat pulsuzdur?",
+"Sonrakı eSIM dublikatları 5 AZN-ə başa gəlir?",
+"QR kodum itib, yenisini almaq pulsuzdur?"
+]
+},
+"ESIM-07": {
+"of": "6ab9eab90f39f6118276",
+"q": [
+"eSIM-i telefonuma necə quraşdıra bilərəm?",
+"QR kodla eSIM profilini necə köçürüm?",
+"eSIM profilimi səhvən sildim, necə qaytarım?",
+"Silinmiş eSIM-i əvvəlki QR kodla yenidən qura bilərəm?",
+"Telefonum itdi, nömrəmi necə bərpa edim?",
+"Telefonum oğurlanıb, nömrəmin dublikatını haradan alım?"
+]
+},
+"SIM-01": {
+"of": "e12d695aff2ea024ede5",
+"q": [
+"SIM kartımı itirmişəm, yenisini haradan ala bilərəm?",
+"Nömrənin sahibi şəxsiyyət vəsiqəsi ilə hansı ofisə getməlidir?",
+"Azercell Eksklüzivdə SIM kartı dəyişmək neçə manatdır?",
+"Fakturalı xəttimin SIM kartını yeniləyə bilərəm?",
+"Fakturasız nömrə üçün yeni fiziki SIM necə alım?",
+"SIM kart dublikatı üçün şəxsən müraciət etməliyəm?"
+]
+},
+"SIM-02": {
+"of": "635e6be4237a14426790",
+"q": [
+"Xarici pasportla Azərbaycanda nömrəmə yeni SIM ala bilərəm?",
+"SIM kartım itib, dublikat üçün hansı sənədlər lazımdır?",
+"Xarici vətəndaş kimi kartımı yeniləmək üçün nə təqdim edim?",
+"Müvəqqəti yaşamaq icazəsi ilə SIM kartın surətini çıxarırlar?",
+"Daimi yaşamaq vəsiqəm və pasportum olsa, dublikat ala bilərəm?",
+"Azərbaycanda yaşayan əcnəbi üçün fiziki SIM dublikatı mümkündür?"
+]
+},
+"SIM-03": {
+"of": "a956f8d4428e912ca885",
+"q": [
+"SIM kartımı itirmişəm, nümayəndəm mənim yerimə yenisini ala bilər?",
+"Ofisə gələ bilmirəm, qardaşım nömrəmə dublikat SIM çıxarda bilər?",
+"Nümayəndə SIM kartı dəyişmək üçün hansı sənədləri aparmalıdır?",
+"Etibarnamə və şəxsiyyət vəsiqəmin surəti ilə dublikat almaq mümkündür?",
+"Nömrə sahibinin özü gəlmədən SIM kartı bərpa etmək olar?",
+"Kartım xarab olub, başqa biri mənim əvəzimə yenisini götürə bilər?"
+]
+},
+"ESIM-08": {
+"of": "54ac2e9c1379dcee436d",
+"q": [
+"eSIM-i adi SIM karta necə keçirə bilərəm?",
+"Fiziki karta qayıtmaq üçün hara yaxınlaşım?",
+"Nömrə mənim adımdadır, şəxsiyyət vəsiqəsi yetərlidir?",
+"Azercell dilerində eSIM-i plastik karta dəyişirlər?",
+"eSIM-dən fiziki karta keçid neçə manatdır?",
+"5 manat ödəyib yeni SIM kart ala bilərəm?"
+]
+},
+"MIG-01": {
+"of": "ad2857c622352aedf706",
+"q": [
+"Fakturalı nömrəmi fakturasız tarifə keçirə bilərəm?",
+"Keçid üçün nömrədə borc olmamalıdır?",
+"Fakturalıdan fakturasıza keçmək neçəyə başa gəlir?",
+"Xətt növünü dəyişəndə aktiv xidmətlərim silinir?",
+"Keçid zamanı SIM kartı dəyişmək lazımdır?",
+"Köhnə SIM-dəki kontaktları yeni karta köçürürsünüz?"
+]
+},
+"MIG-02": {
+"of": "fadcb56644771b939084",
+"q": [
+"Fakturalı nömrəmi fakturasız etmək üçün hara müraciət edim?",
+"Fakturalı xəttdən fakturasız xəttə keçmək üçün nə lazımdır?",
+"Xəttimi fakturasız etmək üçün şəxsiyyət vəsiqəsi kifayətdir?",
+"Xətt növünü dəyişmək üçün Azercell Eksklüziv ofisinə getməliyəm?",
+"Xarici vətəndaşam, xəttimi fakturasız etmək üçün hansı sənədlər lazımdır?",
+"Yaşayış icazəsi olmadan fakturalı xətti fakturasız etmək mümkündür?"
+]
+},
+"MIG-03": {
+"of": "308f510f55eefe9537ed",
+"q": [
+"SIM kartımı itirmişəm, yenisini necə alım?",
+"Nömrəmi fakturalı xətdən fakturasız xəttə keçirmək istəyirəm.",
+"Ofisə gedə bilmirəm, qardaşım mənim yerimə xəttimi dəyişə bilər?",
+"Etibarnamə ilə fakturasız xəttə keçmək üçün hansı sənədlər lazımdır?",
+"Nümayəndəm şəxsiyyət vəsiqəmin surəti ilə müraciət edə bilər?",
+"Xəttimi fakturasız etmək üçün etibarnamə mütləqdir?"
+]
+},
+"ID-01": {
+"of": "670ab65ccf05ad6e5956",
+"q": [
+"Asan İmzanı ilk dəfə necə qoşdurum?",
+"Bu xidməti aktivləşdirmək üçün hara gedim?",
+"Asan İmza üçün müştəri xidmətləri ofisinə getməliyəm?",
+"Mobil imza açılıb, sertifikatı haradan alım?",
+"Sertifikat üçün ASXM-ə ayrıca müraciət lazımdır?",
+"Asan İmza sertifikatını müştəri xidmətlərindən ala bilərəm?"
+]
+},
+"ID-02": {
+"of": "f8887f7324b45f2c8b2c",
+"q": [
+"Asan İmzanın üçillik sertifikatı vətəndaşa neçəyədir?",
+"Asan İmza üçün hər ay pul çıxılır?",
+"Şirkət üçün Asan İmza sertifikatının qiyməti nə qədərdir?",
+"Fərdi sahibkar Asan İmza üçün ayda nə qədər ödəyir?",
+"Dövlət qulluqçusu Asan İmza sertifikatına nə qədər verir?",
+"Asan İmza ilə əməliyyat edəndə əlavə pul tutulur?"
+]
+},
+"ID-03": {
+"of": "8f2f45d73a29984f2708",
+"q": [
+"Asan İmza üçün ilk dəfə müraciətdə nə aparmalıyam?",
+"Nömrəm öz adıma deyil, hansı sənədlər lazımdır?",
+"Şirkət nömrəsinə Asan İmza almaq üçün nə tələb olunur?",
+"Təşkilatın blankında sorğu məktubu gətirməliyəm?",
+"Asan İmza üçün şəxsiyyət vəsiqəsi kifayətdirmi?",
+"Sorğu məktubu möhürlə təsdiqlənməlidir?"
+]
+},
+"ID-04": {
+"of": "166885d2ac45c0fb780c",
+"q": [
+"Xəttim müvəqqəti bağlananda Asan İmza da dayanır?",
+"Nömrəmə məhdudiyyət qoyulub, Asan İmzam niyə işləmir?",
+"Xətt açılan kimi Asan İmzam yenidən işləyəcək?",
+"Üç il tamam olmamış məhdudiyyət götürülsə, xidmət bərpa olunur?",
+"Asan İmzanın vaxtı bitmədən SMS-lə uzada bilərəm?",
+"Sertifikatımın müddəti bitib, SMS-lə növbəti üç ilə necə uzadım?"
+]
+},
+"ESIM-09": {
+"of": "39e9ead530949f0cae67",
+"q": [
+"Asan İmza nömrəmi eSIM-ə necə keçirə bilərəm?",
+"Fiziki SIM-dən eSIM-ə keçid neçə manatdır?",
+"Asan İmza nömrəsini dəyişəndə xətt aktiv olmalıdır?",
+"Nömrəm bağlıdır, eSIM-ə keçirə bilərəm?",
+"Yeni eSIM-də Asan İmza üçün sertifikat lazımdır?",
+"eSIM-ə keçəndən sonra sertifikatı necə alım?"
+]
+},
+"ESIM-10": {
+"of": "f0a2a6273c50a13a0e7f",
+"q": [
+"eSIM Asan İmzam bloklanıb, necə açdırım?",
+"Asan İmza PIN-i səhv yazdım, indi işləmir.",
+"eSIM Asan İmza üçün PUK kodunu haradan tapım?",
+"eSIM Asan İmza PUK-u olur, yoxsa yoxdur?",
+"PIN-i səhv daxil edib Asan İmzamı bağlamışam, kimə zəng edim?",
+"Asan İmza bloklanıb, 1847-yə zəng etməliyəm?"
+]
+},
+"OFF-01": {
+"of": "82791f40c22ade4b8368",
+"q": [
+"Asan İmzanı necə bağlatdırım?",
+"Asan İmza xidmətini söndürmək istəyirəm.",
+"Sertifikatı ləğv etdirmək üçün hara gedim?",
+"Şəxsiyyət vəsiqəmlə hansı Azercell Eksklüziv ofisinə müraciət edim?",
+"Xarici vətəndaşam, yaşayış icazəsi və pasport kifayətdir?",
+"Nümayəndəm Asan İmzanı bağlada bilər, hansı sənədlər lazımdır?"
+]
+},
+"OFF-02": {
+"of": "18074d55f22fafa5455f",
+"q": [
+"Asan İmzamı ofisdə bağlatdım, sertifikat da ləğv olunur?",
+"Mobil xidməti söndürəndən sonra vergi orqanına ayrıca getməliyəm?",
+"Asan İmza sertifikatını necə ləğv etdirə bilərəm?",
+"Xəttim bağlanıb, Asan İmza sertifikatı hələ də qüvvədədirmi?",
+"Sertifikatı ləğv etmək üçün ASAN xidmət mərkəzinə gedə bilərəm?",
+"Asan İmzanı bağlatdım, sertifikatı ləğv etmək üçün hara müraciət edim?"
+]
+},
+"KIN-01": {
+"of": "fa9050953b375c8a8007",
+"q": [
+"Kinon gündəlik neçəyədir?",
+"Kinon aylıq qiyməti nə qədərdir?",
+"Kinon Plus bir günə neçə manatdır?",
+"Kinon Plus aylıq neçə manat tutur?",
+"Kinon Plus-da neçə TV kanalı var?",
+"Kinon Plus-a Viju, Premier və Setanta daxildir?"
+]
+},
+"KIN-02": {
+"of": "9f1ac0a05682f86103b1",
+"q": [
+"Kinon Plus-a qoşulanda hədiyyə 5 GB verilir?",
+"Kinon Plus-dakı 5 GB-ı nəyə sərf edə bilərəm?",
+"Kinon Plus 5 GB-ı film izləyəndə işləyir?",
+"TV kanallarına baxmaq üçün 5 GB-dan istifadə olunur?",
+"Filmlərə baxanda əsas internet paketim niyə azalır?",
+"Kinon Plus-da TV-dən başqa videolar balansımdan çıxır?"
+]
+},
+"KIN-03": {
+"of": "648454f79cc8bba0eb53",
+"q": [
+"Kinon aylıq abunəliyini necə qoşum?",
+"Kinon-u bir günlük aktivləşdirmək üçün hansı kodu yığım?",
+"Kinon Plus aylıq paketinə necə yazılım?",
+"Günlük Kinon Plus-ı hansı kodla qoşmaq olar?",
+"Kinon açar sözünü 6606-ya göndərim?",
+"Kinon abunəliyini aktivləşdirmək üçün nə etməliyəm?"
+]
+},
+"KIN-04": {
+"of": "4123d9ebafd8708173cd",
+"q": [
+"Kinon tətbiqini sildim, niyə pul çıxılır?",
+"Kinon abunəliyini necə dayandırım?",
+"*340# yığsam, Kinon abunəsi ləğv olunur?",
+"6606-ya Stop Kinon yazıb göndərim?",
+"Kinon Plus üçün ödəniş tutulmasın, necə bağlayım?",
+"6606-ya Stop Kinon Plus göndərsəm, abunə bitər?"
+]
+},
+"KIN-05": {
+"of": "2ddcd920c596d23a0d22",
+"q": [
+"Kinon və Kinon Plus nədir, necə qoşulum?",
+"Viju-ya qoşulmaq üçün hansı kodu yığım?",
+"Viju aylıq neçəyədir, abunəliyi necə dayandırım?",
+"Premier-ə hansı kodla qoşula bilərəm?",
+"Premier aylıq neçə manatdır, necə ləğv edim?",
+"Viju və Premier xidmətlərini necə söndürüm?"
+]
+},
+"KIN-06": {
+"of": "cc669c7245cd4a4ca994",
+"q": [
+"Kinon və Kinon Plus paketləri nə qədərdir?",
+"Setanta Sports və TV izləmək üçün nə etməliyəm?",
+"Kinon Plus-a necə qoşula bilərəm?",
+"6660-a hansı sözü yazıb göndərim?",
+"TV və idman paketini necə dayandırım?",
+"*872# yığsam aylıq abunəlik ləğv olunur?"
+]
+},
+"KIN-07": {
+"of": "42113a7eb428fe6cd7dc",
+"q": [
+"Kinon-a telefondan necə baxım?",
+"Android TV-də Kinon işlətmək olur?",
+"Kinon-u Samsung Smart TV-də aça bilərəm?",
+"Kinon üçün mütləq Wi-Fi lazımdır, yoxsa mobil internet də olar?",
+"İnternet paketim bitib, Kinon-a baxsam nə qədər çıxacaq?",
+"Mobil internetlə film izləyəndə meqabaytlar tariflə hesablanır?"
+]
+},
+"YAN-01": {
+"of": "83f0316ccd6386f89fed",
+"q": [
+"Yandex Plus-da hansı xidmətlər var?",
+"Kinopoisk-də filmlərə baxmaq üçün nə lazımdır?",
+"Yandex Music-də mahnılara və podkastlara qulaq asa bilərəm?",
+"Yandex Plus-a kitab oxumaq daxildir?",
+"Audiokitablara qulaq asmaq üçün hansı abunə lazımdır?",
+"Yandex Plus ilə Kinopoisk, musiqi və kitablar açılır?"
+]
+},
+"YAN-02": {
+"of": "1db2a99777e4518f9f6b",
+"q": [
+"Yandex Plus gündəlik neçə qəpik tutur?",
+"Aylıq Yandex Plus abunəliyi neçə manatdır?",
+"Yandex Plus ödənişi hər gün tutulur?",
+"Aylıq abunəliyin pulunu neçə gündən bir çıxırlar?",
+"Yandex Plus-u pulsuz bir ay yoxlamaq olur?",
+"Pulsuz sınaq hər Azercell nömrəsinə neçə dəfə verilir?"
+]
+},
+"YAN-03": {
+"of": "bad74ddc1193041426d7",
+"q": [
+"Android-də Azercell tətbiqindən Yandex Plus-a necə qoşulum?",
+"Azercell tətbiqində Yandex Plus düyməsini haradan tapım?",
+"Yandex Plus-u azercell.com saytından aktivləşdirmək mümkündür?",
+"5055-ə hansı SMS-i yazıb Yandex Plus-a qoşula bilərəm?",
+"Yandex Plus üçün qısa əmrlər hansılardır?",
+"Yandex Plus-a başqa necə qoşulmaq olar?"
+]
+},
+"YAN-04": {
+"of": "614a3ab42eba296b4d24",
+"q": [
+"Yandex Plus-u aylıq necə qoşum?",
+"*502# yığsam, aylıq abunə aktivləşər?",
+"5055-ə “Start Ay+” yazım?",
+"Yandex Plus-u bir günlük necə aktiv edim?",
+"Günlük qoşulmaq üçün *505# yığım?",
+"5055-ə “Start gun” göndərsəm, günlük abunə açılar?"
+]
+},
+"YAN-05": {
+"of": "e2e9e58047b2bf264237",
+"q": [
+"Yandex Plus-a necə qoşulum?",
+"Abunəlik üçün Yandex ID mütləqdirmi?",
+"Yandex ID-ni necə yarada bilərəm?",
+"Azercell tətbiqində yazdığım nömrə ilə Yandex ID açılır?",
+"Yandex ID olmadan abunəliyi aktivləşdirmək mümkündür?",
+"Yandex Plus-u qoşdum, amma abunəliyim aktiv deyil. Nə edim?"
+]
+},
+"YAN-06": {
+"of": "1799bf4c99375b9650fd",
+"q": [
+"Yandex Plus aylıq abunəliyini necə dayandırım?",
+"*503# yığıb Plus abunəliyini bağlaya bilərəm?",
+"5055-ə nə yazım ki, aylıq Plus ləğv olunsun?",
+"Günlük Yandex Plus abunəliyini necə söndürüm?",
+"Tətbiqdə abunəliyi hansı bölmədən dayandırım?",
+"Ləğv edəndə Yandex Plus dərhal bağlanır?"
+]
+},
+"YAN-07": {
+"of": "5703b757ad9f40a273d9",
+"q": [
+"Yandex Plus-u smart televizorda işlədə bilərəm?",
+"Planşetdə film izləmək mümkündür?",
+"Noutbukda Yandex Plus-a necə baxım?",
+"İnternet paketim yoxdursa, xidmət açılacaq?",
+"Wi-Fi olmadan videolara baxa bilərəm?",
+"Filmi əvvəlcədən endirib internet olmayanda izləmək olur?"
+]
+},
+"VAS-01": {
+"of": "225bc4a8478744454c44",
+"q": [
+"Balansımdan pul çıxılıb, hara getdiyini necə öyrənim?",
+"Mən qoşmamışam, bu tutulma hansı şirkətdəndir?",
+"Azercell tətbiqində bu xidməti niyə dayandıra bilmirəm?",
+"Bu xidməti ayrıca necə ləğv edim?",
+"Provayderin bütün xidmətlərini necə bağlatdırım?",
+"Bir xidmətin bağlanması şirkətin bütün xidmətlərini dayandırır?"
+]
+},
+"VAS-02": {
+"of": "48020883d9bb4bd15d8e",
+"q": [
+"Telefon balansımdan xəbərim olmadan pul çıxılır.",
+"BG Mobile xidmətlərinə necə abunə olduğumu bilmirəm.",
+"6068-ə nə vaxt zəng edə bilərəm?",
+"Dəstək nömrəniz 6068-dir?",
+"4027-yə STOP göndərsəm, bütün BG Mobile xidmətləri dayanacaq?",
+"4027-yə STOP yazmaq pulsuzdur?"
+]
+},
+"VAS-03": {
+"of": "0527a01102c3959af6e3",
+"q": [
+"“İnanırsan İnanmırsan” viktorinasına görə gündə 35 qəpik çıxılır?",
+"“Hesablama” oyununa görə hər gün 25 qəpik tutulur?",
+"“Krossvord” üçün hər gün balansımdan 25 qəpik gedir.",
+"Viktorinaya qoşulmuşam, necə dayandırım?",
+"“İnanırsan İnanmırsan” mesajlarını və ödənişini necə ləğv edim?",
+"“Hesablama” oyununu dayandırmaq üçün hansı nömrəyə nə yazım?"
+]
+},
+"VAS-04": {
+"of": "a9ea1f08c64904536129",
+"q": [
+"Balans Oyunu hər gün balansımdan 35 qəpik tutur, necə dayandırım?",
+"4000-ə nə yazım ki, Balans Oyunu bağlansın?",
+"Balans Oyunu üçün “stop mentiq” mesajını hara göndərim?",
+"Bu oyun xidmətinə görə gündəlik pul çıxılır, ləğv etmək istəyirəm.",
+"Balans Oyunu abunəliyini dayandırmaq üçün 4000-ə mesaj göndərim?",
+"Balansımdan hər gün 0,35 manat gedir, səbəbi Balans Oyunu ola bilər?"
+]
+},
+"VAS-05": {
+"of": "3439e2331dbefed96653",
+"q": [
+"Intellic nə xidmətidir, niyə balansımdan pul çıxılır?",
+"6013 nömrəsinə necə zəng edə bilərəm?",
+"Intellic-ə bazar günü zəng etmək mümkündür?",
+"Intellic xidməti üçün 4011-ə nə yazıb göndərim?",
+"4011-ə STOP göndərsəm, bütün Intellic xidmətləri dayanacaq?",
+"Intellic abunəliyini necə ləğv edim, pul tutulmasın?"
+]
+},
+"VAS-06": {
+"of": "724860b8b1265ce5a162",
+"q": [
+"Hər gün balansımdan 15 qəpik niyə çıxılır?",
+"Səsimi dəyişən xidməti necə söndürüm?",
+"Tapmaca abunəliyini dayandırmaq üçün nə yazım?",
+"Oxuman xidmətinə görə gündə 30 qəpik tutulur?",
+"Bu xidmətləri hansı nömrələrə mesaj yazıb ləğv edim?",
+"İstəmədiyim üçüncü tərəf abunəliyini necə bağlayım?"
+]
+},
+"VAS-07": {
+"of": "5ac4726c2b70a33b4e7e",
+"q": [
+"Hər gün hesabımdan 21 qəpik çıxılır, bu hansı oyundur?",
+"Tap Qazan xidmətini necə dayandırım?",
+"Foto Prizə görə gündə 21 qəpik tutulur, necə ləğv edim?",
+"ZuniGames məndən hər gün 15 qəpik tutur, necə bağlayım?",
+"9009-a Stop göndərsəm, Tap Qazan dayanacaq?",
+"Foto Prizi bağlamaq üçün Stopf sözünü hara göndərim?"
+]
+},
+"VAS-08": {
+"of": "3c653100131918b797fa",
+"q": [
+"SMS Balans oyununa qoşulmuşam, hər gün 20 qəpik çıxılır?",
+"Hər cavaba görə balansımdan 10 qəpik tutulur?",
+"Intellic SMS Balans oyununu necə dayandırım?",
+"8008-ə Stop yazıb göndərsəm, oyun ləğv olunur?",
+"Balansımdan səbəbsiz 20 qəpik çıxılır, bu nə üçündür?",
+"SMS-lə balansımı yoxlamaq istəyirdim, niyə oyun haqqı tutuldu?"
+]
+},
+"VAS-09": {
+"of": "b2b9721e8154e73b90ac",
+"q": [
+"Beat Media abunəliyimi necə ləğv edim?",
+"6067-yə nə vaxt zəng etmək olar?",
+"Beat Media üçün hansı nömrəyə zəng edim?",
+"4026-ya STOP göndərmək pulsuzdur?",
+"Bütün Beat Media xidmətlərini birdən necə dayandırım?",
+"Beat Media abunəliyimi ləğv etmək üçün STOP-u hara göndərim?"
+]
+},
+"VAS-10": {
+"of": "24f6a8ed774a3159fd8a",
+"q": [
+"az.trainbrain.online abunəliyini necə dayandırım?",
+"LikemeChat hər gün 40 qəpik tutur, necə ləğv edim?",
+"4051-ə STOP göndərsəm, hansı xidməti bağlayır?",
+"videoaz.online gündə 45 qəpik çıxır, necə dayandırım?",
+"musicaz.online üçün STOP-u hansı nömrəyə göndərim?",
+"Beat Media abunəliyini ayrıca necə ləğv edə bilərəm?"
+]
+},
+"VAS-11": {
+"of": "2cb4a5dd7aadb7d441c9",
+"q": [
+"Alpina Solutions abunəliyini necə ləğv edim?",
+"6065-ə bazar günü zəng edə bilərəm?",
+"6065 hansı saatlarda işləyir?",
+"4017-yə STOP göndərsəm, hansı xidmətlər dayanır?",
+"IVR Radio abunəliyini necə dayandırım?",
+"5555-ə STOP göndərmək pulsuzdur?"
+]
+},
+"VAS-12": {
+"of": "428e32ac3ee658a718de",
+"q": [
+"InfoCELL dəstək nömrəsi neçədir?",
+"Bütün pullu abunələri necə dayandırım?",
+"7027-dən qoşulan abunəni necə ləğv edim?",
+"7029-dan gələn xidmətə abunəliyi necə bağlayım?",
+"Rusça Danış xidmətini necə dayandırım?",
+"STOP SMS-i göndərmək neçə qəpikdir?"
+]
+},
+"VAS-13": {
+"of": "5aced4f4532b09103f49",
+"q": [
+"MobiClub abunəliyi gündəlik neçə manat tutur?",
+"MobiClub-a qoşulmuşam, hər gün 61 qəpik çıxılır?",
+"MobiClub-dan çıxmaq üçün 9858-ə nə yazım?",
+"8181-dən gələn sevgi mesajı neçə manatdır?",
+"8181-də yemək resepti alsam, hər dəfə pul çıxılır?",
+"8181-dən pəhriz və romantika mesajları abunəlikdir, yoxsa birdəfəlik?"
+]
+},
+"VAS-14": {
+"of": "8449c2d084353002c7de",
+"q": [
+"“Söz oyunu” gündə neçə qəpik tutur?",
+"“Söz oyunu” abunəliyini necə dayandırım?",
+"Oyunu ləğv etmək üçün 9606-ya nə yazım?",
+"9606-ya STOP göndərsəm, təkcə oyunun abunəliyi bitir?",
+"Lsim xidmətlərinin hamısını necə bağlayım?",
+"4016-ya STOP yazmaq pulsuzdur?"
+]
+},
+"VAS-15": {
+"of": "6681cc84edd546111908",
+"q": [
+"Brandsbox abunəliyimi necə dayandırım?",
+"Hər ay hesabımdan 1,18 manat çıxılır, bu nədir?",
+"2222-yə STOP yazsam, Brandsbox ləğv olunacaq?",
+"Brandsbox üçün hansı nömrəyə STOP göndərməliyəm?",
+"Smile MMC abunəliyini dayandırmaq üçün hara zəng edim?",
+"Brandsbox dəstəyi ilə hansı nömrədən əlaqə saxlayım?"
+]
+},
+"FIB-01": {
+"of": "3048ec81285e83e7f2ea",
+"q": [
+"Aztelekom ev internetinə qoşulanda 30 manat ödəməliyəm?",
+"12 ay istifadə etsəm, internetə qoşulmaq pulsuzdur?",
+"Aztelekom optik internet üçün ONT modemi pulsuz verilir?",
+"Ev telefonunu da qoşdursam, modemə pul verməyəcəyəm?",
+"12 ay tamam olmadan imtina etsəm, nə qədər ödəyəcəyəm?",
+"İnterneti tez bağlatsam, qoşulma haqqı və modem pulu çıxacaq?"
+]
+},
+"FIB-02": {
+"of": "b62d5f5f1aa47ac8feb0",
+"q": [
+"Aztelekom ev internetini yeni çəkdirmək neçəyə başa gəlir?",
+"Yeni internet qoşulanda 30 manat qoşulma pulu, 50 manat modemdir?",
+"ADSL-dən optik internetə keçəndə qoşulma haqqı ödəyəcəyəm?",
+"Aztelekom ADSL-im var, optik internetə keçmək istəyirəm. Modem neçəyədir?",
+"Evdə telefonla internet üçün yeni müqavilə bağlamaq neçəyədir?",
+"ADSL-dən optik internetə keçəndə modem pulsuz verilir?"
+]
+},
+"FIB-03": {
+"of": "c1173a7073c4851de19d",
+"q": [
+"Ev interneti üçün hansı sənədlər lazımdır?",
+"Mənzildə qeydiyyatım var, şəxsiyyət vəsiqəsi bəs edər?",
+"Bu ünvanda qeydiyyatım yoxdur, nə aparım?",
+"Evin çıxarışı və şəxsiyyət vəsiqəsi kifayətdir?",
+"Başqasının adına internet çəkdirmək üçün etibarnamə lazımdır?",
+"Etibarnamə ilə müraciətdə hansı sənədləri istəyirlər?"
+]
+},
+"FIB-04": {
+"of": "c366e17cca1e6196f3a9",
+"q": [
+"Ev interneti üçün müraciət etdim, nə vaxt qoşulacaq?",
+"Aztelekom optik interneti neçə günə çəkir?",
+"İnternet çəkilişi niyə gecikir, ünvana görə dəyişir?",
+"Qoşulma müddətini kimdən dəqiqləşdirə bilərəm?",
+"170-ə zəng etmək neçəyə başa gəlir?",
+"170-ə mobil telefondan zəngin qiyməti nə qədərdir?"
+]
+},
+"FIB-05": {
+"of": "36b39855a95d025b0672",
+"q": [
+"Aztelekom ev internetinin aylıq qiyməti nə qədərdir?",
+"100 meqabit internet paketi neçə manatdır?",
+"150 Mbit sürətli internet ayda neçəyə başa gəlir?",
+"250 meqabit paket üçün nə qədər ödəməliyəm?",
+"500 Mbit internetin aylıq haqqı neçə manatdır?",
+"Aztelekomda 1 000 meqabit internet paketi varmı, qiyməti neçədir?"
+]
+},
+"FIB-06": {
+"of": "b0274bc4e1c11dd274b7",
+"q": [
+"Aztelekom ev interneti paketləri neçə manatdır?",
+"100 meqabit internet ayda neçəyə başa gəlir?",
+"150 Mbit internet və TV paketinin qiyməti nə qədərdir?",
+"250 meqabitlik ev interneti neçə manatdır?",
+"500 Mbit/s paket üçün ayda nə qədər ödəyim?",
+"Aztelekom-un 1000 meqabit interneti neçəyədir?"
+]
+},
+"FIB-07": {
+"of": "85b84656fe7be7d2fd14",
+"q": [
+"Aztelekom ev interneti, telefon və TV birlikdə neçəyədir?",
+"100 meqabitlik internet, telefon və televizor paketi neçə manatdır?",
+"150 Mbit internet paketi ayda 38 manatdır?",
+"250 meqabit internet və TV ilə telefon paketi neçə manat edir?",
+"500 Mbit sürətli paket ayda neçəyə başa gəlir?",
+"1 000 meqabit internet, telefon və televizor aylıq neçə manatdır?"
+]
+}
+}
