@@ -204,6 +204,7 @@ details[open]::details-content{height:auto;opacity:1}
 .pay:hover{background:#bf4100}
 .quiet{border:1.5px solid var(--line);background:#fff}
 .quiet:hover{background:var(--lilac)}
+#charge .wide{display:block;width:100%;margin-top:10px}
 .offer.closed{opacity:.62;border-style:dashed}
 .offer.closed .act{display:none}
 .offer .ended{display:none;margin:14px 0 0;font-size:15px;font-weight:500}

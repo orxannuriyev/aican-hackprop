@@ -51,8 +51,10 @@ function renewal(a) {
 const bottom = () => log.scrollTo({ top: log.scrollHeight, behavior: "smooth" });
 function prose(s) {
   const box = el("div", "say");
-  for (const par of s.split(/\n+/).filter(Boolean)) {
-    const p = el("p");
+  const pars = s.split(/\n+/).filter(Boolean);
+  for (let par of pars) {
+    const p = el("p"), lead = pars.length > 2 && par.match(/^([^:.!?]{3,48}):\s/);  // a long answer in parts: each part's label stands out
+    if (lead) { p.append(el("b", "", lead[1] + ":"), " "); par = par.slice(lead[0].length); }
     for (const part of par.split(/(\*\d[\d*]*#)/)) {       // USSD codes become one-tap dial links
       if (/^\*\d[\d*]*#$/.test(part)) { const a = el("a", "", part); a.href = "tel:" + part.replace("#", "%23"); p.append(a); }
       else p.append(part);
@@ -450,7 +452,9 @@ $("replay").onclick = async () => {
   catch { $("tech").textContent = "Bağlantı kəsildi. Yenidən yoxlayın."; }
 };
 $("charge").onclose = () => {
-  const go = $("charge").returnValue === "go"; $("charge").returnValue = ""; if (!go) return;
+  const how = $("charge").returnValue, go = how === "go"; $("charge").returnValue = "";
+  if (how === "all") { send("Pulum hara gedir?"); $("charge-form").reset(); return; }  // every regular cost the account shows
+  if (!go) return;
   const p = new FormData($("charge-form")).get("period"), a = $("amount").value.replace(".", ",");
   send(`Balansımdan ${p ? p.toLowerCase() + " " : ""}${a} AZN tutulur. Bu nədir və necə dayandırım?`); $("charge-form").reset();
 };
