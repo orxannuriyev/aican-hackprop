@@ -28,7 +28,7 @@ def offer(account, c):
 def reminder(o):
     split = f"mobil balansdan {azn(o['mobile_q'])}, pulqabından {azn(o['wallet_q'])}"
     return (f"{label(o['pack_id'])} təklifi hələ qüvvədədir ({PACKS[o['pack_id']]['days']} gün, "
-            f"{azn(PACKS[o['pack_id']]['price_q'])}: {split}). Aktiv edim?")
+            f"{azn(PACKS[o['pack_id']]['price_q'])}, avtomatik yenilənir: {split}). Aktiv edim?")
 
 def refusal(account, c, budget_q=None, had_offer=False):
     """Why this pack cannot be bought now. Nothing was charged in any of these cases."""
@@ -50,6 +50,9 @@ def refusal(account, c, budget_q=None, had_offer=False):
     if c["why"] == "no_wallet":
         return (f"Oldu, pulqabınıza toxunmuram. {price}. Mobil balansınızda isə {azn(account['mobile_q'])} var: "
                 f"{azn(c['short_q'])} çatmır." + end + " Başqa paket və ya yeni şərt yazsanız, yenidən hesablayaram.", [pid, "HP-05"])
+    if c["why"] == "wallet_cap":
+        return (f"{price}. Mobil balansınızdan {azn(c['mobile_q'])} tutulsa, pulqabından {azn(c['wallet_q'])} lazımdır, siz isə ən çoxu "
+                f"{azn(c['wallet_q'] - c['short_q'])} icazə vermisiniz. Bu şərtlə almaq mümkün deyil." + end + " Limiti dəyişmək və ya başqa paket seçmək istəyirsiniz?", [pid, "HP-05"])
     total = account["mobile_q"] + account["wallet_q"]
     return (f"{price}. Mobil balansınızda {azn(account['mobile_q'])}, pulqabınızda {azn(account['wallet_q'])} var, cəmi {azn(total)}. "
             f"Vəsait kifayət etmir: {azn(c['short_q'])} çatmır." + end, [pid, "HP-05"])
@@ -67,7 +70,7 @@ def success(account, receipt, checked=False):
     s += (f"{label(pid)} {receipt['days']} günlük aktivləşdirildi. "
           f"Mobil balansınız {azn(account['mobile_q'])}, pulqabınızda {azn(account['wallet_q'])} qalıb. "
           f"Bu alış üçün mobil balansdan {azn(receipt['paid_mobile_q'])}, pulqabından {azn(receipt['paid_wallet_q'])} tutuldu. "
-          "Əsas tarifiniz dəyişmədi.")
+          "Paket avtomatik yenilənir. Əsas tarifiniz dəyişmədi.")
     return s, [pid, "HP-07"]
 
 def unknown(o):
