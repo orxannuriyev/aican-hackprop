@@ -180,6 +180,13 @@ class PlanWordings(unittest.TestCase):
             self.assertIsNone(d["offer"], m); self.assertEqual((w.bought, w.posts), (0, []), m); self.assertIn("13,00 AZN", d["reply"], m)
 cases(PlanWordings, "one_pack_or_a_question_is_no_plan", ["3 GB al", "3 GB və 6 GB fərqi nədir?", "2 GB həftəlik paket bəsdir", "3 GB paketim var, sonra 6 GB aldım"], lambda self, m: self.assertEqual(engine.several_packs(m), [], m))
 
+class WhatRemains(unittest.TestCase):
+    """'How much will be left if I buy 6 GB': the offer says it even when the model's own sentence about it repeats the offer and is dropped."""
+    def test_the_remaining_money_is_said_once(self):
+        for side in ("6 GB paketi 12 AZN-dir, mobil balansınızdan tutulacaq və qalacaq.", "", "Alışdan sonra hesabınızda 3 AZN qalacaq."):
+            d = World("standard", decision("offer", "NET-02", side_answer=side)).say("6 gb alsam hesabimda ne qeder qalacaq")
+            self.assertEqual(picked(d), "NET-02", side); self.assertRegex(d["reply"], r"3(,00)? AZN\S* qalacaq|mobil balansınızda 3,00 AZN", side); self.assertEqual(d["reply"].count("qalacaq"), 1, side)
+
 class ForgetThisOne(unittest.TestCase):
     """split (6 + 5): "1 manat must stay on the mobile balance" makes the 3 GB pack impossible; "forget this condition" lifts that one condition only."""
     def talk(self):

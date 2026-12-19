@@ -711,7 +711,7 @@ def respond(base, token, sid, rid, message, a, history, state, meta, vector=None
         balances = f"Mobil balansınızda {azn(a['mobile_q'])}, pulqabınızda {azn(a['wallet_q'])} var"
         if _ASKS_BALANCE.search(kb.fold(message)) and balances not in reply: reply = f"{balances}. {reply}"
         o = state.get("offer")
-        if o and re.search(r"\bne(?:ce| qeder)?\b(?: \w+){0,2} qal", kb.fold(message)) and "qal" not in side:
+        if o and re.search(r"\bne(?:ce| qeder)?\b(?: \w+){0,2} qal", kb.fold(message)) and not re.search(r"\bqal(?:acaq|ar|ir)\b", kb.fold(reply)):  # the model's own sentence about it may have been dropped as a repetition
             reply = f"Alışdan sonra mobil balansınızda {azn(a['mobile_q'] - o['mobile_q'])}, pulqabınızda {azn(a['wallet_q'] - o['wallet_q'])} qalacaq. {reply}"
         return reply, ids, a, {}
     if act == "decline" and offer:
