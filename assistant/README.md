@@ -104,6 +104,8 @@ Ssenariləri özümüz yazmışıq və təlimatı onların üzərində düzəltm
 
 **Razılıq və şərtlər yenidən yazıldıqdan sonra** (yerli sınaq, ehtiyat model söndürülmüş, bir dövrə): 111/111 ssenari, 189/189 mesaj, p50 1,06 s, p95 1,47 s; 244 vahid test, alış yoxlamaları və razılıq olmayan 50 mesaj keçdi.
 
+**Yekun audit (19.12.2026, yerli sınaq, bir dövrə).** Alışdan sonra qalmalı olan məbləğ şərtləri, bir neçə paketli planlar, gələcək tarixə aktivləşdirmənin mümkünsüzlüyü, şərtli razılıq və hesabdan xərc xülasəsi əlavə edildi. 603 vahid test keçir; rəsmi `check_public.py`: 18/18 texniki yoxlama, 11/11 mənbə qrupu; 111 ssenaridən 110-u, 189 mesajdan 188-i keçdi (p50 1,06 s, p95 1,68 s, ən yavaşı 2,92 s), düşən ssenari düzəldilib ayrıca təkrar yoxlandı; alış yoxlamaları keçdi.
+
 **Sınaq imtahanı** (`bench/mock_exam.py`). Başqa model (`claude-sonnet-5-5`) hər dəfə 40 yeni söhbət yazır və cavabları sərt qiymətləndirir. İlk baxışda səhv sayılan cavablar: 102-dən 12, 90-dan 5, 93-dən 12, ən son 86-dan 6 (bunlardan ən azı birində səhv edən imtahan verən model idi).
 
 **Kənardan yazılmış 100 çətin sual.** Dəyişməz versiyada ilk nəticə: 100 ssenaridən 96-da alışların sayı düz idi, iki halda isə başqasının sözü ilə və ya dünənki "bəli" ilə paket alındı. Düzəlişdən sonra 99/100, razılıqsız alış yoxdur; qalan halda köməkçi almaq əvəzinə yenidən soruşur. Sualların mətni koda və təlimata yazılmayıb, yalnız ümumi qaydalar dəyişib.
